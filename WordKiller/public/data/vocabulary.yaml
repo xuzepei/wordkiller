@@ -1,0 +1,5066 @@
+edition: "人教版"
+grade: 8
+semester: "上册"
+level: "初二"
+mode: "基础版"
+source_markdown: "word-study-a4.md"
+units:
+  - id: 1
+    title: "Unit 1"
+    entries:
+      - term: "ancient"
+        ipa_uk: "/ˈeɪnʃənt/"
+        priority: 4
+        parts_of_speech:
+          - label: "形容词 adjective"
+            type: "adjective"
+            senses:
+              - en: "very old; belonging to a long time ago"
+                zh: "古老的；古代的"
+                example:
+                  en: "We visited an ancient temple during our vacation."
+                  zh: "我们假期期间参观了一座古老的寺庙。"
+            comparative: "more ancient"
+            superlative: "most ancient"
+            antonyms:
+              - "modern（现代的）"
+        phrases:
+          - text: "ancient history"
+            zh: "古代史"
+            example:
+              en: "We are learning about ancient history at school."
+              zh: "我们正在学校学习古代史。"
+          - text: "ancient city"
+            zh: "古城"
+            example:
+              en: "The ancient city attracts thousands of visitors every year."
+              zh: "这座古城每年吸引成千上万的游客。"
+          - text: "in ancient times"
+            zh: "在古代"
+            example:
+              en: "People in ancient times had no modern machines."
+              zh: "古代的人没有现代机器。"
+        word_family:
+          stem: "ancient"
+          related: []
+          memory_tip: "ancient 表示“古老的”，modern 表示“现代的”。"
+          recommended: "ancient"
+      - term: "camp"
+        ipa_uk: "/kæmp/"
+        priority: 3
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；camp → camps"
+            senses:
+              - en: "a place where people stay in tents or in simple buildings, often for a holiday"
+                zh: "营地；度假营"
+                example:
+                  en: "The students stayed at a summer camp for a week."
+                  zh: "学生们在夏令营待了一个星期。"
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to stay outdoors in a tent"
+                zh: "露营；宿营"
+                example:
+                  en: "We camped near the lake last weekend."
+                  zh: "上周末我们在湖边露营。"
+            verb_type: "不及物动词"
+            forms:
+              base: "camp"
+              past: "camped"
+              past_participle: "camped"
+              note: "规则变化"
+        phrases:
+          - text: "summer camp"
+            zh: "夏令营"
+            example:
+              en: "My sister made many friends at summer camp."
+              zh: "我妹妹在夏令营结交了许多朋友。"
+          - text: "go camping"
+            zh: "去露营"
+            example:
+              en: "We often go camping in the summer."
+              zh: "我们夏天经常去露营。"
+          - text: "camp out"
+            zh: "在户外露营"
+            example:
+              en: "The boys camped out in the garden."
+              zh: "男孩们在花园里露营。"
+        exam_forms:
+          - form: "camp → camps → camped → camping"
+            label: "末尾辅元辅结构，过去式和现在分词双写 p"
+        word_family:
+          stem: "camp"
+          related:
+            - "camper（名词，露营者；野营车）"
+            - "camping（名词/动名词，露营）"
+          memory_tip: "camp 加 `-er` 指“露营者”，加 `-ing` 指“露营这项活动”。"
+          recommended: "camper（名词，露营者；野营车）"
+      - term: "landscape"
+        ipa_uk: "/ˈlændskeɪp/"
+        priority: 3
+        parts_of_speech:
+          - label: "名词 noun（可数/不可数名词）"
+            type: "noun"
+            countability: "可数；landscape → landscapes；表示某地整体风貌时也可作不可数名词"
+            senses:
+              - en: "the natural features of an area, such as hills, forests and rivers"
+                zh: "自然风景；景色"
+                example:
+                  en: "The mountain landscape was beautiful in the morning."
+                  zh: "早晨的山景很美。"
+              - en: "a picture showing a natural view"
+                zh: "风景画"
+                example:
+                  en: "Our art teacher asked us to paint a landscape."
+                  zh: "美术老师要求我们画一幅风景画。"
+        phrases:
+          - text: "beautiful landscape"
+            zh: "美丽的风景"
+            example:
+              en: "The beautiful landscape made us stop and take photos."
+              zh: "美丽的风景让我们停下来拍照。"
+          - text: "natural landscape"
+            zh: "自然景观"
+            example:
+              en: "We should protect the natural landscape."
+              zh: "我们应该保护自然景观。"
+          - text: "landscape painting"
+            zh: "风景画"
+            example:
+              en: "She won a prize for her landscape painting."
+              zh: "她的风景画获了奖。"
+        word_family:
+          stem: "land"
+          related: []
+          memory_tip: "把 landscape 想成“陆地上的景象”，可表示风景，也可表示风景画。"
+          recommended: "landscape"
+      - term: "strange"
+        ipa_uk: "/streɪndʒ/"
+        priority: 5
+        parts_of_speech:
+          - label: "形容词 adjective"
+            type: "adjective"
+            senses:
+              - en: "unusual or surprising"
+                zh: "奇怪的；不寻常的"
+                example:
+                  en: "A strange sound came from the old house."
+                  zh: "一阵奇怪的声音从那座老房子里传来。"
+              - en: "not known or familiar"
+                zh: "陌生的"
+                example:
+                  en: "I felt strange in the new school at first."
+                  zh: "刚开始我在新学校感到很陌生。"
+            comparative: "stranger"
+            superlative: "strangest"
+            antonyms:
+              - "familiar（熟悉的）"
+              - "ordinary（普通的）"
+        phrases:
+          - text: "a strange thing"
+            zh: "奇怪的事情"
+            example:
+              en: "It is a strange thing to see snow here in summer."
+              zh: "在这里夏天看到雪是一件奇怪的事。"
+          - text: "feel strange"
+            zh: "感到奇怪；感到不适应"
+            example:
+              en: "The new shoes feel strange on my feet."
+              zh: "这双新鞋穿在脚上感觉很不适应。"
+          - text: "strange to sb"
+            zh: "对某人来说陌生"
+            example:
+              en: "The city was strange to me when I first arrived."
+              zh: "我刚到这座城市时，它对我来说很陌生。"
+        word_family:
+          stem: "strange"
+          related:
+            - "strangely（副词，奇怪地）"
+            - "strangeness（名词，奇怪；陌生感）"
+          memory_tip: "strange 加 `-ly` 变副词，加 `-ness` 变名词。"
+          recommended: "strangely（副词，奇怪地）"
+      - term: "vacation"
+        ipa_uk: "/vəˈkeɪʃn/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；vacation → vacations。英式英语中 holiday 更常用，vacation 也正确。"
+            senses:
+              - en: "a period when you do not work or go to school, usually for travel or rest"
+                zh: "假期；度假"
+                example:
+                  en: "We are going to Yunnan during the summer vacation."
+                  zh: "暑假期间我们要去云南。"
+        phrases:
+          - text: "summer vacation"
+            zh: "暑假"
+            example:
+              en: "I plan to read more books during the summer vacation."
+              zh: "我计划在暑假多读些书。"
+          - text: "on vacation"
+            zh: "在度假"
+            example:
+              en: "My parents are on vacation in Italy."
+              zh: "我父母正在意大利度假。"
+          - text: "take a vacation"
+            zh: "休假；度假"
+            example:
+              en: "Everyone needs to take a vacation sometimes."
+              zh: "每个人有时都需要度假。"
+        word_family:
+          stem: "vacation"
+          related:
+            - "词根：vac-（空闲）；相关常用词：holiday（假期）、vacation（假期）。英式英语中 holiday 更常用"
+          memory_tip: "把 vacation 联想为“从日常工作和学习中空出来的时间”。"
+          recommended: "词根：vac-（空闲）；相关常用词：holiday（假期）、vacation（假期）。英式英语中 holiday 更常用"
+      - term: "fantastic"
+        ipa_uk: "/fænˈtæstɪk/"
+        priority: 3
+        parts_of_speech:
+          - label: "形容词 adjective"
+            type: "adjective"
+            senses:
+              - en: "extremely good or impressive"
+                zh: "极好的；吸引人的"
+                example:
+                  en: "The school trip was fantastic."
+                  zh: "这次学校旅行棒极了。"
+              - en: "very unusual or imaginative"
+                zh: "奇异的；想象出来的"
+                example:
+                  en: "The story is full of fantastic animals."
+                  zh: "这个故事里有许多奇异的动物。"
+            comparative: "more fantastic"
+            superlative: "most fantastic"
+            antonyms:
+              - "terrible（糟糕的）"
+              - "ordinary（普通的）"
+        phrases:
+          - text: "a fantastic idea"
+            zh: "绝妙的主意"
+            example:
+              en: "That is a fantastic idea for our class project."
+              zh: "那是一个关于班级项目的绝妙主意。"
+          - text: "sound fantastic"
+            zh: "听起来很棒"
+            example:
+              en: "Your plan sounds fantastic."
+              zh: "你的计划听起来很棒。"
+          - text: "a fantastic job"
+            zh: "做得非常好"
+            example:
+              en: "You did a fantastic job in the speech contest."
+              zh: "你在演讲比赛中表现得非常好。"
+        word_family:
+          stem: "fantastic"
+          related:
+            - "fantasy（名词，幻想；想象）"
+            - "fantastic（形容词，极好的；奇异的）。二者都与“想象”有关"
+          memory_tip: "fantastic 来自 fantasy，先记“充满想象”，再引申为“极好的”。"
+          recommended: "fantasy（名词，幻想；想象）"
+      - term: "town"
+        ipa_uk: "/taʊn/"
+        priority: 5
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；town → towns"
+            senses:
+              - en: "a place larger than a village but smaller than a city"
+                zh: "镇；城镇"
+                example:
+                  en: "My grandparents live in a small town."
+                  zh: "我的祖父母住在一个小镇上。"
+              - en: "the central shopping and business area of a town"
+                zh: "商业区；市中心"
+                example:
+                  en: "I am going into town to buy a present."
+                  zh: "我要去商业区买一件礼物。"
+        phrases:
+          - text: "town centre"
+            zh: "市中心"
+            example:
+              en: "There is a large library in the town centre."
+              zh: "市中心有一座大型图书馆。"
+          - text: "in town"
+            zh: "在镇上；在市中心"
+            example:
+              en: "I met my English teacher in town."
+              zh: "我在市中心遇到了英语老师。"
+          - text: "go into town"
+            zh: "进城；去市中心"
+            example:
+              en: "We went into town by bus."
+              zh: "我们乘公共汽车去了市中心。"
+        word_family:
+          stem: "town"
+          related:
+            - "town（城镇）"
+            - "downtown（名词/副词，市中心；在市中心）"
+          memory_tip: "downtown 可理解为“进到城镇中心”，常指市中心。"
+          recommended: "town（城镇）"
+      - term: "breath"
+        ipa_uk: "/breθ/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；a breath → breaths"
+            senses:
+              - en: "the air that you take into and send out of your lungs"
+                zh: "呼吸的空气"
+                example:
+                  en: "Take a deep breath before you speak."
+                  zh: "说话前深吸一口气。"
+              - en: "a single act of breathing"
+                zh: "一口气"
+                example:
+                  en: "She stopped to catch her breath."
+                  zh: "她停下来喘口气。"
+            notes:
+              - "语法辨析：breath /breθ/ 是名词；breathe /briːð/ 是动词。"
+        phrases:
+          - text: "take a deep breath"
+            zh: "深吸一口气"
+            example:
+              en: "Take a deep breath and try again."
+              zh: "深吸一口气，再试一次。"
+          - text: "hold one's breath"
+            zh: "屏住呼吸"
+            example:
+              en: "We held our breath as the player took the shot."
+              zh: "球员投篮时，我们屏住了呼吸。"
+          - text: "out of breath"
+            zh: "上气不接下气"
+            example:
+              en: "I was out of breath after running up the stairs."
+              zh: "跑上楼梯后我上气不接下气。"
+          - text: "catch one's breath"
+            zh: "喘口气；恢复呼吸"
+            example:
+              en: "She stopped to catch her breath."
+              zh: "她停下来喘口气。"
+        word_family:
+          stem: "breath"
+          related:
+            - "breathe（动词，呼吸）"
+            - "breathing（呼吸）"
+            - "breathless（气喘吁吁的；屏息的）"
+          memory_tip: "breath 是名词，breathe 是动词，多一个 `e`；注意 /θ/ 与 /ð/ 的读音区别。"
+          recommended: "breathe（动词，呼吸）"
+      - term: "take sb's breath away"
+        ipa_uk: "/teɪk ˈsʌmbədiz breθ əˈweɪ/"
+        priority: 3
+        parts_of_speech:
+          - label: "固定短语 phrase"
+            type: "phrase"
+            senses:
+              - en: "to make someone feel greatly surprised or full of admiration"
+                zh: "令人惊叹；让人叹为观止"
+                example:
+                  en: "The view from the mountain took our breath away."
+                  zh: "从山上看到的景色令我们叹为观止。"
+            notes:
+              - "结构：take + sb's + breath + away；take — took — taken"
+        phrases:
+          - text: "a breathtaking view"
+            zh: "令人惊叹的景色"
+            example:
+              en: "We enjoyed a breathtaking view of the rainbow."
+              zh: "我们欣赏了令人惊叹的彩虹景色。"
+          - text: "be left breathless"
+            zh: "惊得说不出话；惊叹不已"
+            example:
+              en: "The final performance left the audience breathless."
+              zh: "最后的表演让观众惊叹不已。"
+        word_family:
+          stem: "take sb's breath away"
+          related:
+            - "breath（名词，呼吸）"
+            - "breathtaking（形容词，惊人的；令人叹为观止的）"
+          memory_tip: "能“带走你的呼吸”的景色就是 breathtaking，意为“令人惊叹的”。"
+          recommended: "breath（名词，呼吸）"
+      - term: "especially"
+        ipa_uk: "/ɪˈspeʃəli/"
+        priority: 5
+        parts_of_speech:
+          - label: "副词 adverb"
+            type: "adverb"
+            senses:
+              - en: "more than usual or more than others"
+                zh: "尤其；特别"
+                example:
+                  en: "I like fruit, especially apples."
+                  zh: "我喜欢水果，尤其是苹果。"
+        phrases:
+          - text: "especially important"
+            zh: "尤其重要"
+            example:
+              en: "Sleep is especially important for teenagers."
+              zh: "睡眠对青少年尤其重要。"
+          - text: "especially for"
+            zh: "尤其对……来说"
+            example:
+              en: "This advice is especially for new students."
+              zh: "这个建议尤其是给新生的。"
+          - text: "especially when"
+            zh: "尤其当……时"
+            example:
+              en: "Wear warm clothes, especially when you go outside."
+              zh: "要穿暖和的衣服，尤其是外出时。"
+        word_family:
+          stem: "especially"
+          related:
+            - "special（形容词，特别的）"
+            - "specially（副词，专门地）。especially 与 specially 含义不同"
+          memory_tip: "especially 强调“尤其”，specially 强调“专门地”；都由 special 派生。"
+          recommended: "special（形容词，特别的）"
+      - term: "steamed chicken soup"
+        ipa_uk: "/stiːmd ˈtʃɪkɪn suːp/"
+        priority: 1
+        parts_of_speech:
+          - label: "菜名 noun phrase（不可数名词）"
+            type: "noun"
+            countability: "通常作不可数菜名；可说 a bowl of steamed chicken soup"
+            senses:
+              - en: "a traditional Yunnan dish made by steaming chicken and soup in a special pot"
+                zh: "汽锅鸡"
+                example:
+                  en: "We tried steamed chicken soup in Kunming."
+                  zh: "我们在昆明品尝了汽锅鸡。"
+        phrases:
+          - text: "a bowl of steamed chicken soup"
+            zh: "一碗汽锅鸡"
+            example:
+              en: "My grandmother made a bowl of steamed chicken soup for us."
+              zh: "奶奶为我们做了一碗汽锅鸡。"
+          - text: "traditional steamed chicken soup"
+            zh: "传统汽锅鸡"
+            example:
+              en: "Traditional steamed chicken soup is popular with visitors."
+              zh: "传统汽锅鸡很受游客欢迎。"
+          - text: "be famous for steamed chicken soup"
+            zh: "以汽锅鸡闻名"
+            example:
+              en: "The town is famous for steamed chicken soup."
+              zh: "这个城镇以汽锅鸡闻名。"
+        word_family:
+          stem: "steamed chicken soup"
+          related:
+            - "steam（动词/名词，蒸；蒸汽）"
+            - "steamed（过去分词作形容词，蒸制的）"
+          memory_tip: "steam 是“蒸汽/蒸”，加 `-ed` 表示“被蒸制的”。"
+          recommended: "steam（动词/名词，蒸；蒸汽）"
+      - term: "anywhere"
+        ipa_uk: "/ˈeniweə(r)/"
+        priority: 5
+        parts_of_speech:
+          - label: "副词 adverb"
+            type: "adverb"
+            senses:
+              - en: "in, to or at any place"
+                zh: "在任何地方；到任何地方"
+                example:
+                  en: "You can sit anywhere you like."
+                  zh: "你可以坐在任何你喜欢的地方。"
+          - label: "代词 pronoun"
+            type: "pronoun"
+            senses:
+              - en: "any place at all"
+                zh: "随便哪个地方；任何地方"
+                example:
+                  en: "I cannot find my keys anywhere."
+                  zh: "我到处都找不到钥匙。"
+        phrases:
+          - text: "anywhere else"
+            zh: "其他任何地方"
+            example:
+              en: "Would you like to go anywhere else?"
+              zh: "你还想去其他地方吗？"
+          - text: "anywhere in the world"
+            zh: "世界上任何地方"
+            example:
+              en: "You can learn from people anywhere in the world."
+              zh: "你可以向世界上任何地方的人学习。"
+          - text: "not ... anywhere"
+            zh: "哪里都不……"
+            example:
+              en: "We did not see any litter anywhere."
+              zh: "我们哪里都没有看到垃圾。"
+        word_family:
+          stem: "anywhere"
+          related:
+            - "any（限定词/代词，任何的；任一）"
+            - "anywhere = any + where"
+          memory_tip: "any 表示“任何”，where 表示“哪里”，合起来就是“任何地方”。"
+          recommended: "any（限定词/代词，任何的；任一）"
+      - term: "nothing"
+        ipa_uk: "/ˈnʌθɪŋ/"
+        priority: 5
+        parts_of_speech:
+          - label: "代词 pronoun"
+            type: "pronoun"
+            senses:
+              - en: "not anything; no thing"
+                zh: "没有任何东西；什么也没有"
+                example:
+                  en: "There is nothing in the box."
+                  zh: "盒子里什么也没有。"
+              - en: "no event or matter"
+                zh: "没有什么事"
+                example:
+                  en: "Nothing happened on the way home."
+                  zh: "回家的路上什么事也没有发生。"
+            notes:
+              - "语法要点：作主语时谓语动词通常用单数；否定句中不要再使用 not。"
+        phrases:
+          - text: "nothing else"
+            zh: "没有别的东西/事情"
+            example:
+              en: "There is nothing else in the bag."
+              zh: "包里没有别的东西。"
+          - text: "nothing to do"
+            zh: "无事可做"
+            example:
+              en: "I felt bored because I had nothing to do."
+              zh: "我感到很无聊，因为我无事可做。"
+          - text: "say nothing"
+            zh: "什么也不说"
+            example:
+              en: "He said nothing about the strange sound."
+              zh: "他没有谈及那个奇怪的声音。"
+        word_family:
+          stem: "nothing"
+          related:
+            - "nothing = no + thing；相关常用词：no（没有）、none（一个也没有），注意它们与 nothing 的用法区别"
+          memory_tip: "nothing 直接拆成 no + thing，即“没有任何东西”。"
+          recommended: "nothing = no + thing；相关常用词：no（没有）、none（一个也没有），注意它们与 nothing 的用法区别"
+      - term: "guide"
+        ipa_uk: "/ɡaɪd/"
+        priority: 5
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；guide → guides"
+            senses:
+              - en: "a person who shows visitors around a place"
+                zh: "导游；向导"
+                example:
+                  en: "Our guide showed us around the ancient city."
+                  zh: "我们的导游带我们参观了古城。"
+              - en: "a book or set of instructions that helps you"
+                zh: "指南；手册"
+                example:
+                  en: "I bought a guide to the local scenery."
+                  zh: "我买了一本当地风景指南。"
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to show someone the way or help someone"
+                zh: "给某人领路；指导"
+                example:
+                  en: "The teacher guided us through the project."
+                  zh: "老师指导我们完成了这个项目。"
+            verb_type: "及物动词；guide sb around/through/to"
+            forms:
+              base: "guide"
+              past: "guided"
+              past_participle: "guided"
+              note: "规则变化"
+        phrases:
+          - text: "tour guide"
+            zh: "导游"
+            example:
+              en: "The tour guide told us an interesting story."
+              zh: "导游给我们讲了一个有趣的故事。"
+          - text: "guidebook"
+            zh: "旅行指南；手册"
+            example:
+              en: "This guidebook gives useful information about hotels."
+              zh: "这本旅行指南提供了关于旅馆的有用信息。"
+          - text: "guide sb around"
+            zh: "带某人参观"
+            example:
+              en: "Can you guide the visitors around the town?"
+              zh: "你能带游客参观这个城镇吗？"
+          - text: "guide sb through"
+            zh: "指导某人完成或了解"
+            example:
+              en: "The nurse guided the patient through the exercise."
+              zh: "护士指导病人完成了这项练习。"
+        word_family:
+          stem: "guide"
+          related:
+            - "guidance（名词，指导）"
+            - "guided（形容词，有指导的）"
+            - "guideline（名词，指导方针）"
+          memory_tip: "guide 是“引路”，guidance 是“指导”，guideline 是“指导线/准则”。"
+          recommended: "guidance（名词，指导）"
+      - term: "scenery"
+        ipa_uk: "/ˈsiːnəri/"
+        priority: 3
+        parts_of_speech:
+          - label: "名词 noun（不可数名词）"
+            type: "noun"
+            countability: "不可数；通常没有复数 scenery，不能说 a scenery"
+            senses:
+              - en: "the natural features of a place that are beautiful to look at"
+                zh: "风景；景色"
+                example:
+                  en: "The scenery along the road was amazing."
+                  zh: "沿路的风景美极了。"
+        phrases:
+          - text: "beautiful scenery"
+            zh: "美丽的风景"
+            example:
+              en: "The train passed through beautiful scenery."
+              zh: "火车穿过了美丽的风景。"
+          - text: "natural scenery"
+            zh: "自然风景"
+            example:
+              en: "Tourists come here to enjoy the natural scenery."
+              zh: "游客来这里欣赏自然风景。"
+          - text: "enjoy the scenery"
+            zh: "欣赏风景"
+            example:
+              en: "We opened the window to enjoy the scenery."
+              zh: "我们打开窗户欣赏风景。"
+        word_family:
+          stem: "scenery"
+          related:
+            - "scenic（形容词，风景优美的）"
+            - "scene（名词，场景；景色），但 scenery 通常不可数"
+          memory_tip: "scene 是“一幕场景”，scenery 是整体“风景”，注意 scenery 不可数。"
+          recommended: "scenic（形容词，风景优美的）"
+      - term: "silk"
+        ipa_uk: "/sɪlk/"
+        priority: 3
+        parts_of_speech:
+          - label: "名词 noun（不可数名词）"
+            type: "noun"
+            countability: "通常作不可数物质名词；表示不同种类时可用 silks"
+            senses:
+              - en: "a soft material made from the thread produced by silkworms"
+                zh: "丝绸；蚕丝"
+                example:
+                  en: "The scarf is made of silk."
+                  zh: "这条围巾是丝绸做的。"
+        phrases:
+          - text: "made of silk"
+            zh: "由丝绸制成"
+            example:
+              en: "She wore a dress made of silk."
+              zh: "她穿着一条丝绸做的连衣裙。"
+          - text: "silk scarf"
+            zh: "丝绸围巾"
+            example:
+              en: "I bought a blue silk scarf for my mother."
+              zh: "我给妈妈买了一条蓝色丝绸围巾。"
+          - text: "the Silk Road"
+            zh: "丝绸之路"
+            example:
+              en: "The Silk Road connected China with many other countries."
+              zh: "丝绸之路把中国和许多其他国家联系起来。"
+        word_family:
+          stem: "silk"
+          related:
+            - "silkworm（名词，蚕）"
+            - "silky（形容词，丝绸般的；柔滑的）"
+          memory_tip: "silkworm 是“产丝的虫”，silky 表示“像丝一样柔滑”。"
+          recommended: "silkworm（名词，蚕）"
+      - term: "scarf"
+        ipa_uk: "/skɑːf/"
+        priority: 3
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；scarf → scarves 或 scarfs，考试中通常写 scarves"
+            senses:
+              - en: "a piece of cloth worn around the neck or head"
+                zh: "围巾；披巾"
+                example:
+                  en: "She wore a warm scarf on the cold morning."
+                  zh: "寒冷的早晨她戴着一条暖和的围巾。"
+        phrases:
+          - text: "wear a scarf"
+            zh: "戴围巾"
+            example:
+              en: "You should wear a scarf in cold weather."
+              zh: "寒冷天气你应该戴围巾。"
+          - text: "silk scarf"
+            zh: "丝绸围巾"
+            example:
+              en: "The silk scarf was a gift from my aunt."
+              zh: "这条丝绸围巾是我姑姑送的礼物。"
+          - text: "wrap a scarf around"
+            zh: "把围巾围在……周围"
+            example:
+              en: "He wrapped a scarf around his neck."
+              zh: "他把围巾围在脖子上。"
+        exam_forms:
+          - form: "scarf → scarves"
+            label: "f/fe 结尾名词常变为 -ves；也可写 scarfs"
+        word_family:
+          stem: "scarf"
+          related:
+            - "词形变化：scarf → scarves / scarfs；相关常用词：scarf pin（围巾别针）"
+          memory_tip: "优先记 scarf → scarves，和 leaf → leaves 一样常见。"
+          recommended: "词形变化：scarf → scarves / scarfs；相关常用词：scarf pin（围巾别针）"
+      - term: "ready"
+        ipa_uk: "/ˈredi/"
+        priority: 5
+        parts_of_speech:
+          - label: "形容词 adjective"
+            type: "adjective"
+            senses:
+              - en: "prepared for sth"
+                zh: "准备好的"
+                example:
+                  en: "Are you ready for the English test?"
+                  zh: "你准备好英语考试了吗？"
+              - en: "finished and available to use"
+                zh: "现成的；准备好的"
+                example:
+                  en: "The food is ready."
+                  zh: "饭准备好了。"
+            comparative: "readier"
+            superlative: "readiest"
+            antonyms:
+              - "unready 或 not ready"
+            notes:
+              - "词性说明：ready 在中学语法中主要作形容词；“已做完”常根据语境译为 ready 或 done"
+        phrases:
+          - text: "get ready for"
+            zh: "为……做准备"
+            example:
+              en: "We are getting ready for the school trip."
+              zh: "我们正在为学校旅行做准备。"
+          - text: "be ready for"
+            zh: "为……准备好"
+            example:
+              en: "The students are ready for the exam."
+              zh: "学生们已经准备好考试了。"
+          - text: "be ready to do"
+            zh: "准备/愿意做某事"
+            example:
+              en: "I am ready to help you."
+              zh: "我准备好帮助你了。"
+        word_family:
+          stem: "ready"
+          related:
+            - "readiness（名词，准备就绪）"
+            - "readily（副词，容易地；乐意地）"
+          memory_tip: "ready 加 `-ness` 变“准备状态”，把 `y` 变 `i` 加 `-ly` 变副词 readily。"
+          recommended: "readiness（名词，准备就绪）"
+      - term: "ready to do sth"
+        ipa_uk: "/ˈredi tə duː ˈsʌmθɪŋ/"
+        priority: 5
+        parts_of_speech:
+          - label: "固定结构 phrase"
+            type: "phrase"
+            senses:
+              - en: "prepared or willing to do something soon"
+                zh: "马上要做某事；愿意做某事"
+                example:
+                  en: "The players are ready to start the game."
+                  zh: "队员们准备开始比赛了。"
+            notes:
+              - "结构：be ready to do sth；ready 后接不定式"
+        phrases:
+          - text: "be ready to help"
+            zh: "准备/愿意帮助"
+            example:
+              en: "Our classmates are ready to help the new student."
+              zh: "我们的同学愿意帮助新同学。"
+          - text: "be ready to leave"
+            zh: "准备离开"
+            example:
+              en: "We are ready to leave for the airport."
+              zh: "我们准备出发去机场。"
+          - text: "get ready to do"
+            zh: "准备做某事"
+            example:
+              en: "Get ready to answer the question."
+              zh: "准备回答这个问题。"
+        confusions:
+          - "`be ready for + 名词`；`be ready to do + 动词原形`。"
+        word_family:
+          stem: "ready to do sth"
+          related:
+            - "ready（形容词，准备好的）"
+            - "readiness（名词，准备就绪）"
+            - "readily（副词，乐意地；容易地）"
+          memory_tip: "ready for 后接名词，ready to do 后接动词原形；把两种结构成对记忆。"
+          recommended: "ready（形容词，准备好的）"
+      - term: "somewhere"
+        ipa_uk: "/ˈsʌmweə(r)/"
+        priority: 5
+        parts_of_speech:
+          - label: "副词 adverb"
+            type: "adverb"
+            senses:
+              - en: "in, to or at a place that is not known or not named"
+                zh: "在某处；到某处"
+                example:
+                  en: "Let us find somewhere quiet to study."
+                  zh: "我们找个安静的地方学习吧。"
+          - label: "代词 pronoun"
+            type: "pronoun"
+            senses:
+              - en: "a place that is not named"
+                zh: "某个地方"
+                example:
+                  en: "They live somewhere near the town centre."
+                  zh: "他们住在市中心附近的某个地方。"
+        phrases:
+          - text: "somewhere else"
+            zh: "别的地方"
+            example:
+              en: "We can meet somewhere else tomorrow."
+              zh: "我们明天可以在别的地方见面。"
+          - text: "go somewhere"
+            zh: "去某处"
+            example:
+              en: "I want to go somewhere warm in winter."
+              zh: "我冬天想去一个温暖的地方。"
+          - text: "live somewhere near"
+            zh: "住在附近某处"
+            example:
+              en: "They live somewhere near the town centre."
+              zh: "他们住在市中心附近的某个地方。"
+        word_family:
+          stem: "somewhere"
+          related:
+            - "some（一些；某个）"
+            - "somewhere = some + where"
+          memory_tip: "some 表示“某个”，where 表示“哪里”，合起来就是“某个地方”。"
+          recommended: "some（一些；某个）"
+      - term: "myself"
+        ipa_uk: "/maɪˈself/"
+        priority: 5
+        parts_of_speech:
+          - label: "反身代词/强调代词 pronoun"
+            type: "pronoun"
+            senses:
+              - en: "used as the object when the subject is I"
+                zh: "我自己"
+                example:
+                  en: "I taught myself to cook."
+                  zh: "我自学了做饭。"
+              - en: "used to emphasize I"
+                zh: "我本人；我亲自"
+                example:
+                  en: "I myself checked all the answers."
+                  zh: "我亲自检查了所有答案。"
+        phrases:
+          - text: "by myself"
+            zh: "独自；靠自己"
+            example:
+              en: "I finished the homework by myself."
+              zh: "我独自完成了作业。"
+          - text: "do sth myself"
+            zh: "亲自做某事"
+            example:
+              en: "I made the card myself."
+              zh: "这张卡片是我亲自做的。"
+          - text: "keep sth to myself"
+            zh: "把某事藏在心里"
+            example:
+              en: "I kept the secret to myself."
+              zh: "我把这个秘密藏在心里。"
+        word_family:
+          stem: "myself"
+          related:
+            - "my（形容词性物主代词）"
+            - "me（宾格）"
+            - "mine（名词性物主代词）"
+          memory_tip: "按句中作用记：my 后接名词，me 作宾语，mine 单独表示“我的”。"
+          recommended: "my（形容词性物主代词）"
+      - term: "nothing but"
+        ipa_uk: "/ˈnʌθɪŋ bət/"
+        priority: 3
+        parts_of_speech:
+          - label: "固定短语 phrase"
+            type: "phrase"
+            senses:
+              - en: "only; no more than"
+                zh: "只有；只是"
+                example:
+                  en: "The box contained nothing but old photos."
+                  zh: "盒子里只有旧照片。"
+            notes:
+              - "结构：nothing but + 名词；do nothing but + 动词原形"
+        phrases:
+          - text: "nothing but + noun"
+            zh: "只有……"
+            example:
+              en: "There was nothing but sand around us."
+              zh: "我们周围除了沙子什么也没有。"
+          - text: "do nothing but do"
+            zh: "只做某事"
+            example:
+              en: "The child did nothing but watch TV all day."
+              zh: "那个孩子一整天只看电视。"
+          - text: "nothing but the truth"
+            zh: "只有事实；真相"
+            example:
+              en: "The teacher wanted nothing but the truth."
+              zh: "老师只想知道真相。"
+        word_family:
+          stem: "nothing but"
+          related:
+            - "核心词 nothing；同义表达 only，但 nothing but 语气更强调“除此之外没有”"
+          memory_tip: "but 在这里相当于“除了”，nothing but 即“除……之外什么都没有”。"
+          recommended: "核心词 nothing；同义表达 only，但 nothing but 语气更强调“除此之外没有”"
+      - term: "hotel"
+        ipa_uk: "/həʊˈtel/"
+        priority: 5
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；hotel → hotels"
+            senses:
+              - en: "a building where people pay to stay for a short time"
+                zh: "旅馆；旅社"
+                example:
+                  en: "We stayed at a small hotel near the lake."
+                  zh: "我们住在湖边的一家小旅馆。"
+        phrases:
+          - text: "stay at a hotel"
+            zh: "住在旅馆"
+            example:
+              en: "We stayed at a hotel during our vacation."
+              zh: "假期期间我们住在一家旅馆。"
+          - text: "hotel room"
+            zh: "旅馆房间"
+            example:
+              en: "Our hotel room had a beautiful view."
+              zh: "我们的旅馆房间有美丽的景色。"
+          - text: "book a hotel room"
+            zh: "预订旅馆房间"
+            example:
+              en: "My father booked a hotel room online."
+              zh: "我爸爸在网上预订了旅馆房间。"
+        word_family:
+          stem: "hotel"
+          related:
+            - "相关常用词：guest（客人）、hotel guest（旅馆客人）；重点掌握 stay at a hotel"
+          memory_tip: "把 hotel 和常用搭配 stay at a hotel、hotel guest 一起记。"
+          recommended: "相关常用词：guest（客人）、hotel guest（旅馆客人）；重点掌握 stay at a hotel"
+      - term: "comfortable"
+        ipa_uk: "/ˈkʌmftəbl/"
+        priority: 5
+        parts_of_speech:
+          - label: "形容词 adjective"
+            type: "adjective"
+            senses:
+              - en: "making you feel physically relaxed"
+                zh: "使人舒服的；舒适的"
+                example:
+                  en: "This chair is comfortable enough for reading."
+                  zh: "这把椅子读书坐很舒服。"
+              - en: "feeling relaxed and not worried"
+                zh: "感到自在的"
+                example:
+                  en: "I feel comfortable speaking English with my classmates."
+                  zh: "我和同学说英语时感到很自在。"
+            comparative: "more comfortable"
+            superlative: "most comfortable"
+            antonyms:
+              - "uncomfortable"
+        phrases:
+          - text: "feel comfortable"
+            zh: "感到舒服/自在"
+            example:
+              en: "The guests felt comfortable in the clean hotel."
+              zh: "客人在干净的旅馆里感到很舒适。"
+          - text: "be comfortable with"
+            zh: "对……感到自在；适应……"
+            example:
+              en: "She is comfortable with the new plan."
+              zh: "她对这个新计划感到适应。"
+          - text: "comfortable clothes"
+            zh: "舒适的衣服"
+            example:
+              en: "Wear comfortable clothes for the long walk."
+              zh: "长途步行时穿舒适的衣服。"
+        word_family:
+          stem: "comfortable"
+          related:
+            - "comfort（名词/动词，舒适；安慰）"
+            - "comfortably（副词，舒服地）"
+            - "uncomfortable（形容词，不舒服的）"
+          memory_tip: "comfort 是核心；加 `-able` 成 comfortable，加 `un-` 表否定，加 `-ly` 变副词。"
+          recommended: "comfort（名词/动词，舒适；安慰）"
+      - term: "bored"
+        ipa_uk: "/bɔːd/"
+        priority: 4
+        parts_of_speech:
+          - label: "形容词 adjective"
+            type: "adjective"
+            senses:
+              - en: "feeling tired and unhappy because nothing interesting is happening"
+                zh: "厌倦的；烦闷的"
+                example:
+                  en: "I felt bored when the long meeting continued."
+                  zh: "冗长的会议继续时我感到很烦闷。"
+            comparative: "more bored"
+            superlative: "most bored"
+            antonyms:
+              - "interested"
+              - "excited"
+            notes:
+              - "语法辨析：bored 描述人的感受；boring 描述事物。"
+        phrases:
+          - text: "be bored with"
+            zh: "对……感到厌倦"
+            example:
+              en: "He is bored with the same game."
+              zh: "他对同一个游戏感到厌倦。"
+          - text: "be bored by"
+            zh: "被……弄得厌烦"
+            example:
+              en: "The students were bored by the long speech."
+              zh: "学生们被冗长的演讲弄得很厌烦。"
+          - text: "get bored"
+            zh: "变得无聊；厌倦"
+            example:
+              en: "You may get bored if you do nothing all day."
+              zh: "如果整天无所事事，你可能会感到无聊。"
+        exam_forms:
+          - form: "bore → bored → boring"
+            label: "-ed 形容人的感受；-ing 形容事物令人感到……"
+        word_family:
+          stem: "bored"
+          related:
+            - "bore（动词，使厌烦）"
+            - "boring（形容词，令人厌烦的）"
+            - "boredom（名词，无聊）"
+          memory_tip: "boring 形容“令人厌烦的事”，bored 形容“感到厌烦的人”。"
+          recommended: "bore（动词，使厌烦）"
+      - term: "sky"
+        ipa_uk: "/skaɪ/"
+        priority: 5
+        parts_of_speech:
+          - label: "名词 noun（可数/不可数名词）"
+            type: "noun"
+            countability: "通常说 the sky；sky → skies 可表示不同地方或文学语境中的天空"
+            senses:
+              - en: "the space above the earth where clouds, the sun and stars can be seen"
+                zh: "天空"
+                example:
+                  en: "The sky was clear after the rain."
+                  zh: "雨后天空很晴朗。"
+        phrases:
+          - text: "in the sky"
+            zh: "在天空中"
+            example:
+              en: "We saw a rainbow in the sky."
+              zh: "我们看见天空中有一道彩虹。"
+          - text: "night sky"
+            zh: "夜空"
+            example:
+              en: "The stars looked bright in the night sky."
+              zh: "星星在夜空中看起来很明亮。"
+          - text: "a clear blue sky"
+            zh: "晴朗的蓝天"
+            example:
+              en: "We enjoyed a clear blue sky on our trip."
+              zh: "旅行中我们欣赏了晴朗的蓝天。"
+        word_family:
+          stem: "sky"
+          related:
+            - "sky（天空）"
+            - "skyscraper（名词，摩天大楼）"
+          memory_tip: "skyscraper 可理解为“刮到天空的楼”，即摩天大楼。"
+          recommended: "sky（天空）"
+      - term: "towards"
+        ipa_uk: "/təˈwɔːdz; tɔːrdz/"
+        priority: 3
+        parts_of_speech:
+          - label: "介词 preposition"
+            type: "preposition"
+            senses:
+              - en: "in the direction of a person, place or thing"
+                zh: "向；朝"
+                example:
+                  en: "The children ran towards the rainbow."
+                  zh: "孩子们朝彩虹跑去。"
+              - en: "in relation to a time or situation"
+                zh: "接近；朝着某个时间或目标"
+                example:
+                  en: "Towards the end of the holiday, we returned home."
+                  zh: "假期快结束时，我们回到了家。"
+        phrases:
+          - text: "move towards"
+            zh: "向……移动"
+            example:
+              en: "The boat moved slowly towards the town."
+              zh: "船慢慢向城镇驶去。"
+          - text: "work towards a goal"
+            zh: "朝目标努力"
+            example:
+              en: "We are working towards our goal together."
+              zh: "我们正在共同朝目标努力。"
+          - text: "towards the end of"
+            zh: "接近……末尾"
+            example:
+              en: "Towards the end of the story, the hero wins."
+              zh: "故事接近结尾时，主人公赢了。"
+        word_family:
+          stem: "towards"
+          related:
+            - "相关常用词：toward/towards（向；朝）、forward（向前）；towards/toward 是同义拼写变体"
+          memory_tip: "towards 比 toward 多一个 `s`，二者都表示“向；朝”。"
+          recommended: "相关常用词：toward/towards（向；朝）、forward（向前）；towards/toward 是同义拼写变体"
+      - term: "rainbow"
+        ipa_uk: "/ˈreɪnbəʊ/"
+        priority: 3
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；rainbow → rainbows"
+            senses:
+              - en: "a curved band of colours seen in the sky after rain"
+                zh: "虹；彩虹"
+                example:
+                  en: "A bright rainbow appeared after the storm."
+                  zh: "暴风雨后出现了一道鲜艳的彩虹。"
+        phrases:
+          - text: "see a rainbow"
+            zh: "看到彩虹"
+            example:
+              en: "We were lucky to see a rainbow after the rain."
+              zh: "雨后看到彩虹，我们很幸运。"
+          - text: "rainbow colours"
+            zh: "彩虹的颜色"
+            example:
+              en: "The picture is full of rainbow colours."
+              zh: "这幅画充满了彩虹的色彩。"
+          - text: "a double rainbow"
+            zh: "双彩虹"
+            example:
+              en: "A double rainbow appeared over the lake."
+              zh: "湖上出现了一道双彩虹。"
+        word_family:
+          stem: "rainbow"
+          related:
+            - "复合词：rain（雨）+ bow（弓形）。相关高频词：rainy（形容词，多雨的）"
+            - "rainfall（名词，降雨量）"
+          memory_tip: "rainbow 是“雨后天空中的弓形色带”，直接拆为 rain + bow。"
+          recommended: "复合词：rain（雨）+ bow（弓形）。相关高频词：rainy（形容词，多雨的）"
+      - term: "square"
+        ipa_uk: "/skweə(r)/"
+        priority: 5
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；square → squares"
+            senses:
+              - en: "an open area in a town, often with buildings around it"
+                zh: "广场"
+                example:
+                  en: "People met in the town square."
+                  zh: "人们在城镇广场集合。"
+              - en: "a shape with four equal sides and four right angles"
+                zh: "正方形"
+                example:
+                  en: "Draw a square on the paper."
+                  zh: "在纸上画一个正方形。"
+          - label: "形容词 adjective"
+            type: "adjective"
+            senses:
+              - en: "having four equal sides and four right angles; relating to a power of two"
+                zh: "正方形的；平方的"
+                example:
+                  en: "The room is twenty square metres in size."
+                  zh: "这个房间面积是二十平方米。"
+            comparative: "通常不适用"
+        phrases:
+          - text: "town square"
+            zh: "城镇广场"
+            example:
+              en: "The festival will be held in the town square."
+              zh: "节日将在城镇广场举行。"
+          - text: "square metre"
+            zh: "平方米"
+            example:
+              en: "The room is twenty square metres in size."
+              zh: "这个房间面积是二十平方米。"
+          - text: "square root"
+            zh: "平方根"
+            example:
+              en: "The square root of nine is three."
+              zh: "9 的平方根是3。"
+        word_family:
+          stem: "square"
+          related:
+            - "square（名词/形容词/动词，广场/正方形的/使成方形）；相关常用词：square root（平方根）、square metre（平方米）"
+          memory_tip: "正方形有四条相等的边，看到 square 就联想“四边相等”。"
+          recommended: "square（名词/形容词/动词，广场/正方形的/使成方形）；相关常用词：square root（平方根）、square metre（平方米）"
+      - term: "during"
+        ipa_uk: "/ˈdjʊərɪŋ/"
+        priority: 5
+        parts_of_speech:
+          - label: "介词 preposition"
+            type: "preposition"
+            senses:
+              - en: "at some time in a period of time"
+                zh: "在……期间"
+                example:
+                  en: "I read three books during the vacation."
+                  zh: "假期期间我读了三本书。"
+            notes:
+              - "语法要点：during + 名词/名词短语，不能直接接完整从句；比较 during the holiday 与 while I was on holiday。"
+        phrases:
+          - text: "during the summer"
+            zh: "在夏季期间"
+            example:
+              en: "Many people go camping during the summer."
+              zh: "许多人夏天去露营。"
+          - text: "during the holiday"
+            zh: "在假期期间"
+            example:
+              en: "We visited several ancient towns during the holiday."
+              zh: "假期期间我们参观了几个古镇。"
+          - text: "during class"
+            zh: "上课期间"
+            example:
+              en: "Students should not use phones during class."
+              zh: "学生上课期间不应使用手机。"
+        word_family:
+          stem: "during"
+          related:
+            - "during 是介词；相关常用结构：during the holiday、during the lesson；重点掌握 during + 名词/名词短语"
+          memory_tip: "把 during 固定记成“during + 一段时间/名词”，不要直接接完整句子。"
+          recommended: "during 是介词；相关常用结构：during the holiday、during the lesson；重点掌握 during + 名词/名词短语"
+      - term: "victory"
+        ipa_uk: "/ˈvɪktəri/"
+        priority: 3
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；victory → victories"
+            senses:
+              - en: "success in a game, competition or war"
+                zh: "胜利；成功"
+                example:
+                  en: "The team celebrated its victory."
+                  zh: "球队庆祝了胜利。"
+        phrases:
+          - text: "win a victory"
+            zh: "取得胜利"
+            example:
+              en: "Hard work helped us win a victory."
+              zh: "努力帮助我们取得了胜利。"
+          - text: "a victory over"
+            zh: "战胜……的胜利"
+            example:
+              en: "The victory over the strong team gave us confidence."
+              zh: "战胜强队的胜利给了我们信心。"
+          - text: "celebrate a victory"
+            zh: "庆祝胜利"
+            example:
+              en: "The players celebrated their victory together."
+              zh: "队员们一起庆祝胜利。"
+        exam_forms:
+          - form: "victory → victories"
+            label: "辅音字母加 y 结尾，y 变 i 再加 -es"
+        word_family:
+          stem: "victory"
+          related:
+            - "victor（名词，胜利者）"
+            - "victorious（形容词，胜利的）"
+            - "victoriously（副词，胜利地）"
+          memory_tip: "victor 是“胜利者”，victory 是“胜利”，victorious 是“胜利的”。"
+          recommended: "victor（名词，胜利者）"
+      - term: "Russian"
+        ipa_uk: "/ˈrʌʃn/"
+        priority: 3
+        parts_of_speech:
+          - label: "形容词 adjective"
+            type: "adjective"
+            senses:
+              - en: "belonging to Russia or its people"
+                zh: "俄罗斯的；俄罗斯人的"
+                example:
+                  en: "We learned about Russian culture."
+                  zh: "我们了解了俄罗斯文化。"
+            comparative: "不适用"
+          - label: "名词 noun（可数/不可数名词）"
+            type: "noun"
+            countability: "通常不可数，不加复数"
+            senses:
+              - en: "a person from Russia"
+                zh: "俄罗斯人"
+                example:
+                  en: "A Russian helped us find the hotel."
+                  zh: "一位俄罗斯人帮助我们找到了旅馆。"
+              - en: "the language of Russia"
+                zh: "俄语"
+                example:
+                  en: "She can speak Russian."
+                  zh: "她会说俄语。"
+        phrases:
+          - text: "Russian culture"
+            zh: "俄罗斯文化"
+            example:
+              en: "Russian culture has a long history."
+              zh: "俄罗斯文化有悠久的历史。"
+          - text: "a Russian"
+            zh: "一名俄罗斯人"
+            example:
+              en: "A Russian helped us find the hotel."
+              zh: "一位俄罗斯人帮助我们找到了旅馆。"
+          - text: "speak Russian"
+            zh: "说俄语"
+            example:
+              en: "My friend wants to learn to speak Russian."
+              zh: "我的朋友想学说俄语。"
+        word_family:
+          stem: "Russian"
+          related:
+            - "Russia（专有名词，俄罗斯）"
+            - "Russian（形容词/名词，俄罗斯的；俄罗斯人；俄语）"
+          memory_tip: "地名 Russia 对应 Russian，后者既可表示“俄罗斯的”，也可表示“俄罗斯人/俄语”。"
+          recommended: "Russia（专有名词，俄罗斯）"
+      - term: "fight"
+        ipa_uk: "/faɪt/"
+        priority: 5
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；a fight → fights"
+            senses:
+              - en: "a physical struggle or a struggle against a problem"
+                zh: "战斗；搏斗；斗争"
+                example:
+                  en: "The firefighters had a difficult fight against the fire."
+                  zh: "消防员与大火进行了艰苦的斗争。"
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to use physical force or make a strong effort against sth"
+                zh: "打仗；打架；斗争"
+                example:
+                  en: "We must fight pollution together."
+                  zh: "我们必须共同与污染作斗争。"
+            verb_type: "可及物或不及物"
+            forms:
+              base: "fight"
+              past: "fought"
+              past_participle: "fought"
+              note: "不规则变化"
+        phrases:
+          - text: "fight for"
+            zh: "为……而斗争"
+            example:
+              en: "People fight for peace and freedom."
+              zh: "人们为和平和自由而斗争。"
+          - text: "fight with"
+            zh: "与某人打架或争吵"
+            example:
+              en: "He had a fight with his brother."
+              zh: "他和弟弟打了一架。"
+          - text: "fight back"
+            zh: "还击；反击"
+            example:
+              en: "The team fought back in the second half."
+              zh: "球队在下半场进行了反击。"
+        exam_forms:
+          - form: "fight → fought → fought"
+            label: "不规则动词变化"
+        word_family:
+          stem: "fight"
+          related:
+            - "fighter（名词，战士；斗士）"
+            - "fighting（名词/形容词，战斗；斗争的）"
+          memory_tip: "fight 加 `-er` 指“战斗的人”，加 `-ing` 指“战斗这件事”。"
+          recommended: "fighter（名词，战士；斗士）"
+      - term: "against"
+        ipa_uk: "/əˈɡenst/"
+        priority: 5
+        parts_of_speech:
+          - label: "介词 preposition"
+            type: "preposition"
+            senses:
+              - en: "opposing someone or sth"
+                zh: "反对；与……相反"
+                example:
+                  en: "Our team played against the best school in town."
+                  zh: "我们队与镇上最好的学校比赛。"
+              - en: "touching and supported by something"
+                zh: "紧靠；倚着"
+                example:
+                  en: "The bicycle was leaning against the wall."
+                  zh: "自行车靠在墙上。"
+        phrases:
+          - text: "be against"
+            zh: "反对……"
+            example:
+              en: "My parents are against wasting food."
+              zh: "我的父母反对浪费食物。"
+          - text: "against the law"
+            zh: "违法"
+            example:
+              en: "Driving without a licence is against the law."
+              zh: "无证驾驶是违法的。"
+          - text: "lean against"
+            zh: "倚靠在……上"
+            example:
+              en: "The old man leaned against the tree."
+              zh: "老人倚靠在树上。"
+        word_family:
+          stem: "against"
+          related:
+            - "相关常用表达：be against（反对）、be for（支持）；against 与 for 常构成反义对比"
+          memory_tip: "be against 表“反对”，be for 表“赞成”。"
+          recommended: "相关常用表达：be against（反对）、be for（支持）；against 与 for 常构成反义对比"
+      - term: "fight against sb/sth"
+        ipa_uk: "/faɪt əˈɡenst/"
+        priority: 4
+        parts_of_speech:
+          - label: "固定搭配 phrase"
+            type: "phrase"
+            senses:
+              - en: "to struggle against a person, disease, danger or problem"
+                zh: "与……作战；与……作斗争"
+                example:
+                  en: "We should fight against climate change."
+                  zh: "我们应该与气候变化作斗争。"
+            notes:
+              - "结构：fight against + 人/事物；fight — fought — fought"
+        phrases:
+          - text: "fight against pollution"
+            zh: "与污染作斗争"
+            example:
+              en: "All of us can fight against pollution by using less plastic."
+              zh: "我们都可以通过少用塑料来与污染作斗争。"
+          - text: "fight against disease"
+            zh: "与疾病斗争"
+            example:
+              en: "Doctors are fighting against the disease."
+              zh: "医生们正在与这种疾病作斗争。"
+          - text: "fight against unfairness"
+            zh: "反对不公平"
+            example:
+              en: "The students decided to fight against unfairness."
+              zh: "学生们决定反对不公平。"
+        confusions:
+          - "`fight for` 表示“为……而斗争”；`fight against` 表示“反对或对抗……”。"
+        word_family:
+          stem: "fight against sb/sth"
+          related:
+            - "fight（动词/名词，打架；斗争）"
+            - "fighter（名词，战士；斗士）"
+          memory_tip: "fight against 表示“对抗某人或某事”，against 后面直接接对抗对象；fight for 表示“为某目标而斗争”。"
+          recommended: "fight（动词/名词，打架；斗争）"
+      - term: "artwork"
+        ipa_uk: "/ˈɑːtwɜːk/"
+        priority: 2
+        parts_of_speech:
+          - label: "名词 noun（可数/不可数名词）"
+            type: "noun"
+            countability: "通常作不可数集合名词；表示一件作品时可说 an artwork"
+            senses:
+              - en: "a painting, drawing or other work of art"
+                zh: "艺术作品；插图"
+                example:
+                  en: "The museum has an interesting artwork by a young artist."
+                  zh: "博物馆里有一件年轻艺术家的有趣艺术作品。"
+        phrases:
+          - text: "a work of art"
+            zh: "一件艺术品"
+            example:
+              en: "This painting is a beautiful work of art."
+              zh: "这幅画是一件美丽的艺术品。"
+          - text: "original artwork"
+            zh: "原创艺术作品"
+            example:
+              en: "The poster uses original artwork."
+              zh: "这张海报使用了原创艺术作品。"
+          - text: "artwork by"
+            zh: "由……创作的艺术作品"
+            example:
+              en: "The gallery displayed artwork by local students."
+              zh: "画廊展出了当地学生创作的艺术作品。"
+        word_family:
+          stem: "artwork"
+          related:
+            - "artist（名词，艺术家）"
+            - "artistic（形容词，艺术的）"
+            - "artistically（副词，以艺术的方式）"
+          memory_tip: "art 加 `-ist` 成 artist，加 `-ic` 成 artistic，再加 `-ally` 成副词。"
+          recommended: "artist（名词，艺术家）"
+      - term: "thousands of"
+        ipa_uk: "/ˈθaʊzəndz əv/"
+        priority: 5
+        parts_of_speech:
+          - label: "数量短语 quantity phrase"
+            type: "phrase"
+            senses:
+              - en: "a very large number of, more than a thousand"
+                zh: "数以千计的；成千上万的"
+                example:
+                  en: "Thousands of people visit the ancient town every year."
+                  zh: "每年有成千上万的人参观这座古镇。"
+            notes:
+              - "结构：thousands of + 可数名词复数；具体数字前不加 of，如 two thousand students"
+        phrases:
+          - text: "thousands of people"
+            zh: "成千上万的人"
+            example:
+              en: "Thousands of people took part in the charity walk."
+              zh: "成千上万的人参加了慈善步行活动。"
+          - text: "thousands of years"
+            zh: "数千年"
+            example:
+              en: "This ancient bridge has stood for thousands of years."
+              zh: "这座古桥已经矗立了数千年。"
+          - text: "thousands upon thousands of"
+            zh: "成千上万的，强调数量很大"
+            example:
+              en: "Thousands upon thousands of stars filled the sky."
+              zh: "成千上万的星星布满了天空。"
+        word_family:
+          stem: "thousands of"
+          related:
+            - "thousand（数词，一千）；hundreds of、millions of 是相同结构"
+          memory_tip: "具体数字后用 two thousand；表示“成千上万”才用 thousands of + 复数名词。"
+          recommended: "thousand（数词，一千）；hundreds of、millions of 是相同结构"
+      - term: "tear"
+        ipa_uk: "/tɪə(r)/"
+        priority: 3
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；a tear → tears"
+            senses:
+              - en: "a drop of liquid that comes from your eye when you cry"
+                zh: "眼泪；泪水"
+                example:
+                  en: "A tear rolled down her cheek."
+                  zh: "一滴眼泪从她的脸颊滑落。"
+            notes:
+              - "语法辨析：tear /teə(r)/ 还可作动词“撕裂”，与本词义发音不同。"
+        phrases:
+          - text: "tears of joy"
+            zh: "喜悦的泪水"
+            example:
+              en: "Her eyes filled with tears of joy."
+              zh: "她的眼里充满了喜悦的泪水。"
+          - text: "burst into tears"
+            zh: "突然哭起来"
+            example:
+              en: "The little girl burst into tears after losing her toy."
+              zh: "小女孩丢了玩具后突然哭了起来。"
+          - text: "in tears"
+            zh: "含泪；哭泣"
+            example:
+              en: "He was in tears when he heard the news."
+              zh: "听到这个消息时他哭了。"
+        word_family:
+          stem: "tear"
+          related:
+            - "tearful（形容词，含泪的）"
+            - "tearfully（副词，含泪地）"
+          memory_tip: "tear 加 `-ful` 表“充满眼泪的”，再加 `-ly` 表“含泪地”。"
+          recommended: "tearful（形容词，含泪的）"
+      - term: "remind"
+        ipa_uk: "/rɪˈmaɪnd/"
+        priority: 5
+        parts_of_speech:
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to make someone remember sth"
+                zh: "使想起"
+                example:
+                  en: "This song reminds me of my childhood."
+                  zh: "这首歌使我想起了童年。"
+              - en: "to tell someone not to forget something"
+                zh: "提醒"
+                example:
+                  en: "Please remind me to bring my guidebook."
+                  zh: "请提醒我带上旅行指南。"
+            verb_type: "及物动词"
+            forms:
+              base: "remind"
+              past: "reminded"
+              past_participle: "reminded"
+              note: "规则变化"
+        phrases:
+          - text: "remind sb of sth"
+            zh: "使某人想起某事"
+            example:
+              en: "The old photo reminds me of my grandparents."
+              zh: "这张旧照片使我想起了祖父母。"
+          - text: "remind sb to do sth"
+            zh: "提醒某人做某事"
+            example:
+              en: "Please remind Tom to take his medicine."
+              zh: "请提醒汤姆吃药。"
+          - text: "remind sb that"
+            zh: "提醒某人……"
+            example:
+              en: "The sign reminds us that the lake is dangerous."
+              zh: "告示提醒我们湖很危险。"
+        word_family:
+          stem: "remind"
+          related:
+            - "reminder（名词，提醒；提示）"
+            - "remind（动词，提醒；使想起）"
+          memory_tip: "remind 可拆为 re-（再次）+ mind（想起），reminder 是“提醒物”。"
+          recommended: "reminder（名词，提醒；提示）"
+      - term: "peace"
+        ipa_uk: "/piːs/"
+        priority: 5
+        parts_of_speech:
+          - label: "名词 noun（不可数名词）"
+            type: "noun"
+            countability: "通常作不可数名词；peace 没有普通复数"
+            senses:
+              - en: "a situation in which there is no war or fighting"
+                zh: "和平；太平"
+                example:
+                  en: "Everyone hopes to live in peace."
+                  zh: "每个人都希望生活在和平中。"
+              - en: "a calm and quiet state"
+                zh: "安宁；平静"
+                example:
+                  en: "The quiet scenery brought me peace."
+                  zh: "安静的景色带给我平静。"
+        phrases:
+          - text: "world peace"
+            zh: "世界和平"
+            example:
+              en: "People around the world work for world peace."
+              zh: "全世界的人都为世界和平而努力。"
+          - text: "make peace"
+            zh: "讲和；和解"
+            example:
+              en: "The two friends made peace after the fight."
+              zh: "两个朋友打架后和解了。"
+          - text: "keep the peace"
+            zh: "维护和平或秩序"
+            example:
+              en: "The police were there to keep the peace."
+              zh: "警察在那里维护和平与秩序。"
+          - text: "in peace"
+            zh: "和平地；安静地"
+            example:
+              en: "The family lived in peace for many years."
+              zh: "这个家庭多年来和平地生活。"
+        word_family:
+          stem: "peace"
+          related:
+            - "peaceful（形容词，和平的；宁静的）"
+            - "peacefully（副词，和平地）"
+          memory_tip: "peace 加 `-ful` 表“充满和平的”，再加 `-ly` 变副词。"
+          recommended: "peaceful（形容词，和平的；宁静的）"
+      - term: "easily"
+        ipa_uk: "/ˈiːzəli/"
+        priority: 5
+        parts_of_speech:
+          - label: "副词 adverb"
+            type: "adverb"
+            senses:
+              - en: "without difficulty"
+                zh: "容易地；轻易地"
+                example:
+                  en: "With practice, you can easily improve your English."
+                  zh: "通过练习，你可以轻松提高英语。"
+              - en: "by far; clearly"
+                zh: "明显地；远远地"
+                example:
+                  en: "This is easily the best artwork in the exhibition."
+                  zh: "这显然是展览中最好的艺术品。"
+        phrases:
+          - text: "easily understand"
+            zh: "容易理解"
+            example:
+              en: "The teacher explained the rule so that we could easily understand it."
+              zh: "老师解释了规则，以便我们能够轻松理解。"
+          - text: "easily the best"
+            zh: "显然是最好的"
+            example:
+              en: "She is easily the best player on the team."
+              zh: "她显然是队里最好的运动员。"
+          - text: "not easily"
+            zh: "不轻易地"
+            example:
+              en: "He does not give up easily."
+              zh: "他不会轻易放弃。"
+        word_family:
+          stem: "easily"
+          related:
+            - "easy（形容词，容易的）"
+            - "ease（名词/动词，轻松；缓解）"
+            - "uneasy（形容词，不安的）"
+          memory_tip: "easy 变 easily 时把 `y` 变 `i` 再加 `-ly`；uneasy 加 `un-` 表“不安的”。"
+          recommended: "easy（形容词，容易的）"
+      - term: "forget"
+        ipa_uk: "/fəˈɡet/"
+        priority: 5
+        parts_of_speech:
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to fail to remember something or someone"
+                zh: "忘记；遗忘"
+                example:
+                  en: "Don't forget your passport."
+                  zh: "别忘了带护照。"
+            verb_type: "及物或不及物动词"
+            forms:
+              base: "forget"
+              past: "forgot"
+              past_participle: "forgotten"
+              note: "不规则变化"
+        phrases:
+          - text: "forget to do sth"
+            zh: "忘记做某事"
+            example:
+              en: "I forgot to lock the door."
+              zh: "我忘记锁门了。"
+          - text: "forget doing sth"
+            zh: "忘记做过某事"
+            example:
+              en: "I will never forget meeting my first English teacher."
+              zh: "我永远不会忘记见到我的第一位英语老师。"
+        exam_forms:
+          - form: "forget → forgot → forgotten"
+            label: "不规则动词变化"
+          - form: "forget → forgetting"
+            label: "末尾 t 双写后加 -ing"
+        word_family:
+          stem: "forget"
+          related:
+            - "forgetful（形容词，健忘的）"
+            - "forgetfulness（名词，健忘）"
+          memory_tip: "forget to do 是“忘记要做”，forget doing 是“忘记做过”；注意 forgot 是过去式，forgotten 是过去分词。"
+          recommended: "forgetful（形容词，健忘的）"
+      - term: "noon"
+        ipa_uk: "/nuːn/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（不可数名词）"
+            type: "noun"
+            countability: "不可数；通常不加复数"
+            senses:
+              - en: "twelve o'clock in the middle of the day"
+                zh: "正午；中午"
+                example:
+                  en: "We arrived at noon."
+                  zh: "我们中午到达。"
+        phrases:
+          - text: "at noon"
+            zh: "在中午"
+            example:
+              en: "The train leaves at noon."
+              zh: "火车中午出发。"
+          - text: "by noon"
+            zh: "到中午为止"
+            example:
+              en: "Please finish the work by noon."
+              zh: "请在中午前完成工作。"
+        word_family:
+          stem: "noon"
+          related:
+            - "noon（正午）"
+            - "noonday（正午的；正午）"
+          memory_tip: "at noon 表示“在中午”，by noon 表示“到中午为止”。"
+          recommended: "noon（正午）"
+      - term: "sick"
+        ipa_uk: "/sɪk/"
+        priority: 5
+        parts_of_speech:
+          - label: "形容词 adjective"
+            type: "adjective"
+            senses:
+              - en: "not well; suffering from an illness"
+                zh: "生病的；不舒服的"
+                example:
+                  en: "She stayed at home because she was sick."
+                  zh: "她因为生病待在家里。"
+              - en: "feeling that you are going to vomit"
+                zh: "恶心的"
+                example:
+                  en: "I felt sick after the long bus journey."
+                  zh: "长途乘车后我感到恶心。"
+            comparative: "sicker"
+            superlative: "sickest"
+            antonyms:
+              - "well"
+              - "healthy"
+        phrases:
+          - text: "feel sick"
+            zh: "感到恶心；感到不舒服"
+            example:
+              en: "I feel sick when I read in a car."
+              zh: "我坐车看书时会感到恶心。"
+          - text: "be sick"
+            zh: "生病；不舒服"
+            example:
+              en: "Tom is sick and cannot come to school today."
+              zh: "汤姆生病了，今天不能来学校。"
+        exam_forms:
+          - form: "sick → sickness"
+            label: "加 -ness 构成名词"
+        word_family:
+          stem: "sick"
+          related:
+            - "sickness（名词，疾病；恶心）"
+            - "sickly（形容词，病弱的）"
+          memory_tip: "sick 可表示“生病的”或“恶心的”，由上下文判断。"
+          recommended: "sickness（名词，疾病；恶心）"
+      - term: "metro"
+        ipa_uk: "/ˈmetrəʊ/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；metro → metros"
+            senses:
+              - en: "an underground railway system in a city"
+                zh: "地下铁道系统"
+                example:
+                  en: "We took the metro to the city centre."
+                  zh: "我们乘地铁去了市中心。"
+        phrases:
+          - text: "take the metro"
+            zh: "乘地铁"
+            example:
+              en: "You can take the metro to the museum."
+              zh: "你可以乘地铁去博物馆。"
+        word_family:
+          stem: "metro"
+          related:
+            - "metro（地铁）"
+            - "metropolitan（形容词/名词，大都市的；大都市人）"
+          memory_tip: "metro 与 metropolitan 都和“城市/大都市”有关，take the metro 表示“乘地铁”。"
+          recommended: "metro（地铁）"
+      - term: "station"
+        ipa_uk: "/ˈsteɪʃn/"
+        priority: 5
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；station → stations"
+            senses:
+              - en: "a place where trains or buses stop; an office or building for a particular service"
+                zh: "车站；所；局"
+                example:
+                  en: "We arrived at the station before six."
+                  zh: "我们六点前到达了车站。"
+        phrases:
+          - text: "train station"
+            zh: "火车站"
+            example:
+              en: "The train station is near the hotel."
+              zh: "火车站在旅馆附近。"
+          - text: "police station"
+            zh: "警察局"
+            example:
+              en: "The police station is next to the bank."
+              zh: "警察局在银行旁边。"
+          - text: "at the station"
+            zh: "在车站"
+            example:
+              en: "I will meet you at the station."
+              zh: "我会在车站见你。"
+        word_family:
+          stem: "station"
+          related:
+            - "stationary（形容词，固定的）"
+            - "stationery（名词，文具），二者拼写和含义不同"
+          memory_tip: "station 可表示“车站、局、所”；stationary 表“固定的”，stationery 表“文具”。"
+          recommended: "stationary（形容词，固定的）"
+      - term: "palace"
+        ipa_uk: "/ˈpæləs/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；palace → palaces"
+            senses:
+              - en: "the official home of a king, queen or other important person"
+                zh: "王宫；宫殿"
+                example:
+                  en: "The tourists visited the old palace."
+                  zh: "游客参观了那座古老的宫殿。"
+        phrases:
+          - text: "the Palace Museum"
+            zh: "故宫博物院"
+            example:
+              en: "The Palace Museum is in the centre of Beijing."
+              zh: "故宫博物院在北京市中心。"
+          - text: "a royal palace"
+            zh: "王宫"
+            example:
+              en: "The guide told us about the royal palace."
+              zh: "导游给我们讲了王宫的情况。"
+        word_family:
+          stem: "palace"
+          related:
+            - "palace（宫殿）"
+            - "Palace Museum（故宫博物院）"
+          memory_tip: "palace 常与 royal、king、queen、museum 等词一起记。"
+          recommended: "palace（宫殿）"
+      - term: "accordion"
+        ipa_uk: "/əˈkɔːdiən/"
+        priority: 2
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；accordion → accordions"
+            senses:
+              - en: "a musical instrument that you play by stretching and squeezing it"
+                zh: "手风琴"
+                example:
+                  en: "He can play the accordion very well."
+                  zh: "他手风琴拉得很好。"
+        phrases:
+          - text: "play the accordion"
+            zh: "拉手风琴"
+            example:
+              en: "My sister learned to play the accordion at school."
+              zh: "我妹妹在学校学会了拉手风琴。"
+        word_family:
+          stem: "accordion"
+          related:
+            - "accordion player（名词，手风琴演奏者）"
+          memory_tip: "乐器前常用 play the；play the accordion 表示“拉手风琴”。"
+          recommended: "accordion player（名词，手风琴演奏者）"
+      - term: "get together"
+        ipa_uk: "/ɡet təˈɡeðə(r)/"
+        priority: 4
+        parts_of_speech:
+          - label: "动词短语 phrasal verb"
+            type: "phrasal verb"
+            senses:
+              - en: "to meet and spend time together"
+                zh: "聚会；相聚"
+                example:
+                  en: "Let's get together after the exams."
+                  zh: "考试后我们聚一聚吧。"
+        phrases:
+          - text: "get together with sb"
+            zh: "和某人聚会"
+            example:
+              en: "I often get together with my classmates at weekends."
+              zh: "我周末经常和同学聚会。"
+        word_family:
+          stem: "get together"
+          related:
+            - "get（得到；变得）+ together（一起）= get together（聚在一起）"
+          memory_tip: "together 是“一起”，get together 直接联想“聚到一起”。"
+          recommended: "get（得到；变得）+ together（一起）= get together（聚在一起）"
+      - term: "in the sun"
+        ipa_uk: "/ɪn ðə sʌn/"
+        priority: 3
+        parts_of_speech:
+          - label: "介词短语 prepositional phrase"
+            type: "phrase"
+            senses:
+              - en: "in a place where the sun is shining"
+                zh: "在阳光下"
+                example:
+                  en: "The children played in the sun all afternoon."
+                  zh: "孩子们整个下午都在阳光下玩耍。"
+        phrases:
+          - text: "sit in the sun"
+            zh: "坐在阳光下"
+            example:
+              en: "My grandfather likes to sit in the sun."
+              zh: "我爷爷喜欢坐在阳光下。"
+        word_family:
+          stem: "in the sun"
+          related:
+            - "sun（太阳）→ sunny（形容词，晴朗的；阳光充足的）"
+          memory_tip: "sun 是名词“太阳”，sunny 是“充满阳光的”。"
+          recommended: "sun（太阳）→ sunny（形容词，晴朗的；阳光充足的）"
+      - term: "tower"
+        ipa_uk: "/ˈtaʊə(r)/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；tower → towers"
+            senses:
+              - en: "a tall narrow building or structure"
+                zh: "塔；塔楼"
+                example:
+                  en: "We climbed to the top of the tower."
+                  zh: "我们爬到了塔顶。"
+        phrases:
+          - text: "clock tower"
+            zh: "钟楼"
+            example:
+              en: "The old clock tower is in the town centre."
+              zh: "那座古老的钟楼在市中心。"
+          - text: "tower over sb"
+            zh: "高耸于某人之上"
+            example:
+              en: "The tall building towers over the small houses."
+              zh: "那座高楼耸立在小房子之上。"
+        word_family:
+          stem: "tower"
+          related:
+            - "tower（塔）"
+            - "towering（形容词，高耸的）"
+          memory_tip: "tower 是名词“塔”，tower over 表示“高耸于……之上”。"
+          recommended: "tower（塔）"
+      - term: "might"
+        ipa_uk: "/maɪt/"
+        priority: 4
+        parts_of_speech:
+          - label: "情态动词 modal verb"
+            type: "modal verb"
+            senses:
+              - en: "used to say that something is possible"
+                zh: "可能；可以"
+                example:
+                  en: "It might rain this evening."
+                  zh: "今天晚上可能会下雨。"
+            verb_type: "情态动词；后接动词原形"
+            forms:
+              text: "没有人称变化；否定式为 might not"
+        phrases:
+          - text: "might be"
+            zh: "可能是"
+            example:
+              en: "That might be the right answer."
+              zh: "那可能是正确答案。"
+          - text: "might do sth"
+            zh: "可能做某事"
+            example:
+              en: "We might go shopping after lunch."
+              zh: "午饭后我们可能去购物。"
+        word_family:
+          stem: "might"
+          related:
+            - "may（可能；可以）与 might（可能；可以）都是情态动词"
+          memory_tip: "might 后接动词原形，语气通常比 may 表示的可能性更不确定。"
+          recommended: "may（可能；可以）与 might（可能；可以）都是情态动词"
+      - term: "budget"
+        ipa_uk: "/ˈbʌdʒɪt/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；budget → budgets"
+            senses:
+              - en: "an amount of money available for a particular purpose"
+                zh: "预算"
+                example:
+                  en: "We planned the trip on a small budget."
+                  zh: "我们用很少的预算计划了这次旅行。"
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to plan how much money you can spend"
+                zh: "把……编入预算；精打细算"
+                example:
+                  en: "We need to budget for food and transport."
+                  zh: "我们需要为食物和交通费用做预算。"
+            verb_type: "及物或不及物"
+            forms:
+              base: "budget"
+              past: "budgeted"
+              past_participle: "budgeted"
+              note: "规则变化"
+        phrases:
+          - text: "on a budget"
+            zh: "按预算；预算有限"
+            example:
+              en: "We travelled on a tight budget."
+              zh: "我们的旅行预算很紧。"
+          - text: "within budget"
+            zh: "在预算之内"
+            example:
+              en: "The school completed the project within budget."
+              zh: "学校在预算之内完成了项目。"
+        word_family:
+          stem: "budget"
+          related:
+            - "budget（预算）"
+            - "budget-friendly（形容词，经济实惠的）"
+          memory_tip: "on a budget 表示“按预算生活”，within budget 表示“没有超出预算”。"
+          recommended: "budget（预算）"
+      - term: "passport"
+        ipa_uk: "/ˈpɑːspɔːt/"
+        priority: 5
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；passport → passports"
+            senses:
+              - en: "an official document that you need when travelling to another country"
+                zh: "护照"
+                example:
+                  en: "You must take your passport when you travel abroad."
+                  zh: "出国旅行时你必须带护照。"
+        phrases:
+          - text: "show your passport"
+            zh: "出示护照"
+            example:
+              en: "Please show your passport at the border."
+              zh: "请在边境出示护照。"
+          - text: "passport number"
+            zh: "护照号码"
+            example:
+              en: "Write your passport number on the form."
+              zh: "在表格上写下你的护照号码。"
+        word_family:
+          stem: "passport"
+          related:
+            - "pass（通过）+ port（港口）= passport（护照）"
+          memory_tip: "passport 可联想为“通过港口/关口的证件”。"
+          recommended: "pass（通过）+ port（港口）= passport（护照）"
+      - term: "forgetful"
+        ipa_uk: "/fəˈɡetfl/"
+        priority: 3
+        parts_of_speech:
+          - label: "形容词 adjective"
+            type: "adjective"
+            senses:
+              - en: "often forgetting things"
+                zh: "健忘的；好忘事的"
+                example:
+                  en: "My grandfather is becoming forgetful."
+                  zh: "我的爷爷变得越来越健忘。"
+            comparative: "more forgetful"
+            superlative: "most forgetful"
+            antonyms:
+              - "not forgetful"
+              - "good at remembering（记性好的）。"
+        phrases:
+          - text: "be forgetful"
+            zh: "健忘"
+            example:
+              en: "He is forgetful and often loses his keys."
+              zh: "他很健忘，经常丢钥匙。"
+        word_family:
+          stem: "forgetful"
+          related:
+            - "forget（动词，忘记）"
+            - "forgetfulness（名词，健忘）"
+          memory_tip: "forget 加 `-ful` 表示“充满忘记的状态”，即“健忘的”。"
+          recommended: "forget（动词，忘记）"
+      - term: "faraway"
+        ipa_uk: "/ˈfɑːrəweɪ; ˌfɑːrəˈweɪ/"
+        priority: 2
+        parts_of_speech:
+          - label: "形容词 adjective"
+            type: "adjective"
+            senses:
+              - en: "far from the place where you are; distant"
+                zh: "远方的；遥远的"
+                example:
+                  en: "She dreamed of travelling to a faraway land."
+                  zh: "她梦想去一个遥远的地方旅行。"
+            comparative: "通常不用于比较级和最高级"
+            antonyms:
+              - "nearby（附近的）"
+        phrases:
+          - text: "a faraway place"
+            zh: "遥远的地方"
+            example:
+              en: "The story takes us to a faraway place."
+              zh: "这个故事把我们带到了一个遥远的地方。"
+        word_family:
+          stem: "faraway"
+          related:
+            - "far（远的）+ away（离开；远离）= faraway（遥远的）"
+          memory_tip: "faraway 直接拆为 far + away，两个“远”的意思叠加。"
+          recommended: "far（远的）+ away（离开；远离）= faraway（遥远的）"
+      - term: "regular"
+        ipa_uk: "/ˈreɡjələ(r)/"
+        priority: 5
+        parts_of_speech:
+          - label: "形容词 adjective"
+            type: "adjective"
+            senses:
+              - en: "usual, normal or happening often"
+                zh: "平常的；有规律的"
+                example:
+                  en: "Regular exercise is good for your health."
+                  zh: "有规律的锻炼对健康有好处。"
+            comparative: "more regular"
+            superlative: "most regular"
+            antonyms:
+              - "irregular（不规则的）"
+        phrases:
+          - text: "regular exercise"
+            zh: "经常锻炼；规律运动"
+            example:
+              en: "Regular exercise helps us stay healthy."
+              zh: "经常锻炼有助于我们保持健康。"
+          - text: "on a regular basis"
+            zh: "定期地"
+            example:
+              en: "The library checks its books on a regular basis."
+              zh: "图书馆定期检查书籍。"
+        word_family:
+          stem: "regular"
+          related:
+            - "regularly（副词，定期地）"
+            - "irregular（形容词，不规则的）"
+          memory_tip: "regular 表“有规律的”，加 ir- 变成反义词 irregular。"
+          recommended: "regularly（副词，定期地）"
+      - term: "countryside"
+        ipa_uk: "/ˈkʌntrisaɪd/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（不可数名词）"
+            type: "noun"
+            countability: "不可数；通常不加复数"
+            senses:
+              - en: "land outside towns and cities, with fields and farms"
+                zh: "乡村；农村"
+                example:
+                  en: "My grandparents live in the countryside."
+                  zh: "我的祖父母住在乡村。"
+        phrases:
+          - text: "in the countryside"
+            zh: "在乡村"
+            example:
+              en: "We spent the weekend in the countryside."
+              zh: "我们在乡村度过了周末。"
+        word_family:
+          stem: "countryside"
+          related:
+            - "country（国家；乡村）+ side（区域）= countryside（乡村地区）"
+          memory_tip: "countryside 可拆为 country + side，表示“城市之外的乡村一带”。"
+          recommended: "country（国家；乡村）+ side（区域）= countryside（乡村地区）"
+      - term: "turn around"
+        ipa_uk: "/tɜːn əˈraʊnd/"
+        priority: 4
+        parts_of_speech:
+          - label: "动词短语 phrasal verb"
+            type: "phrasal verb"
+            senses:
+              - en: "to turn so that you face the opposite direction; to turn something over"
+                zh: "转身；翻转"
+                example:
+                  en: "He turned around when he heard his name."
+                  zh: "听到自己的名字时，他转过身来。"
+        phrases:
+          - text: "turn around"
+            zh: "转身"
+            example:
+              en: "Please turn around and look at the picture."
+              zh: "请转过身来看看这幅画。"
+          - text: "turn sth around"
+            zh: "把某物翻转"
+            example:
+              en: "Turn the card around to read the other side."
+              zh: "把卡片翻过来看看另一面。"
+        word_family:
+          stem: "turn around"
+          related:
+            - "turn（转动；变成）+ around（周围；转过来）= turn around（转身；翻转）"
+          memory_tip: "around 有“转过来”的感觉，turn around 就是“转身”。"
+          recommended: "turn（转动；变成）+ around（周围；转过来）= turn around（转身；翻转）"
+      - term: "surprised"
+        ipa_uk: "/səˈpraɪzd/"
+        priority: 5
+        parts_of_speech:
+          - label: "形容词 adjective"
+            type: "adjective"
+            senses:
+              - en: "feeling surprise because something unexpected has happened"
+                zh: "惊奇的；惊讶的"
+                example:
+                  en: "I was surprised by the good news."
+                  zh: "这个好消息让我感到惊讶。"
+            comparative: "通常不用于比较级和最高级"
+            antonyms:
+              - "unsurprised（不惊讶的）"
+              - "not surprised"
+        phrases:
+          - text: "be surprised at sth"
+            zh: "对某事感到惊讶"
+            example:
+              en: "We were surprised at the result."
+              zh: "我们对结果感到惊讶。"
+          - text: "be surprised to do sth"
+            zh: "惊讶地做某事"
+            example:
+              en: "She was surprised to see her old friend."
+              zh: "她惊讶地见到了老朋友。"
+        exam_forms:
+          - form: "surprise → surprised → surprising"
+            label: "-ed 形容人的感受；-ing 形容事物令人感到……"
+        word_family:
+          stem: "surprised"
+          related:
+            - "surprise（名词/动词，惊奇；使惊讶）"
+            - "surprising（形容词，令人惊讶的）"
+          memory_tip: "surprised 描述人的感受，surprising 描述引起感受的事物。"
+          recommended: "surprise（名词/动词，惊奇；使惊讶）"
+      - term: "deer"
+        ipa_uk: "/dɪə(r)/"
+        priority: 3
+        parts_of_speech:
+          - label: "名词 noun（单复数同形）"
+            type: "noun"
+            senses:
+              - en: "a large wild animal with long legs; the plural is also deer"
+                zh: "鹿"
+                example:
+                  en: "We saw three deer in the forest."
+                  zh: "我们在森林里看到了三只鹿。"
+            countability: "可数；单数 a deer，复数 deer"
+        exam_forms:
+          - form: "deer → deer"
+            label: "单复数同形"
+        phrases:
+          - text: "a herd of deer"
+            zh: "一群鹿"
+            example:
+              en: "A herd of deer crossed the road."
+              zh: "一群鹿穿过了马路。"
+        word_family:
+          stem: "deer"
+          related:
+            - "deer（鹿）"
+            - "deer park（鹿苑）"
+          memory_tip: "deer 的单复数同形，数量词后仍用 deer，如 three deer。"
+          recommended: "deer（鹿）"
+      - term: "probably"
+        ipa_uk: "/ˈprɒbəbli/"
+        priority: 5
+        parts_of_speech:
+          - label: "副词 adverb"
+            type: "adverb"
+            senses:
+              - en: "used to say that something is likely to happen or be true"
+                zh: "很可能；大概"
+                example:
+                  en: "She will probably arrive before noon."
+                  zh: "她很可能在中午前到达。"
+        phrases:
+          - text: "probably be"
+            zh: "很可能是"
+            example:
+              en: "It will probably be cold tomorrow."
+              zh: "明天很可能会很冷。"
+          - text: "probably do sth"
+            zh: "很可能做某事"
+            example:
+              en: "We will probably go shopping this afternoon."
+              zh: "今天下午我们很可能去购物。"
+        word_family:
+          stem: "probably"
+          related:
+            - "probable（形容词，可能的）"
+            - "probability（名词，可能性）"
+          memory_tip: "probably 是 probable 加 `-ly`，表示“很可能地”；通常放在实义动词前、be 后。"
+          recommended: "probable（形容词，可能的）"
+      - term: "look for"
+        ipa_uk: "/lʊk fɔː(r)/"
+        priority: 5
+        parts_of_speech:
+          - label: "动词短语 phrasal verb"
+            type: "phrasal verb"
+            senses:
+              - en: "to try to find someone or something"
+                zh: "寻找"
+                example:
+                  en: "I am looking for my keys."
+                  zh: "我正在寻找我的钥匙。"
+        phrases:
+          - text: "look for sth"
+            zh: "寻找某物"
+            example:
+              en: "She is looking for her passport."
+              zh: "她正在寻找她的护照。"
+          - text: "look for sb"
+            zh: "寻找某人"
+            example:
+              en: "The teacher is looking for Tom."
+              zh: "老师正在找汤姆。"
+        word_family:
+          stem: "look for"
+          related:
+            - "look（看）+ for（为了）= look for（寻找）"
+          memory_tip: "look for 强调“寻找”，look at 强调“看”，look after 表示“照顾”。"
+          recommended: "look（看）+ for（为了）= look for（寻找）"
+      - term: "Guest-Greeting Pine"
+        ipa_uk: "/ˈɡest ˌɡriːtɪŋ paɪn/"
+        priority: 1
+        parts_of_speech:
+          - label: "专有名词 proper noun"
+            type: "proper noun"
+            senses:
+              - en: "a famous pine tree that seems to welcome visitors"
+                zh: "迎客松"
+                example:
+                  en: "Visitors often take photos of the Guest-Greeting Pine."
+                  zh: "游客经常给迎客松拍照。"
+        phrases:
+          - text: "take photos of the Guest-Greeting Pine"
+            zh: "给迎客松拍照"
+            example:
+              en: "We took photos of the Guest-Greeting Pine on the mountain."
+              zh: "我们在山上给迎客松拍了照片。"
+        word_family:
+          stem: "Guest-Greeting Pine"
+          related:
+            - "guest（客人）+ greeting（问候）+ pine（松树）"
+          memory_tip: "Guest-Greeting Pine 可拆为“欢迎客人的松树”，即迎客松。"
+          recommended: "guest（客人）+ greeting（问候）+ pine（松树）"
+      - term: "Sea of Clouds"
+        ipa_uk: "/siː əv klaʊdz/"
+        priority: 1
+        parts_of_speech:
+          - label: "专有名词 proper noun"
+            type: "proper noun"
+            senses:
+              - en: "a view of clouds spread below a mountain like a sea"
+                zh: "云海"
+                example:
+                  en: "We watched the sunrise above the Sea of Clouds."
+                  zh: "我们在云海上方观看了日出。"
+        phrases:
+          - text: "above the Sea of Clouds"
+            zh: "在云海上方"
+            example:
+              en: "The mountain looks beautiful above the Sea of Clouds."
+              zh: "云海上方的山景很美。"
+        word_family:
+          stem: "Sea of Clouds"
+          related:
+            - "sea（海）+ clouds（云）= Sea of Clouds（云海）"
+          memory_tip: "把云层想象成海面，Sea of Clouds 就是“云的海洋”。"
+          recommended: "sea（海）+ clouds（云）= Sea of Clouds（云海）"
+      - term: "Seattle"
+        ipa_uk: "/siˈætl/"
+        priority: 1
+        parts_of_speech:
+          - label: "专有名词 proper noun"
+            type: "proper noun"
+            senses:
+              - en: "a city in the north-western United States"
+                zh: "西雅图"
+                example:
+                  en: "Seattle is known for its rainy weather."
+                  zh: "西雅图以多雨的天气而闻名。"
+        phrases:
+          - text: "in Seattle"
+            zh: "在西雅图"
+            example:
+              en: "My cousin studies in Seattle."
+              zh: "我的表兄弟在西雅图学习。"
+        word_family:
+          stem: "Seattle"
+          related:
+            - "Seattle（西雅图）"
+            - "Seattle weather（西雅图天气）"
+          memory_tip: "把 Seattle 与 rainy weather、the United States 一起记。"
+          recommended: "Seattle（西雅图）"
+      - term: "Red Square"
+        ipa_uk: "/red skweə(r)/"
+        priority: 1
+        parts_of_speech:
+          - label: "专有名词 proper noun"
+            type: "proper noun"
+            senses:
+              - en: "a famous square in Moscow"
+                zh: "红场"
+                example:
+                  en: "We took photos in Red Square."
+                  zh: "我们在红场拍了照片。"
+        phrases:
+          - text: "in Red Square"
+            zh: "在红场"
+            example:
+              en: "Many tourists walk in Red Square every day."
+              zh: "每天有许多游客在红场散步。"
+        word_family:
+          stem: "Red Square"
+          related:
+            - "red（红色的）+ square（广场）= Red Square（红场）"
+          memory_tip: "专有地名按“颜色 + 地点”整体记忆。"
+          recommended: "red（红色的）+ square（广场）= Red Square（红场）"
+      - term: "Alexander Garden"
+        ipa_uk: "/ˌælɪɡˈzɑːndə(r) ˈɡɑːdn/"
+        priority: 1
+        parts_of_speech:
+          - label: "专有名词 proper noun"
+            type: "proper noun"
+            senses:
+              - en: "a famous garden in Moscow"
+                zh: "亚历山大花园"
+                example:
+                  en: "We walked through Alexander Garden near the Kremlin."
+                  zh: "我们步行穿过了克里姆林宫附近的亚历山大花园。"
+        phrases:
+          - text: "walk through Alexander Garden"
+            zh: "步行穿过亚历山大花园"
+            example:
+              en: "Many visitors walk through Alexander Garden every day."
+              zh: "每天有许多游客步行穿过亚历山大花园。"
+        word_family:
+          stem: "Alexander Garden"
+          related:
+            - "garden（名词，花园）"
+            - "gardener（名词，园丁）"
+          memory_tip: "Garden 是“花园”，Alexander Garden 可直接按“亚历山大花园”整体记忆。"
+          recommended: "garden（名词，花园）"
+      - term: "Vincent"
+        ipa_uk: "/ˈvɪnsnt/"
+        priority: 1
+        parts_of_speech:
+          - label: "专有名词 proper noun"
+            type: "proper noun"
+            senses:
+              - en: "a male first name"
+                zh: "文森特"
+                example:
+                  en: "Vincent is a friend of my family."
+                  zh: "文森特是我家人的朋友。"
+        phrases:
+          - text: "Vincent van Gogh"
+            zh: "文森特·梵高"
+            example:
+              en: "Vincent van Gogh was a famous painter."
+              zh: "文森特·梵高是一位著名画家。"
+        word_family:
+          stem: "Vincent"
+          related:
+            - "Vincent（人名）"
+            - "Vincent van Gogh（文森特·梵高）"
+          memory_tip: "Vincent 是人名，首字母要大写。"
+          recommended: "Vincent（人名）"
+      - term: "Moscow"
+        ipa_uk: "/ˈmɒskəʊ/"
+        priority: 1
+        parts_of_speech:
+          - label: "专有名词 proper noun"
+            type: "proper noun"
+            senses:
+              - en: "the capital city of Russia"
+                zh: "莫斯科"
+                example:
+                  en: "Moscow is the capital of Russia."
+                  zh: "莫斯科是俄罗斯的首都。"
+        phrases:
+          - text: "in Moscow"
+            zh: "在莫斯科"
+            example:
+              en: "My uncle works in Moscow."
+              zh: "我叔叔在莫斯科工作。"
+        word_family:
+          stem: "Moscow"
+          related:
+            - "Moscow（莫斯科）"
+            - "Moscow Metro（莫斯科地铁）"
+          memory_tip: "把 Moscow 与 Russia、capital city 一起记忆。"
+          recommended: "Moscow（莫斯科）"
+      - term: "Russia"
+        ipa_uk: "/ˈrʌʃə/"
+        priority: 2
+        parts_of_speech:
+          - label: "专有名词 proper noun"
+            type: "proper noun"
+            senses:
+              - en: "a country in eastern Europe and northern Asia"
+                zh: "俄罗斯"
+                example:
+                  en: "Russia is the largest country in the world."
+                  zh: "俄罗斯是世界上面积最大的国家。"
+        phrases:
+          - text: "in Russia"
+            zh: "在俄罗斯"
+            example:
+              en: "My friend lives in Russia."
+              zh: "我的朋友住在俄罗斯。"
+        word_family:
+          stem: "Russia"
+          related:
+            - "Russian（形容词/名词，俄罗斯的；俄罗斯人；俄语）"
+            - "Russia（俄罗斯）"
+          memory_tip: "Russia 是国家名，Russian 是对应的形容词、语言或国民名。"
+          recommended: "Russian（形容词/名词，俄罗斯的；俄罗斯人；俄语）"
+      - term: "the Victory Museum"
+        ipa_uk: "/ðə ˈvɪktəri mjuːˈziːəm/"
+        priority: 1
+        parts_of_speech:
+          - label: "专有名词 proper noun"
+            type: "proper noun"
+            senses:
+              - en: "a museum about victory and wartime history in Moscow"
+                zh: "胜利博物馆"
+                example:
+                  en: "We visited the Victory Museum in Moscow."
+                  zh: "我们参观了莫斯科的胜利博物馆。"
+        phrases:
+          - text: "visit the Victory Museum"
+            zh: "参观胜利博物馆"
+            example:
+              en: "Many students visit the Victory Museum to learn about history."
+              zh: "许多学生参观胜利博物馆来了解历史。"
+        word_family:
+          stem: "the Victory Museum"
+          related:
+            - "victory（名词，胜利）"
+            - "museum（名词，博物馆）"
+          memory_tip: "the Victory Museum 可拆为“胜利 + 博物馆”，按专有名称整体记忆。"
+          recommended: "victory（名词，胜利）"
+      - term: "Nazi"
+        ipa_uk: "/ˈnɑːtsi/"
+        priority: 1
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；Nazi → Nazis"
+            senses:
+              - en: "a member of the Nazi Party"
+                zh: "纳粹党人；纳粹分子"
+                example:
+                  en: "The museum tells the story of the people who suffered under the Nazis."
+                  zh: "这座博物馆讲述了纳粹统治下受苦的人们的故事。"
+        phrases:
+          - text: "the Nazis"
+            zh: "纳粹分子"
+            example:
+              en: "The Nazis caused great suffering during World War II."
+              zh: "纳粹分子在第二次世界大战期间造成了巨大的苦难。"
+        word_family:
+          stem: "Nazi"
+          related:
+            - "Nazi Party（纳粹党）"
+            - "Nazi Germany（纳粹德国）"
+          memory_tip: "Nazi 常与 Party、Germany、World War II 等历史词汇一起记。"
+          recommended: "Nazi Party（纳粹党）"
+      - term: "World War II"
+        ipa_uk: "/wɜːld wɔː tuː/"
+        priority: 1
+        parts_of_speech:
+          - label: "专有名词 proper noun"
+            type: "proper noun"
+            senses:
+              - en: "the war fought from 1939 to 1945"
+                zh: "第二次世界大战"
+                example:
+                  en: "World War II ended in 1945."
+                  zh: "第二次世界大战于1945年结束。"
+        phrases:
+          - text: "during World War II"
+            zh: "在第二次世界大战期间"
+            example:
+              en: "Many people suffered during World War II."
+              zh: "第二次世界大战期间许多人遭受了苦难。"
+        word_family:
+          stem: "World War II"
+          related:
+            - "world（世界）+ war（战争）+ II（二）= World War II"
+          memory_tip: "World War II 中 II 表示“第二次”，与 World War I 相对。"
+          recommended: "world（世界）+ war（战争）+ II（二）= World War II"
+      - term: "Moscow Metro"
+        ipa_uk: "/ˈmɒskəʊ ˈmetrəʊ/"
+        priority: 1
+        parts_of_speech:
+          - label: "专有名词 proper noun"
+            type: "proper noun"
+            senses:
+              - en: "the underground railway system in Moscow"
+                zh: "莫斯科地铁"
+                example:
+                  en: "The Moscow Metro is famous for its beautiful stations."
+                  zh: "莫斯科地铁以其美丽的车站而闻名。"
+        phrases:
+          - text: "take the Moscow Metro"
+            zh: "乘坐莫斯科地铁"
+            example:
+              en: "We took the Moscow Metro to Red Square."
+              zh: "我们乘莫斯科地铁去了红场。"
+        word_family:
+          stem: "Moscow Metro"
+          related:
+            - "Moscow（莫斯科）+ Metro（地铁）= Moscow Metro（莫斯科地铁）"
+          memory_tip: "按“城市名 + 交通工具”整体记忆。"
+          recommended: "Moscow（莫斯科）+ Metro（地铁）= Moscow Metro（莫斯科地铁）"
+      - term: "Scotland"
+        ipa_uk: "/ˈskɒtlənd/"
+        priority: 1
+        parts_of_speech:
+          - label: "专有名词 proper noun"
+            type: "proper noun"
+            senses:
+              - en: "a country that is part of the United Kingdom"
+                zh: "苏格兰"
+                example:
+                  en: "Scotland is famous for its beautiful mountains."
+                  zh: "苏格兰以美丽的山脉闻名。"
+        phrases:
+          - text: "in Scotland"
+            zh: "在苏格兰"
+            example:
+              en: "They spent a week in Scotland."
+              zh: "他们在苏格兰待了一个星期。"
+        word_family:
+          stem: "Scotland"
+          related:
+            - "Scottish（形容词，苏格兰的；苏格兰人的）"
+            - "Scot（名词，苏格兰人）"
+          memory_tip: "Scotland 是国家名，Scottish 是“苏格兰的”，Scot 是“苏格兰人”。"
+          recommended: "Scottish（形容词，苏格兰的；苏格兰人的）"
+  - id: 2
+    title: "Unit 2"
+    entries:
+      - term: "pack"
+        ipa_uk: "/pæk/"
+        priority: 5
+        parts_of_speech:
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to put things into a bag or suitcase"
+                zh: "打包；收拾"
+                example:
+                  en: "I need to pack my clothes for the trip."
+                  zh: "我需要为旅行收拾衣服。"
+            verb_type: "及物或不及物动词"
+            forms:
+              base: "pack"
+              past: "packed"
+              past_participle: "packed"
+              note: "规则变化"
+        phrases:
+          - text: "pack up"
+            zh: "打包；收拾好"
+            example:
+              en: "We packed up our books after class."
+              zh: "下课后我们收拾好了书。"
+          - text: "pack sth into sth"
+            zh: "把某物装进某物"
+            example:
+              en: "She packed her clothes into a suitcase."
+              zh: "她把衣服装进了手提箱。"
+        word_family:
+          stem: "pack"
+          related:
+            - "package（名词，包裹；包装）"
+            - "packing（名词，包装；收拾行李）"
+          memory_tip: "pack 是“打包”，package 是“包裹”，packing 是“打包这件事”。"
+          recommended: "package（名词，包裹；包装）"
+      - term: "pack up"
+        ipa_uk: "/pæk ʌp/"
+        priority: 4
+        parts_of_speech:
+          - label: "动词短语 phrasal verb"
+            type: "phrasal verb"
+            senses:
+              - en: "to put things together and make them ready to take away"
+                zh: "打包；收拾好"
+                example:
+                  en: "Please pack up your books before you leave."
+                  zh: "离开前请收拾好你的书。"
+        phrases:
+          - text: "pack up sth"
+            zh: "收拾好某物"
+            example:
+              en: "The students packed up their bags after class."
+              zh: "下课后学生们收拾好了书包。"
+        word_family:
+          stem: "pack up"
+          related:
+            - "pack（打包）"
+            - "package（包裹）"
+            - "packing（打包；收拾行李）"
+          memory_tip: "up 有“完成、收好”的含义，pack up 就是“把东西收拾好”。"
+          recommended: "pack（打包）"
+      - term: "bathroom"
+        ipa_uk: "/ˈbɑːθruːm/"
+        priority: 5
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；bathroom → bathrooms"
+            senses:
+              - en: "a room with a toilet and a place to wash"
+                zh: "浴室；洗手间"
+                example:
+                  en: "The bathroom is next to the bedroom."
+                  zh: "浴室在卧室旁边。"
+        phrases:
+          - text: "go to the bathroom"
+            zh: "去洗手间"
+            example:
+              en: "Tom asked if he could go to the bathroom."
+              zh: "汤姆问他是否可以去洗手间。"
+        word_family:
+          stem: "bathroom"
+          related:
+            - "bath（名词，洗澡；浴缸）"
+            - "room（名词，房间）；bathroom 是复合词"
+          memory_tip: "bath + room 就是“洗澡的房间”，即浴室或洗手间。"
+          recommended: "bath（名词，洗澡；浴缸）"
+      - term: "sort"
+        ipa_uk: "/sɔːt/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；sort → sorts"
+            senses:
+              - en: "a group of people or things with similar qualities"
+                zh: "种类"
+                example:
+                  en: "What sort of music do you like?"
+                  zh: "你喜欢哪种音乐？"
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to separate things into groups or arrange them"
+                zh: "把……分类；整理"
+                example:
+                  en: "We sorted the books by subject."
+                  zh: "我们按科目整理了这些书。"
+            verb_type: "及物动词"
+            forms:
+              base: "sort"
+              past: "sorted"
+              past_participle: "sorted"
+              note: "规则变化"
+        phrases:
+          - text: "sort sth out"
+            zh: "把某事处理好；整理好某物"
+            example:
+              en: "We need to sort out the problem before Friday."
+              zh: "我们需要在周五前解决这个问题。"
+          - text: "what sort of"
+            zh: "什么种类的"
+            example:
+              en: "What sort of books do you enjoy reading?"
+              zh: "你喜欢读哪种书？"
+        word_family:
+          stem: "sort"
+          related:
+            - "sort（种类；分类）"
+            - "sorter（名词，分类者；分拣机）"
+          memory_tip: "sort 作名词是“种类”，作动词是“分类”，what sort of 是高频句型。"
+          recommended: "sort（种类；分类）"
+      - term: "bedroom"
+        ipa_uk: "/ˈbedruːm/"
+        priority: 5
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；bedroom → bedrooms"
+            senses:
+              - en: "a room used for sleeping"
+                zh: "卧室"
+                example:
+                  en: "I keep my books in my bedroom."
+                  zh: "我把书放在卧室里。"
+        phrases:
+          - text: "in the bedroom"
+            zh: "在卧室里"
+            example:
+              en: "My brother is reading in the bedroom."
+              zh: "我弟弟正在卧室里读书。"
+        word_family:
+          stem: "bedroom"
+          related:
+            - "bed（床）+ room（房间）= bedroom（卧室）"
+          memory_tip: "看到 bed + room，直接联想“放床的房间”。"
+          recommended: "bed（床）+ room（房间）= bedroom（卧室）"
+      - term: "balcony"
+        ipa_uk: "/ˈbælkəni/"
+        priority: 2
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；balcony → balconies"
+            senses:
+              - en: "a platform that is built on the outside wall of a building"
+                zh: "阳台"
+                example:
+                  en: "We sat on the balcony and watched the sunset."
+                  zh: "我们坐在阳台上观看日落。"
+        phrases:
+          - text: "on the balcony"
+            zh: "在阳台上"
+            example:
+              en: "The children were playing on the balcony."
+              zh: "孩子们正在阳台上玩耍。"
+        word_family:
+          stem: "balcony"
+          related:
+            - "balcony（阳台）"
+            - "balconies（复数形式）"
+          memory_tip: "以辅音字母加 `y` 结尾的名词，复数通常把 `y` 变成 `ies`。"
+          recommended: "balcony（阳台）"
+      - term: "hang up"
+        ipa_uk: "/hæŋ ʌp/"
+        priority: 4
+        parts_of_speech:
+          - label: "动词短语 phrasal verb"
+            type: "phrasal verb"
+            senses:
+              - en: "to put something on a hook; to end a telephone call"
+                zh: "挂起；挂断电话"
+                example:
+                  en: "Please hang up your coat when you come in."
+                  zh: "进来时请把外套挂起来。"
+        phrases:
+          - text: "hang up the phone"
+            zh: "挂断电话"
+            example:
+              en: "She hung up the phone after saying goodbye."
+              zh: "她说完再见后挂断了电话。"
+          - text: "hang sth up"
+            zh: "把某物挂起来"
+            example:
+              en: "Hang your coat up behind the door."
+              zh: "把你的外套挂在门后。"
+        word_family:
+          stem: "hang up"
+          related:
+            - "hang（悬挂；挂断电话）"
+            - "hung（过去式/过去分词，悬挂）"
+          memory_tip: "hang up 可理解为“向上挂起”；打电话时就是“挂断”。"
+          recommended: "hang（悬挂；挂断电话）"
+      - term: "invite"
+        ipa_uk: "/ɪnˈvaɪt/"
+        priority: 5
+        parts_of_speech:
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to ask someone to come to a place or take part in an event"
+                zh: "邀请"
+                example:
+                  en: "I invited my friends to my birthday party."
+                  zh: "我邀请朋友参加我的生日聚会。"
+            verb_type: "及物动词"
+            forms:
+              base: "invite"
+              past: "invited"
+              past_participle: "invited"
+              note: "规则变化"
+        phrases:
+          - text: "invite sb to do sth"
+            zh: "邀请某人做某事"
+            example:
+              en: "She invited me to join the school club."
+              zh: "她邀请我加入学校社团。"
+          - text: "invite sb to a party"
+            zh: "邀请某人参加聚会"
+            example:
+              en: "We invited our neighbours to a party."
+              zh: "我们邀请邻居参加聚会。"
+        word_family:
+          stem: "invite"
+          related:
+            - "invitation（名词，邀请；请柬）"
+            - "inviting（形容词，吸引人的；诱人的）"
+          memory_tip: "invite 是动词“邀请”，invitation 是名词“邀请/请柬”。"
+          recommended: "invitation（名词，邀请；请柬）"
+      - term: "living room"
+        ipa_uk: "/ˈlɪvɪŋ ruːm/"
+        priority: 5
+        parts_of_speech:
+          - label: "名词短语 noun phrase（可数名词）"
+            type: "noun"
+            countability: "可数；living room → living rooms"
+            senses:
+              - en: "the room in a house where people relax and spend time together"
+                zh: "客厅"
+                example:
+                  en: "We watched a film in the living room."
+                  zh: "我们在客厅看了一部电影。"
+        phrases:
+          - text: "in the living room"
+            zh: "在客厅里"
+            example:
+              en: "My parents are talking in the living room."
+              zh: "我的父母正在客厅里交谈。"
+        word_family:
+          stem: "living room"
+          related:
+            - "live（生活；居住）+ room（房间）= living room（客厅）"
+          memory_tip: "living room 是“生活起居的房间”，即客厅。"
+          recommended: "live（生活；居住）+ room（房间）= living room（客厅）"
+      - term: "arrival"
+        ipa_uk: "/əˈraɪvl/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；arrival → arrivals"
+            senses:
+              - en: "the act of arriving at a place"
+                zh: "到达；抵达"
+                example:
+                  en: "Please tell me your arrival time."
+                  zh: "请告诉我你的到达时间。"
+        phrases:
+          - text: "on arrival"
+            zh: "到达时"
+            example:
+              en: "You must show your passport on arrival."
+              zh: "到达时你必须出示护照。"
+          - text: "arrival time"
+            zh: "到达时间"
+            example:
+              en: "The train's arrival time is ten o'clock."
+              zh: "火车的到达时间是十点。"
+        exam_forms:
+          - form: "arrive → arrival"
+            label: "去 e 加 -al"
+        word_family:
+          stem: "arrival"
+          related:
+            - "arrive（动词，到达）"
+            - "arrival（名词，到达）；arrive at/in（到达某地）"
+          memory_tip: "arrive 加 `-al` 变 arrival；arrive at 接小地点，arrive in 接大地点。"
+          recommended: "arrive（动词，到达）"
+      - term: "yet"
+        ipa_uk: "/jet/"
+        priority: 5
+        parts_of_speech:
+          - label: "副词 adverb"
+            type: "adverb"
+            senses:
+              - en: "until now; used in questions and negative sentences"
+                zh: "还；尚未"
+                example:
+                  en: "Have you finished your homework yet?"
+                  zh: "你还没有完成家庭作业吗？"
+            notes:
+              - "词序：常放在句末；not yet 表示“还没有”。"
+          - label: "连词 conjunction"
+            type: "conjunction"
+            senses:
+              - en: "but; nevertheless"
+                zh: "但是；然而"
+                example:
+                  en: "The task was difficult, yet we finished it."
+                  zh: "任务很难，但是我们完成了。"
+        phrases:
+          - text: "not yet"
+            zh: "还没有"
+            example:
+              en: "The bus has not arrived yet."
+              zh: "公共汽车还没有到。"
+          - text: "have you ... yet?"
+            zh: "你已经……了吗？"
+            example:
+              en: "Have you read the book yet?"
+              zh: "你已经读过这本书了吗？"
+        word_family:
+          stem: "yet"
+          related:
+            - "yet（副词/连词，还；但是）"
+            - "already（已经）常与 yet 对比"
+          memory_tip: "yet 放在疑问句或否定句末常表示“还”，与 already（已经）相对。"
+          recommended: "yet（副词/连词，还；但是）"
+      - term: "add"
+        ipa_uk: "/æd/"
+        priority: 5
+        parts_of_speech:
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to put something with something else to increase the size or amount"
+                zh: "添加；增加"
+                example:
+                  en: "Please add some sugar to the tea."
+                  zh: "请在茶里加些糖。"
+            verb_type: "及物动词"
+            forms:
+              base: "add"
+              past: "added"
+              past_participle: "added"
+              note: "规则变化"
+        phrases:
+          - text: "add sth to sth"
+            zh: "把……加入……"
+            example:
+              en: "Add the flour to the bowl and mix well."
+              zh: "把面粉加入碗中并搅拌均匀。"
+          - text: "add up"
+            zh: "把……加起来"
+            example:
+              en: "Add up the numbers and write down the answer."
+              zh: "把这些数字加起来并写下答案。"
+        word_family:
+          stem: "add"
+          related:
+            - "addition（名词，加法；增加）"
+            - "additional（形容词，额外的）"
+          memory_tip: "add 是“加”，addition 是“加法/增加”，additional 是“额外的”。"
+          recommended: "addition（名词，加法；增加）"
+      - term: "add sth to sth"
+        ipa_uk: "/æd ˈsʌmθɪŋ tə ˈsʌmθɪŋ/"
+        priority: 4
+        parts_of_speech:
+          - label: "固定结构 phrase"
+            type: "phrase"
+            senses:
+              - en: "to put one thing with another"
+                zh: "把……加入……"
+                example:
+                  en: "Add the fruit to the salad."
+                  zh: "把水果加入沙拉中。"
+            notes:
+              - "结构：add A to B，表示“把 A 加到 B 中”。"
+        phrases:
+          - text: "add salt to the soup"
+            zh: "往汤里加盐"
+            example:
+              en: "Add a little salt to the soup."
+              zh: "往汤里加一点盐。"
+        word_family:
+          stem: "add sth to sth"
+          related:
+            - "add（添加）"
+            - "addition（增加；加法）"
+            - "additional（额外的）"
+          memory_tip: "add A to B 中，A 是加入的东西，B 是被加入的对象。"
+          recommended: "add（添加）"
+      - term: "go shopping"
+        ipa_uk: "/ɡəʊ ˈʃɒpɪŋ/"
+        priority: 5
+        parts_of_speech:
+          - label: "动词短语 phrasal verb"
+            type: "phrasal verb"
+            senses:
+              - en: "to go to shops to buy things"
+                zh: "去购物"
+                example:
+                  en: "My mother and I often go shopping at weekends."
+                  zh: "我妈妈和我周末经常去购物。"
+        phrases:
+          - text: "go shopping for sth"
+            zh: "去买某物"
+            example:
+              en: "We went shopping for a birthday present."
+              zh: "我们去买生日礼物了。"
+        word_family:
+          stem: "go shopping"
+          related:
+            - "shop（商店；购物）→ shopping（购物）"
+          memory_tip: "go + 动词 `-ing` 常表示去进行某项活动，如 go swimming、go shopping。"
+          recommended: "shop（商店；购物）→ shopping（购物）"
+      - term: "biscuit"
+        ipa_uk: "/ˈbɪskɪt/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；biscuit → biscuits"
+            senses:
+              - en: "a small, hard, usually sweet cake"
+                zh: "饼干"
+                example:
+                  en: "Would you like a biscuit with your tea?"
+                  zh: "你想吃一块饼干配茶吗？"
+        phrases:
+          - text: "a packet of biscuits"
+            zh: "一包饼干"
+            example:
+              en: "She bought a packet of biscuits for the trip."
+              zh: "她为旅行买了一包饼干。"
+        word_family:
+          stem: "biscuit"
+          related:
+            - "biscuit（饼干）"
+            - "biscuit tin（饼干盒）"
+          memory_tip: "biscuit 是可数名词，常与 a packet of biscuits 连用。"
+          recommended: "biscuit（饼干）"
+      - term: "borrow"
+        ipa_uk: "/ˈbɒrəʊ/"
+        priority: 5
+        parts_of_speech:
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to take and use something that belongs to someone else and return it later"
+                zh: "借；借用"
+                example:
+                  en: "May I borrow your dictionary?"
+                  zh: "我可以借用你的词典吗？"
+            verb_type: "及物动词"
+            forms:
+              base: "borrow"
+              past: "borrowed"
+              past_participle: "borrowed"
+              note: "规则变化"
+        phrases:
+          - text: "borrow sth from sb"
+            zh: "向某人借某物"
+            example:
+              en: "I borrowed a book from my friend."
+              zh: "我向朋友借了一本书。"
+          - text: "borrow money"
+            zh: "借钱"
+            example:
+              en: "He had to borrow money from his parents."
+              zh: "他不得不向父母借钱。"
+        word_family:
+          stem: "borrow"
+          related:
+            - "borrower（名词，借用者）"
+            - "borrowed（形容词，借来的）"
+          memory_tip: "borrow 是“借入”，与 lend（借出）相对；borrow sth from sb。"
+          recommended: "borrower（名词，借用者）"
+      - term: "plan"
+        ipa_uk: "/plæn/"
+        priority: 5
+        parts_of_speech:
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to decide what you are going to do"
+                zh: "计划；打算"
+                example:
+                  en: "We plan to visit our grandparents this weekend."
+                  zh: "我们计划这个周末去看望祖父母。"
+            verb_type: "及物或不及物动词"
+            forms:
+              base: "plan"
+              past: "planned"
+              past_participle: "planned"
+              note: "规则变化"
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；plan → plans"
+            senses:
+              - en: "an idea or arrangement for doing sth"
+                zh: "计划；方案"
+                example:
+                  en: "The teacher made a plan for the school trip."
+                  zh: "老师为学校旅行制订了计划。"
+        phrases:
+          - text: "plan to do sth"
+            zh: "计划做某事"
+            example:
+              en: "I plan to improve my English this term."
+              zh: "我计划这学期提高英语水平。"
+          - text: "make a plan"
+            zh: "制订计划"
+            example:
+              en: "Make a plan before you begin the project."
+              zh: "开始这个项目之前制订一个计划。"
+        exam_forms:
+          - form: "plan → plans → planned → planning"
+            label: "末尾辅元辅结构，双写 n"
+        word_family:
+          stem: "plan"
+          related:
+            - "planned（adj. 有计划的）"
+            - "planning（n. 计划制定）。"
+          recommended: "planning。"
+          memory_tip: "plan 末尾是辅元辅结构，变过去式和现在分词时双写 n：planned、planning。"
+      - term: "treasure"
+        ipa_uk: "/ˈtreʒə(r)/"
+        priority: 3
+        parts_of_speech:
+          - label: "名词 noun（可数/不可数名词）"
+            type: "noun"
+            countability: "作“财宝”时通常不可数；作“一件珍品”时可数，treasure → treasures。"
+            senses:
+              - en: "valuable things such as gold, silver, or jewels"
+                zh: "宝物；财富"
+                example:
+                  en: "The museum displays treasures from ancient China."
+                  zh: "博物馆展出了来自中国古代的珍宝。"
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to value sth very much"
+                zh: "珍视；珍爱"
+                example:
+                  en: "I treasure the time I spend with my family."
+                  zh: "我珍惜和家人在一起的时光。"
+            verb_type: "及物动词"
+            forms:
+              base: "treasure"
+              past: "treasured"
+              past_participle: "treasured"
+              note: "规则变化"
+        phrases:
+          - text: "treasure hunt"
+            zh: "寻宝游戏"
+            example:
+              en: "The children enjoyed the treasure hunt in the park."
+              zh: "孩子们喜欢公园里的寻宝游戏。"
+          - text: "treasure sth"
+            zh: "珍视某物"
+            example:
+              en: "She treasures the photo of her old school."
+              zh: "她珍视那张老学校的照片。"
+        word_family:
+          stem: "treasure"
+          related:
+            - "treasured（adj. 珍贵的"
+            - "受珍爱的）。"
+          recommended: "treasured。"
+          memory_tip: "treasure 既是“宝物”，也可作动词表示“把某物当作宝物来珍视”。"
+      - term: "hunt"
+        ipa_uk: "/hʌnt/"
+        priority: 3
+        parts_of_speech:
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to search for sth or try to find it"
+                zh: "搜寻；寻找"
+                example:
+                  en: "The children hunted for shells on the beach."
+                  zh: "孩子们在海滩上寻找贝壳。"
+            verb_type: "及物或不及物动词"
+            forms:
+              base: "hunt"
+              past: "hunted"
+              past_participle: "hunted"
+              note: "规则变化"
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；hunt → hunts"
+            senses:
+              - en: "an act of searching for sth"
+                zh: "搜寻；狩猎"
+                example:
+                  en: "The class began a hunt for clues."
+                  zh: "班级开始搜寻线索。"
+        phrases:
+          - text: "hunt for sth"
+            zh: "寻找某物"
+            example:
+              en: "We are hunting for a good place to have lunch."
+              zh: "我们正在寻找一个吃午饭的好地方。"
+          - text: "go hunting"
+            zh: "去打猎"
+            example:
+              en: "People should not go hunting for fun."
+              zh: "人们不应该为了取乐而去打猎。"
+        word_family:
+          stem: "hunt"
+          related:
+            - "hunter（n. 猎人"
+            - "搜寻者）。"
+          recommended: "hunter。"
+          memory_tip: "hunt 是“寻找”，加 `-er` 构成 hunter，表示“寻找或打猎的人”。"
+      - term: "treasure hunt"
+        ipa_uk: "/ˈtreʒə(r) hʌnt/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词短语 noun phrase"
+            type: "noun"
+            senses:
+              - en: "a game in which people look for hidden objects"
+                zh: "寻宝游戏"
+                example:
+                  en: "Our class had a treasure hunt after the picnic."
+                  zh: "野餐后我们班举行了寻宝游戏。"
+        phrases:
+          - text: "go on a treasure hunt"
+            zh: "参加寻宝游戏"
+            example:
+              en: "The children went on a treasure hunt at the museum."
+              zh: "孩子们在博物馆参加了寻宝游戏。"
+        word_family:
+          stem: "treasure hunt"
+          related:
+            - "treasure（n. 宝物）"
+            - "hunt（v. 寻找）。"
+          recommended: "hunt for sth。"
+          memory_tip: "treasure 是“宝物”，hunt 是“寻找”，合起来就是“寻宝”。"
+      - term: "lift"
+        ipa_uk: "/lɪft/"
+        priority: 4
+        parts_of_speech:
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to raise sth or move it to a higher position"
+                zh: "举起；抬起"
+                example:
+                  en: "Can you lift this box for me?"
+                  zh: "你能帮我抬起这个箱子吗？"
+            verb_type: "及物动词"
+            forms:
+              base: "lift"
+              past: "lifted"
+              past_participle: "lifted"
+              note: "规则变化"
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；lift → lifts"
+            senses:
+              - en: "a ride in someone's car"
+                zh: "搭便车"
+                example:
+                  en: "My uncle gave me a lift to the station."
+                  zh: "我叔叔开车送我去了车站。"
+              - en: "a machine that carries people between floors"
+                zh: "电梯"
+                example:
+                  en: "Take the lift to the fifth floor."
+                  zh: "乘电梯到五楼。"
+        phrases:
+          - text: "give sb a lift"
+            zh: "开车顺便送某人"
+            example:
+              en: "Could you give me a lift home?"
+              zh: "你能开车顺路送我回家吗？"
+          - text: "lift up"
+            zh: "举起"
+            example:
+              en: "Lift up your head and look ahead."
+              zh: "抬起头向前看。"
+        word_family:
+          stem: "lift"
+          related:
+            - "lifting（n. 举重"
+            - "抬举）。"
+          recommended: "give sb a lift。"
+          memory_tip: "lift 作名词时，英式英语常表示“电梯”或“搭便车”。"
+        confusions:
+          - "英式英语常用 `lift`，美式英语常用 `elevator` 表示“电梯”。"
+      - term: "give sb a lift"
+        ipa_uk: "/ɡɪv ˈsʌmbədi ə lɪft/"
+        priority: 4
+        parts_of_speech:
+          - label: "固定结构 phrase"
+            type: "phrase"
+            senses:
+              - en: "to take sb somewhere in your car"
+                zh: "开车顺便送某人"
+                example:
+                  en: "My dad gave me a lift to school this morning."
+                  zh: "今天早上我爸爸开车送我去学校。"
+        phrases:
+          - text: "give sb a lift home"
+            zh: "开车送某人回家"
+            example:
+              en: "Lucy gave her friend a lift home after the party."
+              zh: "聚会后露西开车送朋友回家。"
+        word_family:
+          stem: "give sb a lift"
+          related:
+            - "lift（n. 搭便车"
+            - "电梯）。"
+          recommended: "give sb a lift。"
+          memory_tip: "把 lift 记作“顺路带一程”，give sb a lift 就是“给某人一程车”。"
+      - term: "until"
+        ipa_uk: "/ənˈtɪl/"
+        priority: 5
+        parts_of_speech:
+          - label: "介词 preposition"
+            type: "preposition"
+            senses:
+              - en: "up to the time of sth"
+                zh: "直到……为止"
+                example:
+                  en: "We waited until six o'clock."
+                  zh: "我们一直等到六点钟。"
+          - label: "连词 conjunction"
+            type: "conjunction"
+            senses:
+              - en: "up to the time when sth happens"
+                zh: "直到……时"
+                example:
+                  en: "Do not leave until the teacher tells you to."
+                  zh: "老师让你离开之前不要离开。"
+        phrases:
+          - text: "not ... until ..."
+            zh: "直到……才……"
+            example:
+              en: "He did not go to bed until eleven."
+              zh: "他直到十一点才上床睡觉。"
+          - text: "until then"
+            zh: "到那时为止"
+            example:
+              en: "The new library will open next month; until then, we can use the old one."
+              zh: "新图书馆下个月开放；在那之前，我们可以使用旧的。"
+        word_family:
+          stem: "until"
+          related:
+            - "till（prep./conj. 直到）。"
+          recommended: "not ... until ...。"
+          memory_tip: "until 与 till 意思相同；until 更正式，不能与表示持续的肯定句混淆。"
+        confusions:
+          - "`not ... until ...` 表示“直到……才……”；肯定句中 until 前的动作通常持续到某一时刻。"
+      - term: "be careful with"
+        ipa_uk: "/bi ˈkeəfl wɪð/"
+        priority: 5
+        parts_of_speech:
+          - label: "固定结构 phrase"
+            type: "phrase"
+            senses:
+              - en: "to use or deal with sth carefully"
+                zh: "小心使用；当心对待"
+                example:
+                  en: "Be careful with the scissors."
+                  zh: "小心使用剪刀。"
+        phrases:
+          - text: "be careful with sth"
+            zh: "小心对待某物"
+            example:
+              en: "Be careful with the hot soup."
+              zh: "小心这碗热汤。"
+          - text: "be careful not to do sth"
+            zh: "小心不要做某事"
+            example:
+              en: "Be careful not to drop the glass."
+              zh: "小心别把玻璃杯掉了。"
+        word_family:
+          stem: "be careful with"
+          related:
+            - "careful（adj. 小心的）"
+            - "carefully（adv. 小心地）。"
+          recommended: "be careful with sth。"
+          memory_tip: "care 是“关心、注意”，careful 就是“注意的；小心的”。"
+      - term: "movie"
+        ipa_uk: "/ˈmuːvi/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；movie → movies"
+            senses:
+              - en: "a story shown in moving pictures"
+                zh: "电影"
+                example:
+                  en: "We watched a funny movie last night."
+                  zh: "昨晚我们看了一部有趣的电影。"
+        phrases:
+          - text: "watch a movie"
+            zh: "看电影"
+            example:
+              en: "They watched a movie after dinner."
+              zh: "他们晚饭后看了一场电影。"
+          - text: "movie star"
+            zh: "电影明星"
+            example:
+              en: "Her dream is to become a movie star."
+              zh: "她的梦想是成为一名电影明星。"
+        word_family:
+          stem: "movie"
+          related:
+            - "movie-going（n. 看电影活动）。"
+          recommended: "watch a movie。"
+          memory_tip: "movie 来自 move，电影是“会动的画面”。"
+        usage_notes:
+          - "`movie` 在美式英语中更常用；英式英语更常说 `film`。"
+      - term: "the movies"
+        ipa_uk: "/ðə ˈmuːviz/"
+        priority: 3
+        parts_of_speech:
+          - label: "名词短语 noun phrase"
+            type: "noun"
+            senses:
+              - en: "the cinema; the film industry"
+                zh: "电影院；电影业"
+                example:
+                  en: "We are going to the movies on Saturday."
+                  zh: "我们星期六要去电影院。"
+        phrases:
+          - text: "go to the movies"
+            zh: "去看电影"
+            example:
+              en: "Would you like to go to the movies with us?"
+              zh: "你想和我们一起去看电影吗？"
+        word_family:
+          stem: "the movies"
+          related:
+            - "movie（n. 电影）"
+            - "film（n. 电影）。"
+          recommended: "go to the movies。"
+          memory_tip: "the movies 用复数形式，但常整体表示“电影院”。"
+      - term: "dead"
+        ipa_uk: "/ded/"
+        priority: 5
+        parts_of_speech:
+          - label: "形容词 adjective"
+            type: "adjective"
+            senses:
+              - en: "no longer living"
+                zh: "死的"
+                example:
+                  en: "The plant is dead because it had no water."
+                  zh: "这株植物死了，因为它没有水。"
+              - en: "not working because there is no power"
+                zh: "不运行的；没电的"
+                example:
+                  en: "My phone is dead, so I cannot call you."
+                  zh: "我的手机没电了，所以不能给你打电话。"
+            comparative: "deader"
+            superlative: "deadest（较少用于“死亡”义）"
+            antonyms:
+              - "alive"
+              - "living"
+        phrases:
+          - text: "be dead"
+            zh: "死了；没电了"
+            example:
+              en: "The battery is dead."
+              zh: "电池没电了。"
+          - text: "dead battery"
+            zh: "没电的电池"
+            example:
+              en: "The car would not start because of a dead battery."
+              zh: "汽车因为电池没电而无法启动。"
+        word_family:
+          stem: "dead"
+          related:
+            - "death（n. 死亡）"
+            - "die（v. 死）。"
+          recommended: "die—dead—death。"
+          memory_tip: "die 是动词“死”，dead 是形容词“死的”，death 是名词“死亡”。"
+        confusions:
+          - "`dead` 是形容词，不能直接作谓语动词；应说 `The plant died.` 或 `The plant is dead.`"
+      - term: "note"
+        ipa_uk: "/nəʊt/"
+        priority: 5
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；note → notes"
+            senses:
+              - en: "a short written record or message"
+                zh: "笔记；记录；便条"
+                example:
+                  en: "I left a note on the kitchen table."
+                  zh: "我在厨房桌子上留了一张便条。"
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to notice or mention sth"
+                zh: "注意到；指出"
+                example:
+                  en: "Please note the time of the meeting."
+                  zh: "请注意会议的时间。"
+            verb_type: "及物动词"
+            forms:
+              base: "note"
+              past: "noted"
+              past_participle: "noted"
+              note: "规则变化"
+        phrases:
+          - text: "take notes"
+            zh: "做笔记"
+            example:
+              en: "Take notes while you are reading."
+              zh: "阅读时要做笔记。"
+          - text: "make a note of sth"
+            zh: "记下某事"
+            example:
+              en: "Make a note of the new words."
+              zh: "记下这些新单词。"
+        word_family:
+          stem: "note"
+          related:
+            - "notebook（n. 笔记本）"
+            - "noted（adj. 著名的）。"
+          recommended: "notebook。"
+          memory_tip: "note 是“记下的内容”，book 是“本子”，notebook 就是“笔记本”。"
+      - term: "take notes"
+        ipa_uk: "/teɪk nəʊts/"
+        priority: 5
+        parts_of_speech:
+          - label: "固定结构 phrase"
+            type: "phrase"
+            senses:
+              - en: "to write down important information"
+                zh: "做笔记"
+                example:
+                  en: "We should take notes in science class."
+                  zh: "我们应该在科学课上做笔记。"
+        phrases:
+          - text: "take notes on sth"
+            zh: "就某事做笔记"
+            example:
+              en: "She took notes on the teacher's speech."
+              zh: "她就老师的讲话做了笔记。"
+        word_family:
+          stem: "take notes"
+          related:
+            - "note（n. 笔记）"
+            - "notebook（n. 笔记本）。"
+          recommended: "take notes。"
+          memory_tip: "英语里用 take 表示“做”，不能说 make notes 来替代所有语境。"
+      - term: "clean up"
+        ipa_uk: "/kliːn ʌp/"
+        priority: 5
+        parts_of_speech:
+          - label: "短语动词 phrasal verb"
+            type: "phrasal verb"
+            senses:
+              - en: "to make a place clean and tidy"
+                zh: "清扫；收拾干净"
+                example:
+                  en: "Please clean up the classroom after the activity."
+                  zh: "活动后请清扫教室。"
+            verb_type: "及物或不及物短语动词"
+        phrases:
+          - text: "clean up sth"
+            zh: "清理某物"
+            example:
+              en: "We cleaned up the rubbish in the park."
+              zh: "我们清理了公园里的垃圾。"
+          - text: "clean up after sb"
+            zh: "收拾某人留下的东西"
+            example:
+              en: "Children should clean up after themselves."
+              zh: "孩子们应该收拾好自己留下的东西。"
+        word_family:
+          stem: "clean up"
+          related:
+            - "clean（adj./v. 干净的"
+            - "打扫）"
+            - "cleaner（n. 清洁工"
+            - "清洁器）。"
+          recommended: "clean up。"
+          memory_tip: "up 有“彻底完成”的感觉，clean up 就是“清理干净”。"
+      - term: "community"
+        ipa_uk: "/kəˈmjuːnəti/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；community → communities"
+            senses:
+              - en: "people living in the same area or sharing an interest"
+                zh: "社区；群体"
+                example:
+                  en: "Our community holds a sports day every year."
+                  zh: "我们社区每年举行一次运动会。"
+        phrases:
+          - text: "community centre"
+            zh: "社区活动中心"
+            example:
+              en: "The dance class meets at the community centre."
+              zh: "舞蹈课在社区活动中心上课。"
+          - text: "local community"
+            zh: "当地社区"
+            example:
+              en: "The project helps the local community."
+              zh: "这个项目帮助当地社区。"
+        exam_forms:
+          - form: "community → communities"
+            label: "辅音字母加 y 结尾，y 变 i 再加 -es"
+        word_family:
+          stem: "community"
+          related:
+            - "common（adj. 共同的"
+            - "普通的）"
+            - "communicate（v. 交流）。"
+          recommended: "community centre。"
+          memory_tip: "community 中有 common，表示一群人拥有共同的地方或兴趣。"
+      - term: "rubbish"
+        ipa_uk: "/ˈrʌbɪʃ/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（不可数名词）"
+            type: "noun"
+            countability: "不可数；通常不用复数形式。"
+            senses:
+              - en: "waste material that you throw away"
+                zh: "垃圾"
+                example:
+                  en: "Please put the rubbish in the bin."
+                  zh: "请把垃圾放进垃圾桶。"
+        phrases:
+          - text: "take out the rubbish"
+            zh: "倒垃圾"
+            example:
+              en: "It is your turn to take out the rubbish."
+              zh: "轮到你倒垃圾了。"
+          - text: "rubbish bin"
+            zh: "垃圾桶"
+            example:
+              en: "There is a rubbish bin near the gate."
+              zh: "大门旁边有一个垃圾桶。"
+        word_family:
+          stem: "rubbish"
+          related:
+            - "litter（n. 垃圾）"
+            - "waste（n. 废弃物）。"
+          recommended: "take out the rubbish。"
+          memory_tip: "rubbish 是不可数名词，不能说 `a rubbish`；一袋垃圾可说 a bag of rubbish。"
+        usage_notes:
+          - "英式英语常用 `rubbish`；美式英语常用 `trash` 或 `garbage`。"
+      - term: "almost"
+        ipa_uk: "/ˈɔːlməʊst/"
+        priority: 5
+        parts_of_speech:
+          - label: "副词 adverb"
+            type: "adverb"
+            senses:
+              - en: "nearly but not completely"
+                zh: "几乎；差不多"
+                example:
+                  en: "It is almost time for lunch."
+                  zh: "差不多到午饭时间了。"
+        phrases:
+          - text: "almost all"
+            zh: "几乎所有"
+            example:
+              en: "Almost all the students joined the game."
+              zh: "几乎所有学生都参加了这个游戏。"
+          - text: "almost every"
+            zh: "几乎每一个"
+            example:
+              en: "I practise English almost every day."
+              zh: "我几乎每天练习英语。"
+        word_family:
+          stem: "almost"
+          related:
+            - "nearly（adv. 几乎）。"
+          recommended: "almost all。"
+          memory_tip: "almost 表示“接近但还没有完全达到”，后面不能直接接 not。"
+        confusions:
+          - "`almost` 不与 `not` 连用表示“几乎不”；应说 `hardly` 或 `almost no`，如 almost no water。"
+      - term: "journey"
+        ipa_uk: "/ˈdʒɜːni/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；journey → journeys"
+            senses:
+              - en: "an act of travelling from one place to another"
+                zh: "旅行；行程"
+                example:
+                  en: "The train journey took three hours."
+                  zh: "这趟火车旅程花了三个小时。"
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to travel from one place to another"
+                zh: "旅行"
+                example:
+                  en: "They journeyed across the country by train."
+                  zh: "他们乘火车穿越全国旅行。"
+            verb_type: "不及物动词"
+            forms:
+              base: "journey"
+              past: "journeyed"
+              past_participle: "journeyed"
+              note: "规则变化"
+        phrases:
+          - text: "go on a journey"
+            zh: "去旅行"
+            example:
+              en: "We went on a long journey during the holiday."
+              zh: "假期里我们进行了一次长途旅行。"
+          - text: "train journey"
+            zh: "火车旅行"
+            example:
+              en: "The train journey was comfortable and quiet."
+              zh: "这趟火车旅行舒适而安静。"
+        word_family:
+          stem: "journey"
+          related:
+            - "journeying（n./adj. 旅行中的）。"
+          recommended: "go on a journey。"
+          memory_tip: "journey 强调从一个地方到另一个地方的“行程”。"
+      - term: "pull"
+        ipa_uk: "/pʊl/"
+        priority: 5
+        parts_of_speech:
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to move sth towards you by using force"
+                zh: "拉；拖；拽"
+                example:
+                  en: "Pull the door open, please."
+                  zh: "请把门拉开。"
+            verb_type: "及物或不及物动词"
+            forms:
+              base: "pull"
+              past: "pulled"
+              past_participle: "pulled"
+              note: "规则变化"
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；pull → pulls"
+            senses:
+              - en: "an act of pulling"
+                zh: "拉；拽"
+                example:
+                  en: "Give the rope a hard pull."
+                  zh: "用力拉一下绳子。"
+        phrases:
+          - text: "pull up"
+            zh: "停车；向上拉"
+            example:
+              en: "The bus pulled up outside the school."
+              zh: "公共汽车在学校外停下了。"
+          - text: "pull sth out"
+            zh: "拉出某物"
+            example:
+              en: "He pulled a key out of his pocket."
+              zh: "他从口袋里掏出一把钥匙。"
+        word_family:
+          stem: "pull"
+          related:
+            - "pulling（n. 拉"
+            - "拖）。"
+          recommended: "pull up。"
+          memory_tip: "pull 是“往自己这边拉”，与 push（推）相对。"
+        confusions:
+          - "`pull` 是“拉”，`push` 是“推”；看门上的提示时要特别注意二者方向相反。"
+      - term: "luggage"
+        ipa_uk: "/ˈlʌɡɪdʒ/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（不可数名词）"
+            type: "noun"
+            countability: "不可数；不能说 luggages，可说 a piece of luggage。"
+            senses:
+              - en: "bags and cases that you take when travelling"
+                zh: "行李"
+                example:
+                  en: "Her luggage is already on the train."
+                  zh: "她的行李已经在火车上了。"
+        phrases:
+          - text: "a piece of luggage"
+            zh: "一件行李"
+            example:
+              en: "Each passenger can take one piece of luggage."
+              zh: "每位乘客可以带一件行李。"
+          - text: "carry luggage"
+            zh: "搬运行李"
+            example:
+              en: "The porter helped us carry our luggage."
+              zh: "搬运工帮助我们搬运行李。"
+        word_family:
+          stem: "luggage"
+          related:
+            - "bag（n. 包）"
+            - "suitcase（n. 手提箱）。"
+          recommended: "a piece of luggage。"
+          memory_tip: "luggage 是集合概念，和 furniture 一样通常作不可数名词。"
+      - term: "ah"
+        ipa_uk: "/ɑː/"
+        priority: 2
+        parts_of_speech:
+          - label: "感叹词 interjection"
+            type: "interjection"
+            senses:
+              - en: "used to show surprise, pleasure, or understanding"
+                zh: "啊；哦"
+                example:
+                  en: "Ah, now I understand the question."
+                  zh: "啊，现在我明白这个问题了。"
+        phrases:
+          - text: "ah, I see"
+            zh: "啊，我明白了"
+            example:
+              en: "Ah, I see why you were late."
+              zh: "啊，我明白你为什么迟到了。"
+        word_family:
+          stem: "ah"
+          related:
+            - "oh（interj. 哦）"
+            - "wow（interj. 哇）。"
+          recommended: "ah, I see。"
+          memory_tip: "ah 是表达即时感受的声音，具体含义要结合语气和上下文判断。"
+      - term: "share sth with sb"
+        ipa_uk: "/ʃeə(r) ˈsʌmθɪŋ wɪð ˈsʌmbədi/"
+        priority: 5
+        parts_of_speech:
+          - label: "固定结构 phrase"
+            type: "phrase"
+            senses:
+              - en: "to use or have sth together with sb"
+                zh: "把某物与某人分享"
+                example:
+                  en: "Please share your ideas with the class."
+                  zh: "请和全班分享你的想法。"
+        phrases:
+          - text: "share sth with sb"
+            zh: "与某人分享某物"
+            example:
+              en: "I shared my lunch with my best friend."
+              zh: "我把午饭和最好的朋友分享。"
+          - text: "share with sb"
+            zh: "与某人分享"
+            example:
+              en: "She likes to share stories with her family."
+              zh: "她喜欢和家人分享故事。"
+        word_family:
+          stem: "share sth with sb"
+          related:
+            - "shared（adj. 共同的）"
+            - "sharing（n. 分享）。"
+          recommended: "share sth with sb。"
+          memory_tip: "share 后接分享的内容，with 后接一起分享的人。"
+      - term: "mm"
+        ipa_uk: "/m/"
+        priority: 1
+        parts_of_speech:
+          - label: "感叹词 interjection"
+            type: "interjection"
+            senses:
+              - en: "used to show agreement, pleasure, or that you are thinking"
+                zh: "嗯"
+                example:
+                  en: "Mm, this soup smells good."
+                  zh: "嗯，这汤闻起来很香。"
+        phrases:
+          - text: "mm, yes"
+            zh: "嗯，是的"
+            example:
+              en: "Mm, yes, I agree with you."
+              zh: "嗯，是的，我同意你。"
+        word_family:
+          stem: "mm"
+          related:
+            - "mmm（interj. 嗯）。"
+          recommended: "mm。"
+          memory_tip: "mm 常用于口语，书写时多用来表示简短的同意或思考声。"
+      - term: "familiar"
+        ipa_uk: "/fəˈmɪliə(r)/"
+        priority: 4
+        parts_of_speech:
+          - label: "形容词 adjective"
+            type: "adjective"
+            senses:
+              - en: "well known to you because you have seen or heard it before"
+                zh: "熟悉的"
+                example:
+                  en: "Her voice sounds familiar to me."
+                  zh: "她的声音对我来说很熟悉。"
+            comparative: "more familiar"
+            superlative: "most familiar"
+            antonyms:
+              - "unfamiliar"
+        phrases:
+          - text: "be familiar with sth"
+            zh: "熟悉某物"
+            example:
+              en: "Are you familiar with this computer program?"
+              zh: "你熟悉这个电脑程序吗？"
+          - text: "look familiar"
+            zh: "看起来熟悉"
+            example:
+              en: "That name looks familiar."
+              zh: "那个名字看起来很熟悉。"
+        word_family:
+          stem: "familiar"
+          related:
+            - "familiarity（n. 熟悉）"
+            - "unfamiliar（adj. 不熟悉的）。"
+          recommended: "be familiar with sth。"
+          memory_tip: "familiar 中有 family，常联想“像家人一样熟悉”。"
+        confusions:
+          - "`be familiar with sth` 表示“熟悉某物”；`sth be familiar to sb` 表示“某物为某人所熟悉”。"
+      - term: "joke"
+        ipa_uk: "/dʒəʊk/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；joke → jokes"
+            senses:
+              - en: "something said or done to make people laugh"
+                zh: "笑话；玩笑"
+                example:
+                  en: "He told us a funny joke."
+                  zh: "他给我们讲了一个有趣的笑话。"
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to say things that are not serious in order to make people laugh"
+                zh: "开玩笑"
+                example:
+                  en: "I was only joking."
+                  zh: "我只是在开玩笑。"
+            verb_type: "不及物动词"
+            forms:
+              base: "joke"
+              past: "joked"
+              past_participle: "joked"
+              note: "规则变化"
+        phrases:
+          - text: "tell a joke"
+            zh: "讲笑话"
+            example:
+              en: "My grandfather likes telling jokes."
+              zh: "我祖父喜欢讲笑话。"
+          - text: "joke with sb"
+            zh: "和某人开玩笑"
+            example:
+              en: "Do not joke with him about his height."
+              zh: "不要拿他的身高和他开玩笑。"
+        word_family:
+          stem: "joke"
+          related:
+            - "joking（adj. 开玩笑的）。"
+          recommended: "tell a joke。"
+          memory_tip: "joke 作名词是“笑话”，作动词时常用进行时 `be joking`。"
+      - term: "several"
+        ipa_uk: "/ˈsevrəl/"
+        priority: 4
+        parts_of_speech:
+          - label: "代词 pronoun"
+            type: "pronoun"
+            senses:
+              - en: "more than two but not many"
+                zh: "几个；一些"
+                example:
+                  en: "Several of us went to the library after school."
+                  zh: "我们中有几个人放学后去了图书馆。"
+          - label: "限定词 determiner"
+            type: "determiner"
+            senses:
+              - en: "a small number of people or things"
+                zh: "几个；数个"
+                example:
+                  en: "She bought several books for the holiday."
+                  zh: "她为假期买了几本书。"
+        phrases:
+          - text: "several of"
+            zh: "……中的几个"
+            example:
+              en: "Several of the students can speak English well."
+              zh: "这些学生中有几个人英语说得很好。"
+          - text: "for several days"
+            zh: "持续几天"
+            example:
+              en: "It rained for several days last week."
+              zh: "上周连续下了几天雨。"
+        word_family:
+          stem: "several"
+          related:
+            - "few（det./pron. 很少）"
+            - "some（det./pron. 一些）。"
+          recommended: "several of。"
+          memory_tip: "several 通常表示“三个或更多但不多”，后接可数名词复数。"
+      - term: "nod"
+        ipa_uk: "/nɒd/"
+        priority: 4
+        parts_of_speech:
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to move your head up and down to show agreement"
+                zh: "点头"
+                example:
+                  en: "She nodded to show that she understood."
+                  zh: "她点头表示自己明白了。"
+            verb_type: "及物或不及物动词"
+            forms:
+              base: "nod"
+              past: "nodded"
+              past_participle: "nodded"
+              note: "规则变化"
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；nod → nods"
+            senses:
+              - en: "a movement of the head up and down"
+                zh: "点头"
+                example:
+                  en: "He answered my question with a nod."
+                  zh: "他点头回答了我的问题。"
+        phrases:
+          - text: "nod at sb"
+            zh: "向某人点头"
+            example:
+              en: "The teacher nodded at me and smiled."
+              zh: "老师向我点头微笑。"
+          - text: "with a nod"
+            zh: "点着头；以点头示意"
+            example:
+              en: "She said yes with a nod."
+              zh: "她点头表示同意。"
+        exam_forms:
+          - form: "nod → nods → nodded → nodding"
+            label: "末尾辅元辅结构，双写 d"
+        word_family:
+          stem: "nod"
+          related:
+            - "nodding（n. 点头）。"
+          recommended: "nod at sb。"
+          memory_tip: "nod 是短元音词，过去式双写 d：nodded。"
+      - term: "writer"
+        ipa_uk: "/ˈraɪtə(r)/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；writer → writers"
+            senses:
+              - en: "a person who writes books, stories, or articles"
+                zh: "作者；作家"
+                example:
+                  en: "Lu Xun is a famous Chinese writer."
+                  zh: "鲁迅是一位著名的中国作家。"
+        phrases:
+          - text: "a famous writer"
+            zh: "一位著名作家"
+            example:
+              en: "The famous writer visited our school."
+              zh: "那位著名作家参观了我们学校。"
+          - text: "story writer"
+            zh: "小说作者"
+            example:
+              en: "She wants to be a story writer in the future."
+              zh: "她将来想成为一名小说作者。"
+        word_family:
+          stem: "writer"
+          related:
+            - "write（v. 写）"
+            - "writing（n. 作品"
+            - "写作）。"
+          recommended: "write—writer。"
+          memory_tip: "write 加 `-r` 变为 writer，注意 write 去掉词尾 e 再加 r。"
+      - term: "text"
+        ipa_uk: "/tekst/"
+        priority: 5
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；text → texts"
+            senses:
+              - en: "the written words in a book, message, or document"
+                zh: "正文；文本；短信"
+                example:
+                  en: "Read the text carefully before answering the questions."
+                  zh: "回答问题前仔细阅读正文。"
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to send sb a written message by mobile phone"
+                zh: "给某人发短信"
+                example:
+                  en: "Text me when you get home."
+                  zh: "你到家后给我发短信。"
+            verb_type: "及物动词"
+            forms:
+              base: "text"
+              past: "texted"
+              past_participle: "texted"
+              note: "规则变化"
+        phrases:
+          - text: "text sb"
+            zh: "给某人发短信"
+            example:
+              en: "I will text you the address later."
+              zh: "我稍后把地址发短信给你。"
+          - text: "text message"
+            zh: "短信"
+            example:
+              en: "She sent me a text message yesterday."
+              zh: "她昨天给我发了一条短信。"
+        word_family:
+          stem: "text"
+          related:
+            - "textbook（n. 教科书）"
+            - "texting（n. 发短信）。"
+          recommended: "text sb。"
+          memory_tip: "text 作动词时常直接接人作宾语，表示“给某人发短信”。"
+      - term: "describe"
+        ipa_uk: "/dɪˈskraɪb/"
+        priority: 5
+        parts_of_speech:
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to say or write what sb or sth is like"
+                zh: "描述；形容"
+                example:
+                  en: "Can you describe the man you saw?"
+                  zh: "你能描述一下你看到的那个人吗？"
+            verb_type: "及物动词"
+            forms:
+              base: "describe"
+              past: "described"
+              past_participle: "described"
+              note: "规则变化"
+        phrases:
+          - text: "describe sth to sb"
+            zh: "向某人描述某物"
+            example:
+              en: "Please describe the problem to the doctor."
+              zh: "请向医生描述这个问题。"
+          - text: "describe sb as ..."
+            zh: "把某人描述为……"
+            example:
+              en: "People describe her as kind and helpful."
+              zh: "人们把她描述为善良而乐于助人。"
+        word_family:
+          stem: "describe"
+          related:
+            - "description（n. 描述）"
+            - "descriptive（adj. 描述性的）。"
+          recommended: "description。"
+          memory_tip: "describe 加 `-tion` 变 description，注意拼写由 be 变为 ption。"
+      - term: "wherever"
+        ipa_uk: "/weərˈevə(r)/"
+        priority: 4
+        parts_of_speech:
+          - label: "副词 adverb"
+            type: "adverb"
+            senses:
+              - en: "in or to any place"
+                zh: "无论去哪里；在任何地方"
+                example:
+                  en: "You can sit wherever you like."
+                  zh: "你可以坐在任何你喜欢的地方。"
+          - label: "连词 conjunction"
+            type: "conjunction"
+            senses:
+              - en: "no matter where"
+                zh: "无论在哪里"
+                example:
+                  en: "Wherever you go, be polite to others."
+                  zh: "无论你去哪里，都要对别人有礼貌。"
+        phrases:
+          - text: "wherever sb goes"
+            zh: "无论某人去哪里"
+            example:
+              en: "Wherever he goes, he takes a book with him."
+              zh: "无论他去哪里，他都带着一本书。"
+          - text: "from wherever"
+            zh: "从任何地方"
+            example:
+              en: "You can learn online from wherever you are."
+              zh: "无论你在哪里，都可以在线学习。"
+        word_family:
+          stem: "wherever"
+          related:
+            - "where（adv. 哪里）"
+            - "wherever（adv./conj. 无论哪里）。"
+          recommended: "wherever sb goes。"
+          memory_tip: "where + ever 表示“无论哪里”；ever 加强“任何”的语气。"
+      - term: "matter"
+        ipa_uk: "/ˈmætə(r)/"
+        priority: 5
+        parts_of_speech:
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to be important"
+                zh: "要紧；有关系"
+                example:
+                  en: "It does not matter if you make a small mistake."
+                  zh: "即使你犯一个小错误也没关系。"
+            verb_type: "不及物动词"
+            forms:
+              base: "matter"
+              past: "mattered"
+              past_participle: "mattered"
+              note: "规则变化"
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；matter → matters"
+            senses:
+              - en: "a situation or problem that needs attention"
+                zh: "事情；问题"
+                example:
+                  en: "What is the matter with your computer?"
+                  zh: "你的电脑怎么了？"
+        phrases:
+          - text: "it does not matter"
+            zh: "没关系；不要紧"
+            example:
+              en: "It does not matter if we are a little late."
+              zh: "我们稍微迟到一点没关系。"
+          - text: "what is the matter?"
+            zh: "怎么了？"
+            example:
+              en: "You look worried. What is the matter?"
+              zh: "你看起来很担心。怎么了？"
+        word_family:
+          stem: "matter"
+          related:
+            - "matters（v. 要紧"
+            - "n. 事情）。"
+          recommended: "What is the matter?"
+          memory_tip: "matter 作动词表示“要紧”，常用在 It does not matter 中。"
+        confusions:
+          - "询问问题常说 `What is the matter with sb/sth?`，不说 `What is happened?`。"
+      - term: "no matter"
+        ipa_uk: "/nəʊ ˈmætə(r)/"
+        priority: 5
+        parts_of_speech:
+          - label: "固定结构 phrase"
+            type: "phrase"
+            senses:
+              - en: "regardless of; it is not important"
+                zh: "不论；不要紧"
+                example:
+                  en: "No matter what happens, do not give up."
+                  zh: "无论发生什么，都不要放弃。"
+        phrases:
+          - text: "no matter what"
+            zh: "无论什么"
+            example:
+              en: "No matter what you choose, I will support you."
+              zh: "无论你选择什么，我都会支持你。"
+          - text: "no matter how"
+            zh: "无论多么"
+            example:
+              en: "No matter how tired you are, get enough sleep."
+              zh: "无论你多累，都要保证足够的睡眠。"
+        word_family:
+          stem: "no matter"
+          related:
+            - "matter（v. 要紧）"
+            - "whatever（pron./det. 无论什么）。"
+          recommended: "no matter what。"
+          memory_tip: "no matter 后接疑问词，整体表示“无论……”。"
+      - term: "perhaps"
+        ipa_uk: "/pəˈhæps; præps/"
+        priority: 4
+        parts_of_speech:
+          - label: "副词 adverb"
+            type: "adverb"
+            senses:
+              - en: "possibly; maybe"
+                zh: "也许；可能"
+                example:
+                  en: "Perhaps we can meet after school."
+                  zh: "也许我们可以放学后见面。"
+        phrases:
+          - text: "perhaps not"
+            zh: "也许不"
+            example:
+              en: "Perhaps not everyone will agree with the plan."
+              zh: "也许不是每个人都会同意这个计划。"
+          - text: "perhaps because"
+            zh: "也许因为"
+            example:
+              en: "Perhaps because it was raining, few people came."
+              zh: "也许因为下雨，来的人很少。"
+        word_family:
+          stem: "perhaps"
+          related:
+            - "maybe（adv. 也许）。"
+          recommended: "perhaps。"
+          memory_tip: "perhaps 和 maybe 都表“也许”；perhaps 稍正式，常放在句首。"
+      - term: "plate"
+        ipa_uk: "/pleɪt/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；plate → plates"
+            senses:
+              - en: "a flat dish used for eating food"
+                zh: "盘子；碟子"
+                example:
+                  en: "Put the fruit on a clean plate."
+                  zh: "把水果放在一个干净的盘子里。"
+        phrases:
+          - text: "a plate of sth"
+            zh: "一盘某物"
+            example:
+              en: "She brought us a plate of sandwiches."
+              zh: "她给我们端来一盘三明治。"
+          - text: "on the plate"
+            zh: "在盘子里"
+            example:
+              en: "There are two biscuits on the plate."
+              zh: "盘子里有两块饼干。"
+        word_family:
+          stem: "plate"
+          related:
+            - "paper plate（n. 纸盘）。"
+          recommended: "a plate of sth。"
+          memory_tip: "plate 是吃饭用的平盘，常与 on、a plate of 连用。"
+      - term: "freshly"
+        ipa_uk: "/ˈfreʃli/"
+        priority: 3
+        parts_of_speech:
+          - label: "副词 adverb"
+            type: "adverb"
+            senses:
+              - en: "a short time ago; in a new way"
+                zh: "刚刚；新鲜地"
+                example:
+                  en: "The bread was freshly baked this morning."
+                  zh: "这面包是今天早上刚烤好的。"
+        phrases:
+          - text: "freshly made"
+            zh: "刚做好的"
+            example:
+              en: "We ate freshly made noodles for lunch."
+              zh: "我们午饭吃了刚做好的面条。"
+          - text: "freshly cut"
+            zh: "刚剪下的；刚切好的"
+            example:
+              en: "The vase is full of freshly cut flowers."
+              zh: "花瓶里插满了刚剪下的花。"
+        exam_forms:
+          - form: "fresh → freshly"
+            label: "形容词加 -ly 变副词"
+        word_family:
+          stem: "freshly"
+          related:
+            - "fresh（adj. 新鲜的）"
+            - "freshness（n. 新鲜）。"
+          recommended: "freshly made。"
+          memory_tip: "fresh 加 `-ly` 变副词，常修饰 baked、made、cut 等过去分词。"
+      - term: "smell"
+        ipa_uk: "/smel/"
+        priority: 5
+        parts_of_speech:
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to notice a smell; to have a particular smell"
+                zh: "闻到；有……气味"
+                example:
+                  en: "I can smell something burning."
+                  zh: "我能闻到有东西烧焦的气味。"
+            verb_type: "及物或不及物动词；也可作系动词，后接形容词"
+            forms:
+              base: "smell"
+              past: "smelled/smelt"
+              past_participle: "smelled/smelt"
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；smell → smells"
+            senses:
+              - en: "the quality that you notice with your nose"
+                zh: "气味；臭味"
+                example:
+                  en: "There was a sweet smell in the kitchen."
+                  zh: "厨房里有一股甜香味。"
+        phrases:
+          - text: "smell like sth"
+            zh: "闻起来像某物"
+            example:
+              en: "This flower smells like lemon."
+              zh: "这朵花闻起来像柠檬。"
+          - text: "smell of sth"
+            zh: "有某物的气味"
+            example:
+              en: "The room smells of paint."
+              zh: "房间里有油漆味。"
+        word_family:
+          stem: "smell"
+          related:
+            - "smelly（adj. 有臭味的）。"
+          recommended: "smell like sth。"
+          memory_tip: "smell 作系动词时后接形容词，如 The soup smells good。"
+        confusions:
+          - "`smell` 作系动词后接形容词，不接副词：The soup smells good，不说 smells well。"
+      - term: "joy"
+        ipa_uk: "/dʒɔɪ/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（不可数名词）"
+            type: "noun"
+            countability: "通常不可数；表示“令人高兴的事”时可数，joy → joys。"
+            senses:
+              - en: "a feeling of great happiness"
+                zh: "喜悦；乐趣"
+                example:
+                  en: "The children jumped with joy."
+                  zh: "孩子们高兴得跳起来。"
+        phrases:
+          - text: "with joy"
+            zh: "高兴地"
+            example:
+              en: "She cried with joy when she heard the news."
+              zh: "听到这个消息时她高兴得哭了。"
+          - text: "bring joy to sb"
+            zh: "给某人带来快乐"
+            example:
+              en: "Music brings joy to many people."
+              zh: "音乐给许多人带来快乐。"
+        word_family:
+          stem: "joy"
+          related:
+            - "joyful（adj. 快乐的）"
+            - "enjoy（v. 享受）。"
+          recommended: "joyful。"
+          memory_tip: "joy 是“喜悦”，joyful 是“充满喜悦的”。"
+      - term: "apartment"
+        ipa_uk: "/əˈpɑːtmənt/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；apartment → apartments"
+            senses:
+              - en: "a set of rooms for living in, usually in a large building"
+                zh: "公寓套房"
+                example:
+                  en: "They live in a small apartment near the metro station."
+                  zh: "他们住在地铁站附近的一套小公寓里。"
+        phrases:
+          - text: "apartment building"
+            zh: "公寓楼"
+            example:
+              en: "The apartment building has twelve floors."
+              zh: "这栋公寓楼有十二层。"
+          - text: "live in an apartment"
+            zh: "住在公寓里"
+            example:
+              en: "My aunt lives in an apartment in the city centre."
+              zh: "我姑姑住在市中心的一套公寓里。"
+        word_family:
+          stem: "apartment"
+          related:
+            - "flat（n. 公寓）。"
+          recommended: "live in an apartment。"
+          memory_tip: "apartment 指一套独立居住的房间，不是普通的单个 room。"
+        usage_notes:
+          - "美式英语常用 `apartment`；英式英语常用 `flat`。"
+      - term: "block"
+        ipa_uk: "/blɒk/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；block → blocks"
+            senses:
+              - en: "a large building or an area of buildings"
+                zh: "大楼；街区"
+                example:
+                  en: "The library is in the next block."
+                  zh: "图书馆在下一个街区。"
+              - en: "a large solid piece of sth"
+                zh: "大块"
+                example:
+                  en: "The children built a tower with blocks."
+                  zh: "孩子们用积木搭了一座塔。"
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to stop sth from moving or passing"
+                zh: "阻挡；堵塞"
+                example:
+                  en: "A fallen tree blocked the road."
+                  zh: "一棵倒下的树挡住了道路。"
+            verb_type: "及物动词"
+            forms:
+              base: "block"
+              past: "blocked"
+              past_participle: "blocked"
+              note: "规则变化"
+        phrases:
+          - text: "a block of flats"
+            zh: "一栋公寓楼"
+            example:
+              en: "They live in a block of flats near the river."
+              zh: "他们住在河边的一栋公寓楼里。"
+          - text: "block the way"
+            zh: "挡住道路"
+            example:
+              en: "Do not block the way with your bike."
+              zh: "不要用自行车挡住路。"
+        exam_forms:
+          - form: "block → blocked → blocking"
+            label: "末尾辅元辅结构，双写 k"
+        word_family:
+          stem: "block"
+          related:
+            - "blocked（adj. 堵塞的）"
+            - "blockage（n. 堵塞）。"
+          recommended: "block the way。"
+          memory_tip: "block 既可表示“大块”，也可表示“形成障碍，堵住”。"
+      - term: "decorate"
+        ipa_uk: "/ˈdekəreɪt/"
+        priority: 4
+        parts_of_speech:
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to make sth look more attractive by adding things to it"
+                zh: "装饰；装潢"
+                example:
+                  en: "We decorated the classroom for the New Year party."
+                  zh: "我们为新年聚会装饰了教室。"
+            verb_type: "及物动词"
+            forms:
+              base: "decorate"
+              past: "decorated"
+              past_participle: "decorated"
+              note: "规则变化"
+        phrases:
+          - text: "decorate sth with sth"
+            zh: "用某物装饰某物"
+            example:
+              en: "They decorated the room with colourful paper-cuts."
+              zh: "他们用彩色剪纸装饰房间。"
+          - text: "decorate for sth"
+            zh: "为某事装饰"
+            example:
+              en: "We are decorating for the school festival."
+              zh: "我们正在为学校节日装饰。"
+        exam_forms:
+          - form: "decorate → decoration"
+            label: "去 e 加 -ion 构成名词"
+        word_family:
+          stem: "decorate"
+          related:
+            - "decoration（n. 装饰）"
+            - "decorative（adj. 装饰性的）。"
+          recommended: "decoration。"
+          memory_tip: "decorate 加 `-ion` 变 decoration，表示“装饰物或装饰行为”。"
+      - term: "cover"
+        ipa_uk: "/ˈkʌvə(r)/"
+        priority: 5
+        parts_of_speech:
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to put sth over or on sth"
+                zh: "遮盖；覆盖"
+                example:
+                  en: "Snow covered the ground in the morning."
+                  zh: "早晨雪覆盖了地面。"
+              - en: "to include sth"
+                zh: "包括；涉及"
+                example:
+                  en: "The lesson covers two important topics."
+                  zh: "这节课包括两个重要主题。"
+            verb_type: "及物动词"
+            forms:
+              base: "cover"
+              past: "covered"
+              past_participle: "covered"
+              note: "规则变化"
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；cover → covers"
+            senses:
+              - en: "something that protects or hides sth"
+                zh: "遮盖物；封皮"
+                example:
+                  en: "The book has a bright blue cover."
+                  zh: "这本书有一个亮蓝色的封皮。"
+        phrases:
+          - text: "cover sth with sth"
+            zh: "用某物覆盖某物"
+            example:
+              en: "Cover the bowl with a plate."
+              zh: "用一个盘子盖住碗。"
+          - text: "cover ... with ..."
+            zh: "用……把……盖住"
+            example:
+              en: "The child covered his face with his hands."
+              zh: "孩子用手捂住了脸。"
+        word_family:
+          stem: "cover"
+          related:
+            - "covered（adj. 被覆盖的）"
+            - "uncover（v. 揭开）。"
+          recommended: "cover sth with sth。"
+          memory_tip: "cover 是“盖住”，uncover 加 un- 表示“揭开”。"
+      - term: "poster"
+        ipa_uk: "/ˈpəʊstə(r)/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；poster → posters"
+            senses:
+              - en: "a large printed picture or notice put on a wall"
+                zh: "海报"
+                example:
+                  en: "We made a poster about protecting the environment."
+                  zh: "我们制作了一张关于保护环境的海报。"
+        phrases:
+          - text: "make a poster"
+            zh: "制作海报"
+            example:
+              en: "The students made a poster for the reading club."
+              zh: "学生们为读书俱乐部制作了一张海报。"
+          - text: "put up a poster"
+            zh: "张贴海报"
+            example:
+              en: "Please put up the poster on the noticeboard."
+              zh: "请把海报贴在公告栏上。"
+        word_family:
+          stem: "poster"
+          related:
+            - "post（v. 张贴"
+            - "n. 邮件）。"
+          recommended: "put up a poster。"
+          memory_tip: "poster 来自 post，指“张贴出来供人看的东西”。"
+      - term: "scissors"
+        ipa_uk: "/ˈsɪzəz/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（复数名词）"
+            type: "noun"
+            countability: "通常作复数；a pair of scissors 表示“一把剪刀”。"
+            senses:
+              - en: "a tool with two sharp blades for cutting things"
+                zh: "剪刀"
+                example:
+                  en: "These scissors are too sharp for young children."
+                  zh: "这把剪刀对小孩子来说太锋利了。"
+        phrases:
+          - text: "a pair of scissors"
+            zh: "一把剪刀"
+            example:
+              en: "Could you pass me a pair of scissors?"
+              zh: "你能递给我一把剪刀吗？"
+          - text: "cut sth with scissors"
+            zh: "用剪刀剪某物"
+            example:
+              en: "Cut the paper with scissors carefully."
+              zh: "小心地用剪刀剪纸。"
+        word_family:
+          stem: "scissors"
+          related:
+            - "scissor（v. 剪"
+            - "用剪刀剪）。"
+          recommended: "a pair of scissors。"
+          memory_tip: "scissors 总是用复数动词，如 These scissors are new。"
+      - term: "glue"
+        ipa_uk: "/ɡluː/"
+        priority: 4
+        parts_of_speech:
+          - label: "名词 noun（不可数名词）"
+            type: "noun"
+            countability: "不可数；可说 a tube of glue。"
+            senses:
+              - en: "a sticky substance used for joining things together"
+                zh: "胶水"
+                example:
+                  en: "We need some glue to make the poster."
+                  zh: "我们需要一些胶水来做海报。"
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to join things together using glue"
+                zh: "用胶水粘；粘贴"
+                example:
+                  en: "Glue the picture onto the card."
+                  zh: "把图片粘到卡纸上。"
+            verb_type: "及物动词"
+            forms:
+              base: "glue"
+              past: "glued"
+              past_participle: "glued"
+              note: "规则变化"
+        phrases:
+          - text: "glue sth to sth"
+            zh: "把某物粘到某物上"
+            example:
+              en: "Glue the paper-cut to the window."
+              zh: "把剪纸粘到窗户上。"
+          - text: "a tube of glue"
+            zh: "一管胶水"
+            example:
+              en: "Buy a tube of glue for the art lesson."
+              zh: "为美术课买一管胶水。"
+        word_family:
+          stem: "glue"
+          related:
+            - "glued（adj. 粘住的）。"
+          recommended: "glue sth to sth。"
+          memory_tip: "glue 作动词时常接 to，表示“把……粘到……上”。"
+      - term: "paper-cut"
+        ipa_uk: "/ˈpeɪpə(r) kʌt/"
+        priority: 3
+        parts_of_speech:
+          - label: "名词 noun（可数名词）"
+            type: "noun"
+            countability: "可数；paper-cut → paper-cuts"
+            senses:
+              - en: "a picture or design made by cutting paper"
+                zh: "剪纸"
+                example:
+                  en: "The red paper-cut on the window looks beautiful."
+                  zh: "窗户上的红色剪纸看起来很漂亮。"
+        phrases:
+          - text: "make a paper-cut"
+            zh: "制作剪纸"
+            example:
+              en: "We learned to make a paper-cut in art class."
+              zh: "我们在美术课上学习制作剪纸。"
+          - text: "paper-cut art"
+            zh: "剪纸艺术"
+            example:
+              en: "Paper-cut art is popular during the Spring Festival."
+              zh: "剪纸艺术在春节期间很受欢迎。"
+        word_family:
+          stem: "paper-cut"
+          related:
+            - "paper（n. 纸）"
+            - "cut（v. 剪"
+            - "切）。"
+          recommended: "paper-cut art。"
+          memory_tip: "paper + cut 就是“把纸剪出来的图案”。"
+  - id: 3
+    title: "Unit 3"
+    entries:
+      - term: "compare"
+        ipa_uk: "/kəmˈpeə(r)/"
+        priority: 5
+        parts_of_speech:
+          - label: "动词 verb"
+            type: "verb"
+            senses:
+              - en: "to examine two or more things to find similarities and differences"
+                zh: "比较；对比"
+                example:
+                  en: "Compare the two pictures and find three differences."
+                  zh: "比较这两张图片，找出三处不同。"
+            verb_type: "及物或不及物动词"
+            forms:
+              base: "compare"
+              past: "compared"
+              past_participle: "compared"
+              note: "规则变化"
+        phrases:
+          - text: "compare A with B"
+            zh: "把 A 与 B 比较"
+            example:
+              en: "Compare your answer with your partner's answer."
+              zh: "把你的答案和同伴的答案比较一下。"
+          - text: "compared with"
+            zh: "与……相比"
+            example:
+              en: "Compared with last year, our school is cleaner now."
+              zh: "与去年相比，我们学校现在更干净了。"
+        word_family:
+          stem: "compare"
+          related:
+            - "comparison（n. 比较）"
+            - "comparative（adj. 比较的）。"
+          recommended: "compare A with B。"
+          memory_tip: "compare 后常用 with 或 to；基础学习先掌握 compare A with B。"
+        confusions:
+          - "`compare A with B` 强调比较异同；`compare A to B` 常表示把 A 比作 B。"
+      - term: "shy"
+        ipa_uk: "/ʃaɪ/"
+        priority: 4
+        parts_of_speech:
+          - label: "形容词 adjective"
+            type: "adjective"
+            senses:
+              - en: "nervous and uncomfortable with other people"
+                zh: "害羞的；腼腆的"
+                example:
+                  en: "The new student is shy and does not speak much."
+                  zh: "新同学很害羞，不怎么说话。"
+            comparative: "shyer"
+            superlative: "shyest"
+            antonyms:
+              - "outgoing"
+        phrases:
+          - text: "be shy about sth"
+            zh: "对某事感到害羞"
+            example:
+              en: "Do not be shy about asking questions."
+              zh: "不要害羞于提问。"
+          - text: "shy away from sth"
+            zh: "回避某事"
+            example:
+              en: "She does not shy away from difficult tasks."
+              zh: "她不回避困难的任务。"
+        exam_forms:
+          - form: "shy → shyer → shyest"
+            label: "直接加 -er/-est"
+        word_family:
+          stem: "shy"
+          related:
+            - "shyness（n. 害羞）"
+            - "shyly（adv. 害羞地）。"
+          recommended: "shyness。"
+          memory_tip: "shy 以 `y` 结尾，比较级和最高级为 shyer、shyest。"
+      - term: "lazy"
+        ipa_uk: "/ˈleɪzi/"
+        priority: 4
+        parts_of_speech:
+          - label: "形容词 adjective"
+            type: "adjective"
+            senses:
+              - en: "not willing to work or be active"
+                zh: "懒惰的"
+                example:
+                  en: "It is lazy to leave all your homework until Sunday."
+                  zh: "把所有作业拖到星期日做是懒惰的。"
+              - en: "slow and relaxed"
+                zh: "懒洋洋的；悠闲的"
+                example:
+                  en: "We spent a lazy afternoon in the park."
+                  zh: "我们在公园度过了一个悠闲的下午。"
+            comparative: "lazier"
+            superlative: "laziest"
+            antonyms:
+              - "hard-working"
+              - "active"
+        phrases:
+          - text: "be lazy about sth"
+            zh: "在某事上懒散"
+            example:
+              en: "Do not be lazy about checking your work."
+              zh: "检查作业时不要偷懒。"
+          - text: "lazy afternoon"
+            zh: "悠闲的下午"
+            example:
+              en: "We enjoyed a lazy afternoon at home."
+              zh: "我们在家享受了一个悠闲的下午。"
+        exam_forms:
+          - form: "lazy → lazier → laziest"
+            label: "y 变 i 再加 -er/-est"
+        word_family:
+          stem: "lazy"
+          related:
+            - "laziness（n. 懒惰）"
+            - "lazily（adv. 懒洋洋地）。"
+          recommended: "laziness。"
+          memory_tip: "lazy 以辅音字母加 y 结尾，比较级和最高级变 y 为 i：lazier、laziest。"
+      - term: "loud"
+        ipa_uk: "/laʊd/"
+        priority: 4
+        parts_of_speech:
+          - label: "形容词 adjective"
+            type: "adjective"
+            senses:
+              - en: "making a lot of noise"
+                zh: "响亮的；大声的"
+                example:
+                  en: "The music is too loud for the library."
+                  zh: "音乐声对图书馆来说太大了。"
+            comparative: "louder"
+            superlative: "loudest"
+            antonyms:
+              - "quiet"
+          - label: "副词 adverb"
+            type: "adverb"
+            senses:
+              - en: "in a loud way"
+                zh: "大声地"
+                example:
+                  en: "Please do not talk loud in the reading room."
+                  zh: "请不要在阅览室大声说话。"
+        phrases:
+          - text: "speak loud and clear"
+            zh: "清楚响亮地说"
+            example:
+              en: "Please speak loud and clear so everyone can hear."
+              zh: "请说得清楚响亮些，让每个人都能听见。"
+          - text: "too loud"
+            zh: "太大声"
+            example:
+              en: "The TV is too loud. Please turn it down."
+              zh: "电视声音太大了。请调小一点。"
+        word_family:
+          stem: "loud"
+          related:
+            - "loudly（adv. 大声地）"
+            - "loudness（n. 响度）。"
+          recommended: "loudly。"
+          memory_tip: "loud 可作形容词；作副词较口语化，正式写作中常用 loudly。"
+        confusions:
+          - "`loud` 可作副词但较口语化；修饰多数动词时，作文中优先使用 `loudly`。"
