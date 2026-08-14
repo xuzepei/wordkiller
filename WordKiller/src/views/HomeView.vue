@@ -230,75 +230,992 @@ onMounted(() => {
       <div class="brand"><span class="brand-mark">W</span><span>WordKiller</span></div>
       <nav class="main-nav" aria-label="学习导航">
         <button :class="{ active: studyMode === 'today' && !query }" @click="startToday"><span>▣</span> 今日学习</button>
-        <button :class="{ active: studyMode === 'review' && !query }" @click="openReview"><span>◔</span> 复习计划 <b v-if="dueWords.length">{{ dueWords.length }}</b></button>
-        <button :class="{ active: studyMode === 'library' && selectedUnit === '全部' && !query }" @click="openLibrary"><span>⌕</span> 我的词库</button>
+        <button :class="{ active: studyMode === 'review' && !query }" @click="openReview"><span>◔</span> 复习计划 <b
+            v-if="dueWords.length">{{ dueWords.length }}</b></button>
+        <button :class="{ active: studyMode === 'library' && selectedUnit === '全部' && !query }"
+          @click="openLibrary"><span>⌕</span> 我的词库</button>
       </nav>
-      <div class="unit-menu"><p>词表目录</p><button v-for="unit in units" :key="unit" :class="{ selected: studyMode === 'library' && selectedUnit === unit }" @click="selectUnit(unit)">{{ unit }} <small v-if="unit !== '全部'">{{ words.filter((word) => word.unit === unit).length }}</small></button></div>
+      <label class="search"><span>⌕</span><input v-model="query" type="search" placeholder="搜索单词或释义" /></label>
+      <div class="unit-menu">
+        <p>词表目录</p><button v-for="unit in units" :key="unit"
+          :class="{ selected: studyMode === 'library' && selectedUnit === unit }" @click="selectUnit(unit)">{{ unit }}
+          <small v-if="unit !== '全部'">{{words.filter((word) => word.unit === unit).length}}</small></button>
+      </div>
       <section class="sidebar-overview" aria-label="学习概览">
         <p class="overview-label">学习概览</p>
-        <div class="sidebar-stat today-stat"><span>今日学习</span><b>{{ todayDone }} <i>/ {{ todayWords.length || dailyGoal }}</i></b><label>每日 <select v-model.number="dailyGoal"><option v-for="count in [5, 10, 15, 20, 30]" :key="count" :value="count">{{ count }}</option></select> 词</label></div>
-        <div class="sidebar-stat review-stat"><span>待复习</span><b>{{ dueWords.length }}</b><button @click="openReview">进入复习 <em>→</em></button></div>
-        <div class="sidebar-stat mastery-stat"><span>整体掌握度</span><b>{{ progress }}%</b><div class="mini-progress"><span :style="{ width: `${progress}%` }"></span></div></div>
+        <div class="sidebar-stat today-stat"><span>今日学习</span><b>{{ todayDone }} <i>/ {{ todayWords.length || dailyGoal
+              }}</i></b><label>每日 <select v-model.number="dailyGoal">
+              <option v-for="count in [5, 10, 15, 20, 30]" :key="count" :value="count">{{ count }}</option>
+            </select> 词</label></div>
+        <div class="sidebar-stat review-stat"><span>待复习</span><b>{{ dueWords.length }}</b><button
+            @click="openReview">进入复习 <em>→</em></button></div>
+        <div class="sidebar-stat mastery-stat"><span>整体掌握度</span><b>{{ progress }}%</b>
+          <div class="mini-progress"><span :style="{ width: `${progress}%` }"></span></div>
+        </div>
       </section>
       <div class="sidebar-foot"><span class="pulse"></span>{{ yamlStatus }}</div>
     </aside>
 
     <section class="content">
-      <header class="topbar">
-        <div><p class="eyebrow">WORDKILLER · STUDY ROOM</p><h1>一次专注记住一个单词。</h1></div>
-        <label class="search"><span>⌕</span><input v-model="query" type="search" placeholder="搜索单词或释义" /></label>
-      </header>
-
       <section class="study-area">
-        <div class="section-heading"><div><p class="eyebrow">{{ studyMode === 'review' ? 'REVIEW QUEUE' : 'VOCABULARY' }}</p><h2>{{ modeTitle }}</h2></div><p v-if="activeWords.length" class="position">{{ currentIndex + 1 }} <span>/ {{ activeWords.length }}</span></p></div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">{{ studyMode === 'review' ? 'REVIEW QUEUE' : 'VOCABULARY' }}</p>
+            <h2>{{ modeTitle }}</h2>
+          </div>
+          <p v-if="activeWords.length" class="position">{{ currentIndex + 1 }} <span>/ {{ activeWords.length }}</span>
+          </p>
+        </div>
         <article v-if="currentWord" class="study-card" :class="{ mastered: getMemory(currentWord.id).mastered }">
-          <div class="card-meta"><span>{{ currentWord.unit }}</span><button :class="{ chosen: getMemory(currentWord.id).favorite }" class="icon-button" :aria-label="getMemory(currentWord.id).favorite ? '取消收藏' : '收藏'" @click="toggleFavorite(currentWord.id)">{{ getMemory(currentWord.id).favorite ? '★' : '☆' }}</button></div>
-          <div class="word-title"><h3>{{ currentWord.word }}</h3><span v-if="currentWord.difficulty" class="stars">{{ '☆'.repeat(currentWord.difficulty) }}</span></div>
+          <div class="card-meta"><span>{{ currentWord.unit }}</span><button
+              :class="{ chosen: getMemory(currentWord.id).favorite }" class="icon-button"
+              :aria-label="getMemory(currentWord.id).favorite ? '取消收藏' : '收藏'"
+              @click="toggleFavorite(currentWord.id)">{{ getMemory(currentWord.id).favorite ? '★' : '☆' }}</button>
+          </div>
+          <div class="word-title">
+            <h3>{{ currentWord.word }}</h3><span v-if="currentWord.difficulty" class="stars">{{
+              '☆'.repeat(currentWord.difficulty) }}</span>
+          </div>
           <div v-if="currentWord.phoneticUk || currentWord.phoneticUs" class="pronunciations">
-            <div v-if="currentWord.phoneticUk" class="pronunciation"><span>英</span><b>{{ formatPhonetic(currentWord.phoneticUk) }}</b><button :aria-label="`播放 ${currentWord.word} 的英式发音`" @click="playPronunciation(currentWord.word, 'uk')">▶</button></div>
-            <div v-if="currentWord.phoneticUs" class="pronunciation"><span>美</span><b>{{ formatPhonetic(currentWord.phoneticUs) }}</b><button :aria-label="`播放 ${currentWord.word} 的美式发音`" @click="playPronunciation(currentWord.word, 'us')">▶</button></div>
+            <div v-if="currentWord.phoneticUk" class="pronunciation"><span>英</span><b>{{
+              formatPhonetic(currentWord.phoneticUk) }}</b><button :aria-label="`播放 ${currentWord.word} 的英式发音`"
+                @click="playPronunciation(currentWord.word, 'uk')">▶</button></div>
+            <div v-if="currentWord.phoneticUs" class="pronunciation"><span>美</span><b>{{
+              formatPhonetic(currentWord.phoneticUs) }}</b><button :aria-label="`播放 ${currentWord.word} 的美式发音`"
+                @click="playPronunciation(currentWord.word, 'us')">▶</button></div>
           </div>
           <section v-for="(part, partIndex) in currentWord.partsOfSpeech" :key="part.label" class="sense-block">
             <h4><span class="part-number">{{ partIndex + 1 }}.</span>{{ part.label }}</h4>
             <div v-for="(sense, index) in part.senses" :key="`${part.label}-${index}`" class="sense">
               <p class="definition-line"><b>释义{{ index + 1 }}：</b>{{ sense.en }}<span>{{ sense.zh }}</span></p>
-              <div v-if="sense.example" class="example"><p>{{ sense.example.en }} <i>/</i> {{ sense.example.zh }}</p></div>
+              <div v-if="sense.example" class="example">
+                <p>{{ sense.example.en }} <i>/</i> {{ sense.example.zh }}</p>
+              </div>
             </div>
             <p v-if="part.countability" class="detail-line"><b>可数性</b>{{ part.countability }}</p>
             <p v-if="part.grammar" class="detail-line"><b>类型</b>{{ part.grammar }}</p>
             <p v-if="part.forms" class="detail-line"><b>变化</b>{{ part.forms }}</p>
-            <p v-if="part.comparative || part.superlative" class="detail-line"><b>比较级</b>{{ part.comparative || '通常不适用' }}<span class="inline-detail-separator">；</span><b>最高级</b>{{ part.superlative || '通常不适用' }}</p>
+            <p v-if="part.comparative || part.superlative" class="detail-line"><b>比较级</b>{{ part.comparative || '通常不适用'
+              }}<span class="inline-detail-separator">；</span><b>最高级</b>{{ part.superlative || '通常不适用' }}</p>
             <p v-if="part.antonyms?.length" class="detail-line"><b>反义词</b>{{ part.antonyms.join('；') }}</p>
             <p v-for="note in part.notes" :key="note" class="detail-line note-line"><b>备注</b>{{ note }}</p>
           </section>
-          <section v-if="currentWord.phrases?.length" class="note-section"><h4>常用短语与考试搭配</h4><ol class="phrases"><li v-for="phrase in currentWord.phrases" :key="phrase.phrase"><div><code>{{ phrase.phrase }}</code><span>{{ phrase.meaning }}</span></div><p v-if="phrase.example">{{ phrase.example.en }} <i>/</i> {{ phrase.example.zh }}</p></li></ol></section>
-          <section v-if="currentWord.wordFamily || currentWord.recommended || currentWord.mnemonic" class="note-section family-section"><h4>词族与词根</h4><p v-if="currentWord.wordFamily"><b>相关词</b>{{ currentWord.wordFamily }}</p><p v-if="currentWord.recommended"><b>推荐背诵</b><code>{{ currentWord.recommended }}</code></p><p v-if="currentWord.mnemonic"><b>记忆方法</b>{{ currentWord.mnemonic }}</p></section>
-          <section v-if="currentWord.usageNotes?.length" class="pitfall"><h4>易错点与用法提示</h4><p v-for="note in currentWord.usageNotes" :key="note">{{ note }}</p></section>
-          <div class="memory-status"><small v-if="getMemory(currentWord.id).count">已记忆 {{ getMemory(currentWord.id).count }} 次</small><small v-if="getMemory(currentWord.id).mastered" class="mastered-tag">已掌握</small></div>
-          <div class="actions"><button class="remember" @click="remember(currentWord)">记住了 <span>+1</span></button><button :class="{ chosen: getMemory(currentWord.id).mastered }" @click="toggleMastered(currentWord.id)">✓ 已掌握</button><button :class="{ chosen: getMemory(currentWord.id).forgotten }" @click="markForgotten(currentWord.id)">↻ 忘记了</button></div>
+          <section v-if="currentWord.phrases?.length" class="note-section">
+            <h4>常用短语与考试搭配</h4>
+            <ol class="phrases">
+              <li v-for="phrase in currentWord.phrases" :key="phrase.phrase">
+                <div><code>{{ phrase.phrase }}</code><span>{{ phrase.meaning }}</span></div>
+                <p v-if="phrase.example">{{ phrase.example.en }} <i>/</i> {{ phrase.example.zh }}</p>
+              </li>
+            </ol>
+          </section>
+          <section v-if="currentWord.wordFamily || currentWord.recommended || currentWord.mnemonic"
+            class="note-section family-section">
+            <h4>词族与词根</h4>
+            <p v-if="currentWord.wordFamily"><b>相关词</b>{{ currentWord.wordFamily }}</p>
+            <!-- <p v-if="currentWord.recommended"><b>推荐背诵</b><code>{{ currentWord.recommended }}</code></p> -->
+            <p v-if="currentWord.mnemonic"><b>记忆方法</b>{{ currentWord.mnemonic }}</p>
+          </section>
+          <section v-if="currentWord.usageNotes?.length" class="pitfall">
+            <h4>易错点与用法提示</h4>
+            <p v-for="note in currentWord.usageNotes" :key="note">{{ note }}</p>
+          </section>
+          <div class="memory-status"><small v-if="getMemory(currentWord.id).count">已记忆 {{
+            getMemory(currentWord.id).count }} 次</small><small v-if="getMemory(currentWord.id).mastered"
+              class="mastered-tag">已掌握</small></div>
+          <div class="actions"><button class="remember" @click="remember(currentWord)">记住了
+              <span>+1</span></button><button :class="{ chosen: getMemory(currentWord.id).mastered }"
+              @click="toggleMastered(currentWord.id)">✓ 已掌握</button><button
+              :class="{ chosen: getMemory(currentWord.id).forgotten }" @click="markForgotten(currentWord.id)">↻
+              忘记了</button></div>
         </article>
-        <div v-else class="empty-state"><h3>{{ studyMode === 'review' ? '今天没有待复习的单词' : '没有找到匹配的单词' }}</h3><p>{{ studyMode === 'review' ? '完成新词学习后，复习会按艾宾浩斯节奏自动出现。' : '试试切换 Unit 或更换关键词。' }}</p><button v-if="studyMode === 'review'" @click="startToday">开始今日学习</button></div>
-        <div v-if="currentWord" class="card-navigation"><button :disabled="currentIndex === 0" @click="previousWord"><span>←</span> 上一个</button><button :disabled="currentIndex === activeWords.length - 1" @click="nextWord">下一个 <span>→</span></button></div>
+        <div v-else class="empty-state">
+          <h3>{{ studyMode === 'review' ? '今天没有待复习的单词' : '没有找到匹配的单词' }}</h3>
+          <p>{{ studyMode === 'review' ? '完成新词学习后，复习会按艾宾浩斯节奏自动出现。' : '试试切换 Unit 或更换关键词。' }}</p><button
+            v-if="studyMode === 'review'" @click="startToday">开始今日学习</button>
+        </div>
+        <div v-if="currentWord" class="card-navigation"><button :disabled="currentIndex === 0"
+            @click="previousWord"><span>←</span> 上一个</button><button :disabled="currentIndex === activeWords.length - 1"
+            @click="nextWord">下一个 <span>→</span></button></div>
       </section>
     </section>
   </main>
 </template>
 
 <style scoped>
-.app-shell { min-height: 100vh; display: grid; grid-template-columns: 244px minmax(0, 1fr); background: #f5f6f0; }
-.sidebar { min-height: 100vh; padding: 34px 20px 22px; border-right: 1px solid #dce0d4; background: #ebeee4; display: flex; flex-direction: column; }
-.brand { display: flex; align-items: center; gap: 10px; color: #203a2a; font: 600 23px/1 'Fraunces', 'Noto Sans SC', serif; }.brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 7px; color: #f8f6ef; background: #294d3a; font: 600 17px/1 'Fraunces', serif; }
-.main-nav { display: grid; gap: 5px; margin-top: 52px; }.main-nav button { width: 100%; padding: 10px 11px; border: 0; border-radius: 6px; color: #637067; background: transparent; text-align: left; font-size: 14px; }.main-nav button span { display: inline-block; width: 26px; color: #809086; }.main-nav button.active { color: #254737; background: #dbe7d7; font-weight: 700; }.main-nav b { float: right; min-width: 20px; padding: 1px 6px; border-radius: 9px; text-align: center; font: 500 11px/17px 'DM Mono', monospace; color: #f8f8ef; background: #5b8062; }
-.unit-menu { margin-top: 40px; }.unit-menu p, .eyebrow { margin: 0; color: #879188; font: 500 10px/1.4 'DM Mono', monospace; letter-spacing: .7px; }.unit-menu button { display: flex; justify-content: space-between; width: 100%; margin-top: 4px; padding: 8px 11px; border: 0; border-radius: 5px; color: #526159; background: transparent; text-align: left; font-size: 13px; }.unit-menu button:hover, .unit-menu button.selected { color: #234634; background: #f5f6f0; }.unit-menu small { color: #929c92; font: 11px 'DM Mono', monospace; }.sidebar-overview { margin-top: 26px; padding: 13px 12px 11px; border: 1px solid #d6ddd1; border-radius: 6px; background: #f5f6f0; }.overview-label { margin: 0 0 7px; color: #879188; font: 500 9px 'DM Mono', monospace; letter-spacing: .7px; }.sidebar-stat { display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 28px; padding: 6px 0; border-top: 1px solid #e0e5dc; color: #718075; font-size: 11px; }.sidebar-stat:first-of-type { border-top: 0; }.sidebar-stat b { color: #31553d; font: 600 17px/1 'Fraunces', serif; }.sidebar-stat b i { color: #89948b; font: 10px 'DM Mono', monospace; font-style: normal; }.sidebar-stat label { grid-column: 1 / -1; margin-top: 4px; color: #889288; font-size: 10px; }.sidebar-stat select { width: 35px; padding: 0; border: 0; border-bottom: 1px solid #c6d0c4; outline: 0; color: #31553d; background: transparent; font-size: 10px; font-weight: 700; }.sidebar-stat button { padding: 0; border: 0; color: #42674a; background: transparent; font-size: 10px; font-weight: 700; }.sidebar-stat em { padding-left: 4px; font-size: 13px; font-style: normal; }.mini-progress { grid-column: 1 / -1; height: 3px; margin-top: 6px; overflow: hidden; border-radius: 4px; background: #e1e5dc; }.mini-progress span { display: block; height: 100%; border-radius: inherit; background: #6f9a69; }.sidebar-foot { margin-top: auto; color: #7d897e; font-size: 11px; }.pulse { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #76a66d; }
-.content { width: min(1120px, 100%); padding: 42px clamp(26px, 5vw, 72px) 64px; }.topbar { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; }.topbar h1 { margin: 9px 0 0; color: #213429; font: 500 28px/1.25 'Fraunces', 'Noto Sans SC', serif; }.search { width: 250px; display: flex; align-items: center; gap: 7px; padding: 9px 11px; border-bottom: 1px solid #c6cec1; color: #78847a; }.search input { width: 100%; border: 0; outline: 0; color: #26352b; background: transparent; font-size: 13px; }.search input::placeholder { color: #9da69d; }
-.study-area { width: min(760px, 100%); margin: 32px auto 0; }.section-heading { display: flex; justify-content: space-between; align-items: end; padding-bottom: 12px; border-bottom: 1px solid #d5dbd1; }.section-heading h2 { margin: 5px 0 0; color: #25362c; font: 700 19px/1.2 'Noto Sans SC', sans-serif; }.position { margin: 0; color: #486a4d; font: 500 14px 'DM Mono', monospace; }.position span { color: #9aa39a; font-size: 10px; }
-.study-card { margin-top: 17px; padding: 18px clamp(20px, 4vw, 34px) 26px; border: 1px solid #d8ddd2; border-radius: 7px; color: #111; background: #fbfcf8; box-shadow: 0 10px 24px rgba(48, 67, 49, .035); }.card-meta { display: flex; justify-content: space-between; align-items: center; color: #7e8a80; font: 10px 'DM Mono', monospace; }.icon-button { width: 27px; height: 27px; border: 1px solid #d5ddd1; border-radius: 50%; color: #777; background: #fff; font-size: 18px; }.icon-button.chosen { border-color: #e5cf94; color: #d3991f; background: #fcf3dc; }.word-title { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding-bottom: 10px; border-bottom: 1px solid #cbd3c8; }.word-title h3 { margin: 0; color: #13271b; font: 700 clamp(25px, 4.3vw, 32px)/1.2 'Noto Sans SC', sans-serif; }.stars { color: #dfa127; font-size: 23px; letter-spacing: -1px; line-height: 1; }.pronunciations { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 11px 0 1px; }.pronunciation { display: inline-flex; align-items: center; gap: 6px; color: #506254; font-size: 12px; }.pronunciation > span { color: #778579; font-size: 11px; }.pronunciation b { color: #26382d; font: 500 12px 'DM Mono', monospace; }.pronunciation button { display: grid; place-items: center; width: 22px; height: 22px; padding: 0 0 0 1px; border: 1px solid #c6d1c4; border-radius: 50%; color: #426e4a; background: #fff; font-size: 9px; line-height: 1; }.pronunciation button:hover { border-color: #6f9a69; color: #fff; background: #6f9a69; }.sense-block, .note-section { padding: 21px 0 0; border: 0; }.sense-block { margin-top: 0; }.sense-block + .sense-block { margin-top: 15px; }.sense-block h4, .note-section h4, .pitfall h4 { margin: 0 0 20px; color: #234634; font: 700 16px 'Noto Sans SC', sans-serif; }.sense { margin-top: 15px; }.sense:first-of-type { margin-top: 0; }.definition-line, .detail-line, .family-section p { margin: 0; color: #1e2b22; font-size: 14px; font-weight: 600; line-height: 1.65; }.definition-line > b, .detail-line > b, .family-section b { display: inline; min-width: 0; margin-right: 7px; color: #254737; font-size: 14px; }.definition-line span { display: inline; margin: 0; }.definition-line span::before { content: '　'; }.example { margin-top: 11px; padding: 0 0 0 14px; border: 0; background: transparent; }.example p { position: relative; margin: 0; color: #314137; font: 14px/1.7 'Noto Sans SC', sans-serif; }.example p::before { content: '•'; position: absolute; left: -13px; color: #6e946c; }.example p b { margin-right: 7px; font-weight: 500; }.example i, .phrases i { padding: 0 4px; color: #8d978d; font-style: normal; }.detail-line { margin-top: 8px; color: #46564a; font-weight: 400; }.note-line { padding-left: 14px; }.note-section { padding-top: 27px; }.note-section h4 { margin-bottom: 19px; }.phrases { display: grid; gap: 19px; margin: 0; padding: 0 0 0 20px; }.phrases li { padding-left: 0; color: #2b3b30; }.phrases li::marker { color: #6d956d; }.phrases li > div { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; color: #1d2d23; font-weight: 700; }.phrases code, .family-section code { padding: 1px 6px; border: 1px solid #d9e0d6; border-radius: 3px; color: #264b31; background: #f3f6ef; font: 600 13px 'DM Mono', monospace; }.phrases span { color: #2b3b30; font-size: 14px; }.phrases p { position: relative; margin: 11px 0 0; padding-left: 10px; color: #45554a; font-size: 13px; line-height: 1.7; }.phrases p::before { content: '•'; position: absolute; left: -2px; color: #6e946c; }.family-section { margin: 0; padding: 27px 0 0; background: transparent; }.family-section p + p { margin-top: 10px; }.family-section p { font-weight: 400; }.pitfall { margin-top: 27px; padding: 13px 15px; border: 1px solid #eadfc7; border-radius: 4px; color: #4d4639; background: #fcf8ed; }.pitfall h4 { margin-bottom: 11px; color: #9b6f2d; }.pitfall p { position: relative; margin: 7px 0 0; padding-left: 14px; color: #665d4d; font-size: 13px; line-height: 1.7; }.pitfall p::before { content: '•'; position: absolute; left: 0; }.memory-status { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }.memory-status small { padding: 3px 7px; border-radius: 3px; color: #56705a; background: #e9f0e6; font-size: 10px; }.memory-status .mastered-tag { color: #245f33; background: #dfeedd; }.actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; padding-top: 17px; border-top: 1px solid #dce3d9; }.actions button { padding: 8px 12px; border: 1px solid #bdcabc; border-radius: 4px; color: #36503b; background: #fff; font-size: 12px; }.actions .remember { border-color: #426e4a; color: #fff; background: #426e4a; font-weight: 700; }.actions .remember span { color: #dcebd8; }.actions button.chosen { border-color: #8eb691; color: #245f33; background: #edf6eb; }.card-navigation { display: flex; justify-content: space-between; margin-top: 14px; }.card-navigation button { padding: 7px 0; border: 0; color: #436247; background: transparent; font-size: 12px; font-weight: 700; }.card-navigation button:disabled { color: #b0b9af; cursor: not-allowed; }.card-navigation span { margin: 0 5px; font-size: 16px; }.empty-state { margin-top: 17px; padding: 54px 20px; border: 1px dashed #c1cec0; border-radius: 7px; color: #667668; background: #fbfcf8; text-align: center; }.empty-state h3 { margin: 0; color: #253c2c; font: 700 20px 'Noto Sans SC', sans-serif; }.empty-state p { margin: 9px 0 0; font-size: 12px; }.empty-state button { margin-top: 18px; padding: 8px 12px; border: 0; border-radius: 4px; color: #fff; background: #426e4a; font-size: 12px; }
-@media (max-width: 820px) { .app-shell { display: block; }.sidebar { min-height: auto; padding: 18px 20px; border-right: 0; border-bottom: 1px solid #dce0d4; }.brand { font-size: 21px; }.main-nav { display: flex; gap: 3px; margin-top: 18px; overflow-x: auto; }.main-nav button { width: auto; flex: 0 0 auto; white-space: nowrap; }.unit-menu { display: flex; align-items: center; gap: 6px; margin-top: 18px; overflow-x: auto; }.unit-menu p { flex: 0 0 auto; }.unit-menu button { width: auto; flex: 0 0 auto; margin: 0; white-space: nowrap; }.sidebar-overview { display: flex; gap: 0; margin-top: 15px; padding: 0 10px; overflow-x: auto; }.overview-label { display: none; }.sidebar-stat { display: flex; flex: 1 0 180px; align-items: center; gap: 8px; min-height: 42px; padding: 0 12px; border-top: 0; border-left: 1px solid #e0e5dc; white-space: nowrap; }.sidebar-stat:first-of-type { border-left: 0; }.sidebar-stat label, .mini-progress { display: none; }.sidebar-foot { display: none; }.content { padding: 30px 24px 48px; margin: 0 auto; } }
-@media (max-width: 620px) { .content { padding: 25px 16px 40px; }.topbar { display: block; }.topbar h1 { font-size: 25px; }.search { width: 100%; margin-top: 20px; }.sidebar-overview { margin-right: -4px; margin-left: -4px; }.sidebar-stat { flex-basis: 145px; padding: 0 9px; }.study-area { margin-top: 28px; }.study-card { padding: 24px 19px 22px; }.word-title { margin-top: 27px; }.word-title h3 { font-size: 49px; }.study-notes { grid-template-columns: 1fr; }.actions { gap: 6px; }.actions button { padding: 8px 9px; }.definition p { width: 100%; }.section-heading h2 { font-size: 20px; } }
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  background: #f5f6f0;
+}
+
+.sidebar {
+  min-height: 100vh;
+  padding: 34px 20px 22px;
+  border-right: 1px solid #dce0d4;
+  background: #ebeee4;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #203a2a;
+  font: 600 23px/1 'Fraunces', 'Noto Sans SC', serif;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 7px;
+  color: #f8f6ef;
+  background: #294d3a;
+  font: 600 17px/1 'Fraunces', serif;
+}
+
+.main-nav {
+  display: grid;
+  gap: 5px;
+  margin-top: 52px;
+}
+
+.main-nav button {
+  width: 100%;
+  padding: 10px 11px;
+  border: 0;
+  border-radius: 6px;
+  color: #637067;
+  background: transparent;
+  text-align: left;
+  font-size: 14px;
+}
+
+.main-nav button span {
+  display: inline-block;
+  width: 26px;
+  color: #809086;
+}
+
+.main-nav button.active {
+  color: #254737;
+  background: #dbe7d7;
+  font-weight: 700;
+}
+
+.main-nav b {
+  float: right;
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 9px;
+  text-align: center;
+  font: 500 11px/17px 'DM Mono', monospace;
+  color: #f8f8ef;
+  background: #5b8062;
+}
+
+.unit-menu {
+  margin-top: 22px;
+}
+
+.unit-menu p,
+.eyebrow {
+  margin: 0;
+  color: #879188;
+  font: 500 10px/1.4 'DM Mono', monospace;
+  letter-spacing: .7px;
+}
+
+.unit-menu button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 5px;
+  color: #526159;
+  background: transparent;
+  text-align: left;
+  font-size: 13px;
+}
+
+.unit-menu button:hover,
+.unit-menu button.selected {
+  color: #234634;
+  background: #f5f6f0;
+}
+
+.unit-menu small {
+  color: #929c92;
+  font: 11px 'DM Mono', monospace;
+}
+
+.sidebar-overview {
+  margin-top: 26px;
+  padding: 13px 12px 11px;
+  border: 1px solid #d6ddd1;
+  border-radius: 6px;
+  background: #f5f6f0;
+}
+
+.overview-label {
+  margin: 0 0 7px;
+  color: #879188;
+  font: 500 9px 'DM Mono', monospace;
+  letter-spacing: .7px;
+}
+
+.sidebar-stat {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  min-height: 28px;
+  padding: 6px 0;
+  border-top: 1px solid #e0e5dc;
+  color: #718075;
+  font-size: 11px;
+}
+
+.sidebar-stat:first-of-type {
+  border-top: 0;
+}
+
+.sidebar-stat b {
+  color: #31553d;
+  font: 600 17px/1 'Fraunces', serif;
+}
+
+.sidebar-stat b i {
+  color: #89948b;
+  font: 10px 'DM Mono', monospace;
+  font-style: normal;
+}
+
+.sidebar-stat label {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  color: #889288;
+  font-size: 10px;
+}
+
+.sidebar-stat select {
+  width: 35px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #c6d0c4;
+  outline: 0;
+  color: #31553d;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.sidebar-stat button {
+  padding: 0;
+  border: 0;
+  color: #42674a;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.sidebar-stat em {
+  padding-left: 4px;
+  font-size: 13px;
+  font-style: normal;
+}
+
+.mini-progress {
+  grid-column: 1 / -1;
+  height: 3px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #e1e5dc;
+}
+
+.mini-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #6f9a69;
+}
+
+.sidebar-foot {
+  margin-top: auto;
+  color: #7d897e;
+  font-size: 11px;
+}
+
+.pulse {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #76a66d;
+}
+
+.content {
+  width: min(1120px, 100%);
+  padding: 12px clamp(26px, 5vw, 72px) 64px;
+}
+
+.search {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 15px;
+  padding: 8px 10px;
+  border: 1px solid #d2dad0;
+  border-radius: 5px;
+  background: #f7f8f3;
+  color: #78847a;
+}
+
+.search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  color: #26352b;
+  background: transparent;
+  font-size: 13px;
+}
+
+.search input::placeholder {
+  color: #9da69d;
+}
+
+.study-area {
+  width: min(760px, 100%);
+  margin: 32px auto 0;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #d5dbd1;
+}
+
+.section-heading h2 {
+  margin: 5px 0 0;
+  color: #25362c;
+  font: 700 19px/1.2 'Noto Sans SC', sans-serif;
+}
+
+.position {
+  margin: 0;
+  color: black;
+  font-size: 13px;
+}
+
+.position span {
+  color: black;
+  font-size: 13px;
+}
+
+.study-card {
+  margin-top: 17px;
+  padding: 18px clamp(20px, 4vw, 34px) 26px;
+  border: 1px solid #d8ddd2;
+  border-radius: 7px;
+  color: #111;
+  background: white;
+  box-shadow: 0 10px 24px rgba(48, 67, 49, .035);
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: gray;
+  font-size: 13px;
+}
+
+.icon-button {
+  width: 27px;
+  height: 27px;
+  border: 1px solid #d5ddd1;
+  border-radius: 50%;
+  color: #777;
+  background: #fff;
+  font-size: 18px;
+}
+
+.icon-button.chosen {
+  border-color: #e5cf94;
+  color: #d3991f;
+  background: #fcf3dc;
+}
+
+.word-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #cbd3c8;
+}
+
+.word-title h3 {
+  margin: 0;
+  color: #13271b;
+  font: 700 clamp(25px, 4.3vw, 32px)/1.2 'Noto Sans SC', sans-serif;
+}
+
+.stars {
+  color: #dfa127;
+  font-size: 23px;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.pronunciations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 11px 0 1px;
+}
+
+.pronunciation {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #506254;
+  font-size: 12px;
+}
+
+.pronunciation>span {
+  color: #778579;
+  font-size: 11px;
+}
+
+.pronunciation b {
+  color: #26382d;
+  font: 500 12px 'DM Mono', monospace;
+}
+
+.pronunciation button {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0 0 0 1px;
+  border: 1px solid #c6d1c4;
+  border-radius: 50%;
+  color: #426e4a;
+  background: #fff;
+  font-size: 9px;
+  line-height: 1;
+}
+
+.pronunciation button:hover {
+  border-color: #6f9a69;
+  color: #fff;
+  background: #6f9a69;
+}
+
+.sense-block,
+.note-section {
+  padding: 21px 0 0;
+  border: 0;
+}
+
+.sense-block {
+  margin-top: 0;
+}
+
+.sense-block+.sense-block {
+  margin-top: 15px;
+}
+
+.sense-block h4,
+.note-section h4,
+.pitfall h4 {
+  margin: 0 0 20px;
+  color: #234634;
+  font: 700 16px 'Noto Sans SC', sans-serif;
+}
+
+.sense {
+  margin-top: 15px;
+}
+
+.sense:first-of-type {
+  margin-top: 0;
+}
+
+.definition-line,
+.detail-line,
+.family-section p {
+  margin: 0;
+  color: #1e2b22;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.definition-line>b,
+.detail-line>b,
+.family-section b {
+  display: inline;
+  min-width: 0;
+  margin-right: 7px;
+  color: #254737;
+  font-size: 14px;
+}
+
+.definition-line span {
+  display: inline;
+  margin: 0;
+}
+
+.definition-line span::before {
+  content: '　';
+}
+
+.example {
+  margin-top: 11px;
+  padding: 0 0 0 14px;
+  border: 0;
+  background: transparent;
+}
+
+.example p {
+  position: relative;
+  margin: 0;
+  color: #314137;
+  font: 14px/1.7 'Noto Sans SC', sans-serif;
+}
+
+.example p::before {
+  content: '•';
+  position: absolute;
+  left: -13px;
+  color: #6e946c;
+}
+
+.example p b {
+  margin-right: 7px;
+  font-weight: 500;
+}
+
+.example i,
+.phrases i {
+  padding: 0 4px;
+  color: #8d978d;
+  font-style: normal;
+}
+
+.detail-line {
+  margin-top: 8px;
+  color: #46564a;
+  font-weight: 400;
+}
+
+.note-line {
+  padding-left: 14px;
+}
+
+.note-section {
+  padding-top: 27px;
+}
+
+.note-section h4 {
+  margin-bottom: 19px;
+}
+
+.phrases {
+  display: grid;
+  gap: 19px;
+  margin: 0;
+  padding: 0 0 0 20px;
+}
+
+.phrases li {
+  padding-left: 0;
+  color: #2b3b30;
+}
+
+.phrases li::marker {
+  color: #6d956d;
+}
+
+.phrases li>div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  color: #1d2d23;
+  font-weight: 700;
+}
+
+.phrases code,
+.family-section code {
+  padding: 1px 6px;
+  border: 1px solid #d9e0d6;
+  border-radius: 3px;
+  color: #264b31;
+  background: #f3f6ef;
+  font: 600 13px 'DM Mono', monospace;
+}
+
+.phrases span {
+  color: #2b3b30;
+  font-size: 14px;
+}
+
+.phrases p {
+  position: relative;
+  margin: 11px 0 0;
+  padding-left: 10px;
+  color: #45554a;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.phrases p::before {
+  content: '•';
+  position: absolute;
+  left: -2px;
+  color: #6e946c;
+}
+
+.family-section {
+  margin: 0;
+  padding: 27px 0 0;
+  background: transparent;
+}
+
+.family-section p+p {
+  margin-top: 10px;
+}
+
+.family-section p {
+  font-weight: 400;
+}
+
+.pitfall {
+  margin-top: 27px;
+  padding: 13px 15px;
+  border: 1px solid #eadfc7;
+  border-radius: 4px;
+  color: #4d4639;
+  background: #fcf8ed;
+}
+
+.pitfall h4 {
+  margin-bottom: 11px;
+  color: #9b6f2d;
+}
+
+.pitfall p {
+  position: relative;
+  margin: 7px 0 0;
+  padding-left: 14px;
+  color: #665d4d;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.pitfall p::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+}
+
+.memory-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 22px;
+}
+
+.memory-status small {
+  padding: 3px 7px;
+  border-radius: 3px;
+  color: #56705a;
+  background: #e9f0e6;
+  font-size: 10px;
+}
+
+.memory-status .mastered-tag {
+  color: #245f33;
+  background: #dfeedd;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 17px;
+  padding-top: 17px;
+  border-top: 1px solid #dce3d9;
+}
+
+.actions button {
+  padding: 8px 12px;
+  border: 1px solid #bdcabc;
+  border-radius: 4px;
+  color: #36503b;
+  background: #fff;
+  font-size: 12px;
+}
+
+.actions .remember {
+  border-color: #426e4a;
+  color: #fff;
+  background: #426e4a;
+  font-weight: 700;
+}
+
+.actions .remember span {
+  color: #dcebd8;
+}
+
+.actions button.chosen {
+  border-color: #8eb691;
+  color: #245f33;
+  background: #edf6eb;
+}
+
+.card-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+.card-navigation button {
+  padding: 7px 0;
+  border: 0;
+  color: #436247;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.card-navigation button:disabled {
+  color: #b0b9af;
+  cursor: not-allowed;
+}
+
+.card-navigation span {
+  margin: 0 5px;
+  font-size: 16px;
+}
+
+.empty-state {
+  margin-top: 17px;
+  padding: 54px 20px;
+  border: 1px dashed #c1cec0;
+  border-radius: 7px;
+  color: #667668;
+  background: #fbfcf8;
+  text-align: center;
+}
+
+.empty-state h3 {
+  margin: 0;
+  color: #253c2c;
+  font: 700 20px 'Noto Sans SC', sans-serif;
+}
+
+.empty-state p {
+  margin: 9px 0 0;
+  font-size: 12px;
+}
+
+.empty-state button {
+  margin-top: 18px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  background: #426e4a;
+  font-size: 12px;
+}
+
+@media (max-width: 820px) {
+  .app-shell {
+    display: block;
+  }
+
+  .sidebar {
+    min-height: auto;
+    padding: 18px 20px;
+    border-right: 0;
+    border-bottom: 1px solid #dce0d4;
+  }
+
+  .brand {
+    font-size: 21px;
+  }
+
+  .main-nav {
+    display: flex;
+    gap: 3px;
+    margin-top: 18px;
+    overflow-x: auto;
+  }
+
+  .main-nav button {
+    width: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .unit-menu {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 18px;
+    overflow-x: auto;
+  }
+
+  .unit-menu p {
+    flex: 0 0 auto;
+  }
+
+  .unit-menu button {
+    width: auto;
+    flex: 0 0 auto;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .sidebar-overview {
+    display: flex;
+    gap: 0;
+    margin-top: 15px;
+    padding: 0 10px;
+    overflow-x: auto;
+  }
+
+  .overview-label {
+    display: none;
+  }
+
+  .sidebar-stat {
+    display: flex;
+    flex: 1 0 180px;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 12px;
+    border-top: 0;
+    border-left: 1px solid #e0e5dc;
+    white-space: nowrap;
+  }
+
+  .sidebar-stat:first-of-type {
+    border-left: 0;
+  }
+
+  .sidebar-stat label,
+  .mini-progress {
+    display: none;
+  }
+
+  .sidebar-foot {
+    display: none;
+  }
+
+  .content {
+    padding: 30px 24px 48px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .content {
+    padding: 25px 16px 40px;
+  }
+
+  .search {
+    margin-top: 14px;
+  }
+
+  .sidebar-overview {
+    margin-right: -4px;
+    margin-left: -4px;
+  }
+
+  .sidebar-stat {
+    flex-basis: 145px;
+    padding: 0 9px;
+  }
+
+  .study-area {
+    margin-top: 28px;
+  }
+
+  .study-card {
+    padding: 24px 19px 22px;
+  }
+
+  .word-title {
+    margin-top: 27px;
+  }
+
+  .word-title h3 {
+    font-size: 49px;
+  }
+
+  .study-notes {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    gap: 6px;
+  }
+
+  .actions button {
+    padding: 8px 9px;
+  }
+
+  .definition p {
+    width: 100%;
+  }
+
+  .section-heading h2 {
+    font-size: 20px;
+  }
+}
+
 /* Keep IPA easy to scan on every device. */
-.pronunciation { gap: 8px; font-size: 13px; }
-.pronunciation > span { color: #66766a; font-size: 12px; font-weight: 600; }
-.pronunciation b { color: #1d2d23; font: 600 16px/1.35 'Noto Sans SC', sans-serif; letter-spacing: .2px; }
-.pronunciation button { width: 24px; height: 24px; font-size: 10px; }
-.part-number { margin-right: 7px; color: #315b3c; }
+.pronunciation {
+  gap: 8px;
+  font-size: 13px;
+}
+
+.pronunciation>span {
+  color: #66766a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pronunciation b {
+  color: #1d2d23;
+  font: 600 16px/1.35 'Noto Sans SC', sans-serif;
+  letter-spacing: .2px;
+}
+
+.pronunciation button {
+  width: 24px;
+  height: 24px;
+  font-size: 10px;
+}
+
+.part-number {
+  margin-right: 7px;
+  color: #315b3c;
+}
 </style>
