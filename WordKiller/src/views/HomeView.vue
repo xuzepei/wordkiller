@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import { parse } from 'yaml'
 
 type Word = {
@@ -76,6 +77,8 @@ const currentIndex = ref(0)
 const dailyGoal = ref(10)
 const memory = ref<Record<string, Memory>>({})
 const yamlStatus = ref('正在读取词表…')
+const isSidebarOpen = ref(false)
+const router = useRouter()
 
 function parseYaml(input: string): Word[] {
   const vocabulary = parse(input) as VocabularyDocument
@@ -124,11 +127,20 @@ function updateMemory(id: string, patch: Partial<Memory>) {
 }
 
 function remember(word: Word) {
+  const isFinalWord = currentIndex.value >= activeWords.value.length - 1
   const current = getMemory(word.id)
   const count = current.count + 1
   const date = new Date()
   date.setDate(date.getDate() + (intervals[Math.min(count - 1, intervals.length - 1)] ?? 30))
   updateMemory(word.id, { count, forgotten: false, nextReview: date.toISOString() })
+  if (isFinalWord && !query.value && (studyMode.value === 'today' || studyMode.value === 'review')) {
+    localStorage.setItem('wordkiller-dictation-session', JSON.stringify({
+      mode: studyMode.value,
+      words: activeWords.value.map((item) => ({ id: item.id, word: item.word, phoneticUk: item.phoneticUk, phoneticUs: item.phoneticUs })),
+    }))
+    router.push({ name: 'dictation' })
+    return
+  }
   nextWord()
 }
 
@@ -205,10 +217,11 @@ const modeTitle = computed(() => {
 function resetCard() { currentIndex.value = 0 }
 function nextWord() { if (currentIndex.value < activeWords.value.length - 1) currentIndex.value += 1 }
 function previousWord() { if (currentIndex.value > 0) currentIndex.value -= 1 }
-function startToday() { studyMode.value = 'today'; selectedUnit.value = '全部'; query.value = ''; resetCard() }
-function openReview() { studyMode.value = 'review'; selectedUnit.value = '全部'; query.value = ''; resetCard() }
-function openLibrary() { studyMode.value = 'library'; selectedUnit.value = '全部'; query.value = ''; resetCard() }
-function selectUnit(unit: string) { studyMode.value = 'library'; selectedUnit.value = unit; query.value = ''; resetCard() }
+function closeSidebar() { isSidebarOpen.value = false }
+function startToday() { studyMode.value = 'today'; selectedUnit.value = '全部'; query.value = ''; resetCard(); closeSidebar() }
+function openReview() { studyMode.value = 'review'; selectedUnit.value = '全部'; query.value = ''; resetCard(); closeSidebar() }
+function openLibrary() { studyMode.value = 'library'; selectedUnit.value = '全部'; query.value = ''; resetCard(); closeSidebar() }
+function selectUnit(unit: string) { studyMode.value = 'library'; selectedUnit.value = unit; query.value = ''; resetCard(); closeSidebar() }
 
 watch([query, selectedUnit, studyMode, dailyGoal], () => {
   if (currentIndex.value >= activeWords.value.length) resetCard()
@@ -225,9 +238,15 @@ onMounted(() => {
 </script>
 
 <template>
-  <main class="app-shell">
+  <main class="app-shell" :class="{ 'sidebar-open': isSidebarOpen }">
+    <button class="mobile-menu" :aria-expanded="isSidebarOpen" aria-label="打开学习导航"
+      @click="isSidebarOpen = true">≡</button>
+    <button class="sidebar-backdrop" aria-label="关闭学习导航" @click="closeSidebar"></button>
     <aside class="sidebar">
-      <div class="brand"><span class="brand-mark">W</span><span>WordKiller</span></div>
+      <div class="brand-row">
+        <div class="brand"><span class="brand-mark">W</span><span>WordKiller</span></div><button class="sidebar-close"
+          aria-label="关闭学习导航" @click="closeSidebar">×</button>
+      </div>
       <nav class="main-nav" aria-label="学习导航">
         <button :class="{ active: studyMode === 'today' && !query }" @click="startToday"><span>▣</span> 今日学习</button>
         <button :class="{ active: studyMode === 'review' && !query }" @click="openReview"><span>◔</span> 复习计划 <b
@@ -244,7 +263,7 @@ onMounted(() => {
       <section class="sidebar-overview" aria-label="学习概览">
         <p class="overview-label">学习概览</p>
         <div class="sidebar-stat today-stat"><span>今日学习</span><b>{{ todayDone }} <i>/ {{ todayWords.length || dailyGoal
-              }}</i></b><label>每日 <select v-model.number="dailyGoal">
+        }}</i></b><label>每日 <select v-model.number="dailyGoal">
               <option v-for="count in [5, 10, 15, 20, 30]" :key="count" :value="count">{{ count }}</option>
             </select> 词</label></div>
         <div class="sidebar-stat review-stat"><span>待复习</span><b>{{ dueWords.length }}</b><button
@@ -267,10 +286,11 @@ onMounted(() => {
           </p>
         </div>
         <article v-if="currentWord" class="study-card" :class="{ mastered: getMemory(currentWord.id).mastered }">
-          <div class="card-meta"><span>{{ currentWord.unit }}</span><button
-              :class="{ chosen: getMemory(currentWord.id).favorite }" class="icon-button"
+          <div class="card-meta"><span>{{ currentWord.unit }}</span><small v-if="getMemory(currentWord.id).count"
+              class="card-memory-count">已记忆 {{ getMemory(currentWord.id).count }} 次</small><button
+              :class="{ chosen: getMemory(currentWord.id).favorite }" class="favorite-button"
               :aria-label="getMemory(currentWord.id).favorite ? '取消收藏' : '收藏'"
-              @click="toggleFavorite(currentWord.id)">{{ getMemory(currentWord.id).favorite ? '★' : '☆' }}</button>
+              @click="toggleFavorite(currentWord.id)">{{ getMemory(currentWord.id).favorite ? '已收藏' : '收藏' }}</button>
           </div>
           <div class="word-title">
             <h3>{{ currentWord.word }}</h3><span v-if="currentWord.difficulty" class="stars">{{
@@ -296,7 +316,7 @@ onMounted(() => {
             <p v-if="part.grammar" class="detail-line"><b>类型</b>{{ part.grammar }}</p>
             <p v-if="part.forms" class="detail-line"><b>变化</b>{{ part.forms }}</p>
             <p v-if="part.comparative || part.superlative" class="detail-line"><b>比较级</b>{{ part.comparative || '通常不适用'
-              }}<span class="inline-detail-separator">；</span><b>最高级</b>{{ part.superlative || '通常不适用' }}</p>
+            }}<span class="inline-detail-separator">；</span><b>最高级</b>{{ part.superlative || '通常不适用' }}</p>
             <p v-if="part.antonyms?.length" class="detail-line"><b>反义词</b>{{ part.antonyms.join('；') }}</p>
             <p v-for="note in part.notes" :key="note" class="detail-line note-line"><b>备注</b>{{ note }}</p>
           </section>
@@ -320,23 +340,17 @@ onMounted(() => {
             <h4>易错点与用法提示</h4>
             <p v-for="note in currentWord.usageNotes" :key="note">{{ note }}</p>
           </section>
-          <div class="memory-status"><small v-if="getMemory(currentWord.id).count">已记忆 {{
-            getMemory(currentWord.id).count }} 次</small><small v-if="getMemory(currentWord.id).mastered"
+          <div v-if="getMemory(currentWord.id).mastered" class="memory-status"><small
               class="mastered-tag">已掌握</small></div>
-          <div class="actions"><button class="remember" @click="remember(currentWord)">记住了
-              <span>+1</span></button><button :class="{ chosen: getMemory(currentWord.id).mastered }"
-              @click="toggleMastered(currentWord.id)">✓ 已掌握</button><button
+          <div class="actions"><button :disabled="currentIndex === 0" @click="previousWord">← 上一个</button><button class="forgotten-action"
               :class="{ chosen: getMemory(currentWord.id).forgotten }" @click="markForgotten(currentWord.id)">↻
-              忘记了</button></div>
+              忘记了</button><button class="remember-action" @click="remember(currentWord)">记住了 <span>+1</span></button></div>
         </article>
         <div v-else class="empty-state">
           <h3>{{ studyMode === 'review' ? '今天没有待复习的单词' : '没有找到匹配的单词' }}</h3>
           <p>{{ studyMode === 'review' ? '完成新词学习后，复习会按艾宾浩斯节奏自动出现。' : '试试切换 Unit 或更换关键词。' }}</p><button
             v-if="studyMode === 'review'" @click="startToday">开始今日学习</button>
         </div>
-        <div v-if="currentWord" class="card-navigation"><button :disabled="currentIndex === 0"
-            @click="previousWord"><span>←</span> 上一个</button><button :disabled="currentIndex === activeWords.length - 1"
-            @click="nextWord">下一个 <span>→</span></button></div>
       </section>
     </section>
   </main>
@@ -563,7 +577,7 @@ onMounted(() => {
 
 .content {
   width: min(1120px, 100%);
-  padding: 12px clamp(26px, 5vw, 72px) 64px;
+  padding: 0px clamp(26px, 5vw, 72px) 64px;
 }
 
 .search {
@@ -634,26 +648,34 @@ onMounted(() => {
 
 .card-meta {
   display: flex;
-  justify-content: space-between;
+  gap: 8px;
   align-items: center;
   color: gray;
   font-size: 13px;
 }
 
-.icon-button {
-  width: 27px;
-  height: 27px;
-  border: 1px solid #d5ddd1;
-  border-radius: 50%;
-  color: #777;
-  background: #fff;
-  font-size: 18px;
+.card-memory-count {
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: #56705a;
+  background: #e9f0e6;
+  font-size: 10px;
 }
 
-.icon-button.chosen {
-  border-color: #e5cf94;
-  color: #d3991f;
-  background: #fcf3dc;
+.favorite-button {
+  margin-left: auto;
+  padding: 5px 8px;
+  border: 1px solid #c8d4c7;
+  border-radius: 4px;
+  color: #4d624f;
+  background: #fff;
+  font-size: 11px;
+}
+
+.favorite-button.chosen {
+  border-color: #8eb691;
+  color: #245f33;
+  background: #edf6eb;
 }
 
 .word-title {
@@ -793,7 +815,8 @@ onMounted(() => {
   position: relative;
   margin: 0;
   color: #314137;
-  font: 14px/1.7 'Noto Sans SC', sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
 }
 
 .example p::before {
@@ -846,7 +869,8 @@ onMounted(() => {
 }
 
 .phrases li::marker {
-  color: #6d956d;
+  color: gray;
+  font-size: 13px;
 }
 
 .phrases li>div {
@@ -863,9 +887,9 @@ onMounted(() => {
   padding: 1px 6px;
   border: 1px solid #d9e0d6;
   border-radius: 3px;
-  color: #264b31;
+  color: black;
   background: #f3f6ef;
-  font: 600 13px 'DM Mono', monospace;
+  font-size: 16px;
 }
 
 .phrases span {
@@ -878,8 +902,7 @@ onMounted(() => {
   margin: 11px 0 0;
   padding-left: 10px;
   color: #45554a;
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 14px;
 }
 
 .phrases p::before {
@@ -953,8 +976,9 @@ onMounted(() => {
 }
 
 .actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
   gap: 7px;
   margin-top: 17px;
   padding-top: 17px;
@@ -962,6 +986,7 @@ onMounted(() => {
 }
 
 .actions button {
+  width: 100%;
   padding: 8px 12px;
   border: 1px solid #bdcabc;
   border-radius: 4px;
@@ -982,9 +1007,9 @@ onMounted(() => {
 }
 
 .actions button.chosen {
-  border-color: #8eb691;
-  color: #245f33;
-  background: #edf6eb;
+  border-color: #e5cf94;
+  color: #d3991f;
+  background: #fcf3dc;
 }
 
 .card-navigation {
@@ -1010,6 +1035,26 @@ onMounted(() => {
 .card-navigation span {
   margin: 0 5px;
   font-size: 16px;
+}
+
+.actions .remember-action {
+  grid-column: auto;
+  margin-left: 0;
+  padding: 8px 12px;
+  border: 1px solid #426e4a;
+  border-radius: 4px;
+  color: #fff;
+  background: #426e4a;
+}
+
+.actions .remember-action span {
+  margin: 0 0 0 4px;
+  color: #dcebd8;
+  font-size: 11px;
+}
+
+.actions .forgotten-action {
+  grid-column: auto;
 }
 
 .empty-state {
@@ -1217,5 +1262,178 @@ onMounted(() => {
 .part-number {
   margin-right: 7px;
   color: #315b3c;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mobile-menu,
+.sidebar-close,
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  .app-shell {
+    min-height: 100dvh;
+  }
+
+  .mobile-menu {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    top: 15px;
+    left: 16px;
+    z-index: 20;
+    width: 38px;
+    height: 38px;
+    padding: 0 0 3px;
+    border: 1px solid #cbd6c8;
+    border-radius: 6px;
+    color: #31563c;
+    background: #fbfcf8;
+    box-shadow: 0 3px 10px rgba(48, 67, 49, .08);
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  .sidebar {
+    position: fixed;
+    z-index: 30;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(310px, 84vw);
+    min-height: 100dvh;
+    padding: 22px 20px;
+    overflow-y: auto;
+    border-right: 1px solid #d5ded2;
+    border-bottom: 0;
+    box-shadow: 10px 0 28px rgba(31, 49, 34, .14);
+    transform: translateX(-105%);
+    transition: transform .24s ease;
+  }
+
+  .sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    z-index: 25;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+    background: rgba(24, 37, 27, .3);
+    transition: opacity .24s ease;
+  }
+
+  .sidebar-open .sidebar-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sidebar-close {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0 0 2px;
+    border: 1px solid #d1dad0;
+    border-radius: 5px;
+    color: #4a5d4d;
+    background: #f8faf6;
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .main-nav {
+    display: grid;
+    margin-top: 32px;
+    overflow: visible;
+  }
+
+  .main-nav button {
+    width: 100%;
+    white-space: normal;
+  }
+
+  .search {
+    margin-top: 16px;
+  }
+
+  .unit-menu {
+    display: block;
+    margin-top: 22px;
+    overflow: visible;
+  }
+
+  .unit-menu button {
+    width: 100%;
+    margin-top: 4px;
+    white-space: normal;
+  }
+
+  .sidebar-overview {
+    display: block;
+    margin-top: 24px;
+    padding: 13px 12px 11px;
+    overflow: visible;
+  }
+
+  .overview-label {
+    display: block;
+  }
+
+  .sidebar-stat {
+    display: grid;
+    min-height: 28px;
+    padding: 6px 0;
+    border-top: 1px solid #e0e5dc;
+    border-left: 0;
+    white-space: normal;
+  }
+
+  .sidebar-stat:first-of-type {
+    border-top: 0;
+  }
+
+  .sidebar-stat label,
+  .mini-progress {
+    display: block;
+  }
+
+  .mini-progress {
+    grid-column: 1 / -1;
+  }
+
+  .sidebar-foot {
+    display: block;
+  }
+
+  .content {
+    padding: 62px 24px 48px;
+  }
+
+  .study-area {
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 620px) {
+  .content {
+    padding: 58px 12px 40px;
+  }
+
+  .mobile-menu {
+    top: 13px;
+    left: 14px;
+  }
 }
 </style>
