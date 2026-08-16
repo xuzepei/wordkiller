@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { parse } from 'yaml'
 
@@ -56,6 +56,10 @@ type VocabularyDocument = { units?: Array<{ id?: string | number; title?: string
 
 type Memory = {
   count: number
+  studyCount?: number
+  reviewCount?: number
+  dictationAttempts?: number
+  dictationCorrect?: number
   mastered: boolean
   forgotten: boolean
   favorite: boolean
@@ -63,22 +67,28 @@ type Memory = {
 }
 
 type StudyMode = 'today' | 'review' | 'library'
+type ReviewPlanDay = { date: string; words: Word[] }
 
 const fallbackWords: Word[] = [
   { id: 'sample-ability', unit: '示例', word: 'ability', phoneticUk: '/əˈbɪləti/', meaning: '能力；才能', partsOfSpeech: [{ label: '名词 noun', senses: [{ en: 'the power or skill needed to do something', zh: '能力；才能', example: { en: 'Practice improves your ability to communicate.', zh: '练习能提升你的沟通能力。' } }] }] },
 ]
 
 const intervals = [1, 2, 4, 7, 15, 30]
+const dailyReviewLimit = 20
+const dailyGoalOptions = [3, 5, 10, 15, 20, 30] as const
+const defaultDailyGoal = import.meta.env.DEV ? 3 : 10
 const words = ref<Word[]>(fallbackWords)
 const query = ref('')
 const selectedUnit = ref('全部')
 const studyMode = ref<StudyMode>('today')
 const currentIndex = ref(0)
-const dailyGoal = ref(10)
+const dailyGoal = ref(defaultDailyGoal)
 const memory = ref<Record<string, Memory>>({})
 const yamlStatus = ref('正在读取词表…')
 const isSidebarOpen = ref(false)
+const reviewPlanDay = ref(toReviewDateKey(new Date()))
 const router = useRouter()
+let reviewPlanTimer: number | undefined
 
 function parseYaml(input: string): Word[] {
   const vocabulary = parse(input) as VocabularyDocument
@@ -130,13 +140,28 @@ function remember(word: Word) {
   const isFinalWord = currentIndex.value >= activeWords.value.length - 1
   const current = getMemory(word.id)
   const count = current.count + 1
-  const date = new Date()
-  date.setDate(date.getDate() + (intervals[Math.min(count - 1, intervals.length - 1)] ?? 30))
-  updateMemory(word.id, { count, forgotten: false, nextReview: date.toISOString() })
+  const memoryPatch: Partial<Memory> = { count, forgotten: false }
+  if (studyMode.value === 'today') {
+    memoryPatch.studyCount = (current.studyCount ?? 0) + 1
+    memoryPatch.nextReview = undefined
+  } else if (studyMode.value === 'review') {
+    memoryPatch.reviewCount = (current.reviewCount ?? 0) + 1
+  } else {
+    const date = new Date()
+    date.setDate(date.getDate() + (intervals[Math.min(count - 1, intervals.length - 1)] ?? 30))
+    memoryPatch.nextReview = date.toISOString()
+  }
+  updateMemory(word.id, memoryPatch)
   if (isFinalWord && !query.value && (studyMode.value === 'today' || studyMode.value === 'review')) {
     localStorage.setItem('wordkiller-dictation-session', JSON.stringify({
       mode: studyMode.value,
-      words: activeWords.value.map((item) => ({ id: item.id, word: item.word, phoneticUk: item.phoneticUk, phoneticUs: item.phoneticUs })),
+      words: activeWords.value.map((item) => ({
+        id: item.id,
+        word: item.word,
+        meaning: item.meaning,
+        phoneticUk: item.phoneticUk,
+        phoneticUs: item.phoneticUs,
+      })),
     }))
     router.push({ name: 'dictation' })
     return
@@ -194,10 +219,26 @@ const filteredWords = computed(() => words.value.filter((word) => {
 const newWords = computed(() => words.value.filter((word) => !getMemory(word.id).mastered))
 const todayWords = computed(() => newWords.value.slice(0, dailyGoal.value))
 const masteredCount = computed(() => words.value.filter((word) => getMemory(word.id).mastered).length)
-const dueWords = computed(() => words.value.filter((word) => {
-  const due = getMemory(word.id).nextReview
-  return due && new Date(due) <= new Date() && !getMemory(word.id).mastered
-}))
+const scheduledWords = computed(() => words.value
+  .filter((word) => getMemory(word.id).nextReview && !getMemory(word.id).mastered)
+  .sort((first, second) => new Date(getMemory(first.id).nextReview!).getTime() - new Date(getMemory(second.id).nextReview!).getTime()))
+const dueWords = computed(() => {
+  reviewPlanDay.value
+  return scheduledWords.value.filter((word) => isReviewDue(word.id)).slice(0, dailyReviewLimit)
+})
+const reviewPlan = computed<ReviewPlanDay[]>(() => {
+  reviewPlanDay.value
+  const days = new Map<string, Word[]>()
+  for (const word of scheduledWords.value) {
+    const nextReview = getMemory(word.id).nextReview
+    if (!nextReview) continue
+    const date = toReviewDateKey(new Date(nextReview))
+    const wordsForDay = days.get(date) ?? []
+    if (wordsForDay.length < dailyReviewLimit) wordsForDay.push(word)
+    days.set(date, wordsForDay)
+  }
+  return Array.from(days, ([date, words]) => ({ date, words })).sort((first, second) => first.date.localeCompare(second.date))
+})
 const activeWords = computed(() => {
   if (query.value.trim()) return filteredWords.value
   if (studyMode.value === 'today') return todayWords.value
@@ -217,6 +258,28 @@ const modeTitle = computed(() => {
 function resetCard() { currentIndex.value = 0 }
 function nextWord() { if (currentIndex.value < activeWords.value.length - 1) currentIndex.value += 1 }
 function previousWord() { if (currentIndex.value > 0) currentIndex.value -= 1 }
+function isReviewDue(id: string) {
+  const nextReview = getMemory(id).nextReview
+  return Boolean(nextReview && new Date(nextReview) <= new Date())
+}
+function toReviewDateKey(date: Date) {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+function formatReviewPlanDay(date: string) {
+  if (date < reviewPlanDay.value) return '待复习'
+  if (date === reviewPlanDay.value) return '今日复习'
+  const tomorrow = new Date()
+  tomorrow.setDate(tomorrow.getDate() + 1)
+  if (date === toReviewDateKey(tomorrow)) return '明日复习'
+  return new Intl.DateTimeFormat('zh-CN', { month: 'long', day: 'numeric' }).format(new Date(`${date}T00:00:00`))
+}
+function formatReviewDate(date?: string) {
+  if (!date) return ''
+  return new Intl.DateTimeFormat('zh-CN', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(date))
+}
 function closeSidebar() { isSidebarOpen.value = false }
 function startToday() { studyMode.value = 'today'; selectedUnit.value = '全部'; query.value = ''; resetCard(); closeSidebar() }
 function openReview() { studyMode.value = 'review'; selectedUnit.value = '全部'; query.value = ''; resetCard(); closeSidebar() }
@@ -232,8 +295,13 @@ onMounted(() => {
   const stored = localStorage.getItem('wordkiller-memory')
   const storedGoal = Number(localStorage.getItem('wordkiller-daily-goal'))
   if (stored) memory.value = JSON.parse(stored)
-  if (storedGoal >= 5 && storedGoal <= 50) dailyGoal.value = storedGoal
+  if (dailyGoalOptions.includes(storedGoal as typeof dailyGoalOptions[number])) dailyGoal.value = storedGoal
+  reviewPlanTimer = window.setInterval(() => { reviewPlanDay.value = toReviewDateKey(new Date()) }, 60_000)
   loadVocabulary()
+})
+
+onUnmounted(() => {
+  if (reviewPlanTimer) window.clearInterval(reviewPlanTimer)
 })
 </script>
 
@@ -264,7 +332,7 @@ onMounted(() => {
         <p class="overview-label">学习概览</p>
         <div class="sidebar-stat today-stat"><span>今日学习</span><b>{{ todayDone }} <i>/ {{ todayWords.length || dailyGoal
         }}</i></b><label>每日 <select v-model.number="dailyGoal">
-              <option v-for="count in [5, 10, 15, 20, 30]" :key="count" :value="count">{{ count }}</option>
+              <option v-for="count in dailyGoalOptions" :key="count" :value="count">{{ count }}</option>
             </select> 词</label></div>
         <div class="sidebar-stat review-stat"><span>待复习</span><b>{{ dueWords.length }}</b><button
             @click="openReview">进入复习 <em>→</em></button></div>
@@ -348,9 +416,21 @@ onMounted(() => {
         </article>
         <div v-else class="empty-state">
           <h3>{{ studyMode === 'review' ? '今天没有待复习的单词' : '没有找到匹配的单词' }}</h3>
-          <p>{{ studyMode === 'review' ? '完成新词学习后，复习会按艾宾浩斯节奏自动出现。' : '试试切换 Unit 或更换关键词。' }}</p><button
+          <p>{{ studyMode === 'review' ? (reviewPlan.length ? '本轮已完成排程，下一次复习时间见下方计划。' : '完成新词学习后，复习会按艾宾浩斯节奏自动出现。') : '试试切换 Unit 或更换关键词。' }}</p><button
             v-if="studyMode === 'review'" @click="startToday">开始今日学习</button>
         </div>
+        <section v-if="studyMode === 'review' && reviewPlan.length" class="review-plan" aria-label="复习计划清单">
+          <div class="review-plan-heading"><h3>复习计划</h3><span>每日最多 {{ dailyReviewLimit }} 个词</span></div>
+          <section v-for="day in reviewPlan" :key="day.date" class="review-plan-day">
+            <h4>{{ formatReviewPlanDay(day.date) }} <span>{{ day.words.length }} / {{ dailyReviewLimit }}</span></h4>
+            <ul>
+              <li v-for="word in day.words" :key="word.id">
+                <div><code>{{ word.word }}</code><span>{{ word.meaning }}</span></div>
+                <time :class="{ due: isReviewDue(word.id) }">{{ isReviewDue(word.id) ? '今日待复习' : `下次复习：${formatReviewDate(getMemory(word.id).nextReview)}` }}</time>
+              </li>
+            </ul>
+          </section>
+        </section>
       </section>
     </section>
   </main>
@@ -1086,6 +1166,94 @@ onMounted(() => {
   color: #fff;
   background: #426e4a;
   font-size: 12px;
+}
+
+.review-plan {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #d5dbd1;
+}
+
+.review-plan-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.review-plan-heading h3 {
+  margin: 0;
+  color: #25362c;
+  font: 600 16px 'Noto Sans SC', sans-serif;
+}
+
+.review-plan-heading span {
+  color: #748175;
+  font-size: 12px;
+}
+
+.review-plan-day {
+  margin-top: 18px;
+}
+
+.review-plan-day h4 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  color: #5c6e5f;
+  font: 600 13px 'Noto Sans SC', sans-serif;
+}
+
+.review-plan-day h4 span {
+  color: #869287;
+  font: 500 11px 'DM Mono', monospace;
+}
+
+.review-plan ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #e0e5dc;
+}
+
+.review-plan li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 2px;
+  border-bottom: 1px solid #e0e5dc;
+}
+
+.review-plan li > div {
+  display: flex;
+  min-width: 0;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.review-plan code {
+  flex: 0 0 auto;
+  color: #263d2b;
+  font: 600 14px 'DM Mono', monospace;
+}
+
+.review-plan li span {
+  overflow: hidden;
+  color: #718073;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.review-plan time {
+  color: #7b887c;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.review-plan time.due {
+  color: #a05b2d;
+  font-weight: 700;
 }
 
 @media (max-width: 820px) {
