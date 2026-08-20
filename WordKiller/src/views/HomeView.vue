@@ -23,6 +23,7 @@ type Phrase = { phrase: string; meaning: string; example?: { en: string; zh: str
 type Example = { en: string; zh: string }
 type PartOfSpeech = {
   label: string
+  type?: string
   senses: Sense[]
   countability?: string
   grammar?: string
@@ -40,6 +41,7 @@ type VocabularyEntry = {
   priority?: number
   parts_of_speech?: Array<{
     label?: string
+    type?: string
     senses?: Sense[]
     countability?: string
     verb_type?: string
@@ -60,14 +62,32 @@ type Memory = {
   reviewCount?: number
   dictationAttempts?: number
   dictationCorrect?: number
+  dictationHistory?: boolean[]
   mastered: boolean
   forgotten: boolean
   favorite: boolean
   nextReview?: string
+  reviewFailed?: boolean
+  lastReviewFailed?: boolean
 }
 
 type StudyMode = 'today' | 'review' | 'library'
 type ReviewPlanDay = { date: string; words: Word[] }
+
+const irregularComparisonWords = [
+  'better',
+  'best',
+  'worse',
+  'worst',
+  'farther',
+  'farthest',
+  'further',
+  'furthest',
+  'less',
+  'least',
+  'more',
+  'most',
+]
 
 const fallbackWords: Word[] = [
   { id: 'sample-ability', unit: '示例', word: 'ability', phoneticUk: '/əˈbɪləti/', meaning: '能力；才能', partsOfSpeech: [{ label: '名词 noun', senses: [{ en: 'the power or skill needed to do something', zh: '能力；才能', example: { en: 'Practice improves your ability to communicate.', zh: '练习能提升你的沟通能力。' } }] }] },
@@ -95,6 +115,7 @@ function parseYaml(input: string): Word[] {
   return (vocabulary.units ?? []).flatMap((unit) => (unit.entries ?? []).map((entry, index) => {
     const partsOfSpeech = (entry.parts_of_speech ?? []).map((part): PartOfSpeech => ({
       label: part.label || '词义释义',
+      type: part.type,
       senses: part.senses ?? [],
       countability: part.countability,
       grammar: part.verb_type,
@@ -123,8 +144,65 @@ function parseYaml(input: string): Word[] {
   })).filter((word) => word.word && word.partsOfSpeech.length)
 }
 
+function isUncountableNoun(part: PartOfSpeech) {
+  return part.type === 'noun' && part.countability?.includes('不可数')
+}
+
+function isSpecialComparison(part: PartOfSpeech) {
+  if (part.type !== 'adjective') return false
+
+  const value = `${part.comparative ?? ''} ${part.superlative ?? ''}`.toLowerCase()
+  if (!value.trim()) return false
+
+  return /\b(more|most)\b/.test(value)
+    || value.includes('/')
+    || /(不适用|无常用|不用于|特殊|不规则)/.test(value)
+    || irregularComparisonWords.some((word) => new RegExp(`\\b${word}\\b`).test(value))
+}
+
+function isMasteredMemory(memory: Partial<Memory>) {
+  const history = Array.isArray(memory.dictationHistory) ? memory.dictationHistory : []
+  const recentHistory = history.slice(-3)
+  return memory.forgotten !== true
+    && memory.reviewFailed !== true
+    && memory.lastReviewFailed !== true
+    && (Number(memory.reviewCount) || 0) >= intervals.length
+    && recentHistory.length === 3
+    && recentHistory.at(-1) === true
+    && recentHistory.filter(Boolean).length >= 2
+}
+
+function getMasteryStatus(memory: Partial<Memory>) {
+  if (isMasteredMemory(memory)) return '已掌握'
+
+  const history = Array.isArray(memory.dictationHistory) ? memory.dictationHistory : []
+  const recentHistory = history.slice(-3)
+  if (memory.forgotten !== true
+    && memory.reviewFailed !== true
+    && memory.lastReviewFailed !== true
+    && (Number(memory.reviewCount) || 0) >= 3
+    && recentHistory.length >= 3
+    && recentHistory.filter(Boolean).length >= 2) return '熟悉'
+
+  return '学习中'
+}
+
+function getMasteryClass(memory: Partial<Memory>) {
+  const status = getMasteryStatus(memory)
+  if (status === '已掌握') return 'mastery-mastered'
+  if (status === '熟悉') return 'mastery-familiar'
+  return 'mastery-learning'
+}
+
+function hasLearningProgress(memory: Partial<Memory>) {
+  return (Number(memory.count) || 0) > 0
+    || (Number(memory.dictationAttempts) || 0) > 0
+    || (Number(memory.reviewCount) || 0) > 0
+}
+
 function getMemory(id: string): Memory {
-  return memory.value[id] ?? { count: 0, mastered: false, forgotten: false, favorite: false }
+  const stored = memory.value[id] ?? { count: 0, mastered: false, forgotten: false, favorite: false }
+  return { ...stored, mastered: isMasteredMemory(stored) }
 }
 
 function saveMemory() {
@@ -144,9 +222,7 @@ function remember(word: Word) {
   if (studyMode.value === 'today') {
     memoryPatch.studyCount = (current.studyCount ?? 0) + 1
     memoryPatch.nextReview = undefined
-  } else if (studyMode.value === 'review') {
-    memoryPatch.reviewCount = (current.reviewCount ?? 0) + 1
-  } else {
+  } else if (studyMode.value !== 'review') {
     const date = new Date()
     date.setDate(date.getDate() + (intervals[Math.min(count - 1, intervals.length - 1)] ?? 30))
     memoryPatch.nextReview = date.toISOString()
@@ -331,7 +407,7 @@ onUnmounted(() => {
       <section class="sidebar-overview" aria-label="学习概览">
         <p class="overview-label">学习概览</p>
         <div class="sidebar-stat today-stat"><span>今日学习</span><b>{{ todayDone }} <i>/ {{ todayWords.length || dailyGoal
-        }}</i></b><label>每日 <select v-model.number="dailyGoal">
+              }}</i></b><label>每日 <select v-model.number="dailyGoal">
               <option v-for="count in dailyGoalOptions" :key="count" :value="count">{{ count }}</option>
             </select> 词</label></div>
         <div class="sidebar-stat review-stat"><span>待复习</span><b>{{ dueWords.length }}</b><button
@@ -355,7 +431,11 @@ onUnmounted(() => {
         </div>
         <article v-if="currentWord" class="study-card" :class="{ mastered: getMemory(currentWord.id).mastered }">
           <div class="card-meta"><span>{{ currentWord.unit }}</span><small v-if="getMemory(currentWord.id).count"
-              class="card-memory-count">已记忆 {{ getMemory(currentWord.id).count }} 次</small><button
+              class="card-memory-count">已记忆 {{ getMemory(currentWord.id).count }} 次</small>
+            <small v-if="hasLearningProgress(getMemory(currentWord.id))" class="card-memory-count"
+              :class="getMasteryClass(getMemory(currentWord.id))">{{
+                getMasteryStatus(getMemory(currentWord.id)) }}</small>
+            <button
               :class="{ chosen: getMemory(currentWord.id).favorite }" class="favorite-button"
               :aria-label="getMemory(currentWord.id).favorite ? '取消收藏' : '收藏'"
               @click="toggleFavorite(currentWord.id)">{{ getMemory(currentWord.id).favorite ? '已收藏' : '收藏' }}</button>
@@ -380,11 +460,13 @@ onUnmounted(() => {
                 <p>{{ sense.example.en }} <i>/</i> {{ sense.example.zh }}</p>
               </div>
             </div>
-            <p v-if="part.countability" class="detail-line"><b>可数性</b>{{ part.countability }}</p>
+            <p v-if="part.countability" class="detail-line" :class="{ 'grammar-warning': isUncountableNoun(part) }">
+              <b>可数性</b>{{ part.countability }}</p>
             <p v-if="part.grammar" class="detail-line"><b>类型</b>{{ part.grammar }}</p>
             <p v-if="part.forms" class="detail-line"><b>变化</b>{{ part.forms }}</p>
-            <p v-if="part.comparative || part.superlative" class="detail-line"><b>比较级</b>{{ part.comparative || '通常不适用'
-            }}<span class="inline-detail-separator">；</span><b>最高级</b>{{ part.superlative || '通常不适用' }}</p>
+            <p v-if="part.comparative || part.superlative" class="detail-line"
+              :class="{ 'grammar-warning': isSpecialComparison(part) }"><b>比较级</b>{{ part.comparative || '通常不适用'
+              }}<span class="inline-detail-separator">；</span><b>最高级</b>{{ part.superlative || '通常不适用' }}</p>
             <p v-if="part.antonyms?.length" class="detail-line"><b>反义词</b>{{ part.antonyms.join('；') }}</p>
             <p v-for="note in part.notes" :key="note" class="detail-line note-line"><b>备注</b>{{ note }}</p>
           </section>
@@ -408,25 +490,28 @@ onUnmounted(() => {
             <h4>易错点与用法提示</h4>
             <p v-for="note in currentWord.usageNotes" :key="note">{{ note }}</p>
           </section>
-          <div v-if="getMemory(currentWord.id).mastered" class="memory-status"><small
-              class="mastered-tag">已掌握</small></div>
-          <div class="actions"><button :disabled="currentIndex === 0" @click="previousWord">← 上一个</button><button class="forgotten-action"
-              :class="{ chosen: getMemory(currentWord.id).forgotten }" @click="markForgotten(currentWord.id)">↻
-              忘记了</button><button class="remember-action" @click="remember(currentWord)">记住了 <span>+1</span></button></div>
+          <div class="actions"><button :disabled="currentIndex === 0" @click="previousWord">← 上一个</button><button
+              class="forgotten-action" :class="{ chosen: getMemory(currentWord.id).forgotten }"
+              @click="markForgotten(currentWord.id)">↻
+              忘记了</button><button class="remember-action" @click="remember(currentWord)">记住了 <span>+1</span></button>
+          </div>
         </article>
         <div v-else class="empty-state">
           <h3>{{ studyMode === 'review' ? '今天没有待复习的单词' : '没有找到匹配的单词' }}</h3>
-          <p>{{ studyMode === 'review' ? (reviewPlan.length ? '本轮已完成排程，下一次复习时间见下方计划。' : '完成新词学习后，复习会按艾宾浩斯节奏自动出现。') : '试试切换 Unit 或更换关键词。' }}</p><button
-            v-if="studyMode === 'review'" @click="startToday">开始今日学习</button>
+          <p>{{ studyMode === 'review' ? (reviewPlan.length ? '本轮已完成排程，下一次复习时间见下方计划。' : '完成新词学习后，复习会按艾宾浩斯节奏自动出现。') :
+            '试试切换 Unit 或更换关键词。' }}</p><button v-if="studyMode === 'review'" @click="startToday">开始今日学习</button>
         </div>
         <section v-if="studyMode === 'review' && reviewPlan.length" class="review-plan" aria-label="复习计划清单">
-          <div class="review-plan-heading"><h3>复习计划</h3><span>每日最多 {{ dailyReviewLimit }} 个词</span></div>
+          <div class="review-plan-heading">
+            <h3>复习计划</h3><span>每日最多 {{ dailyReviewLimit }} 个词</span>
+          </div>
           <section v-for="day in reviewPlan" :key="day.date" class="review-plan-day">
             <h4>{{ formatReviewPlanDay(day.date) }} <span>{{ day.words.length }} / {{ dailyReviewLimit }}</span></h4>
             <ul>
               <li v-for="word in day.words" :key="word.id">
                 <div><code>{{ word.word }}</code><span>{{ word.meaning }}</span></div>
-                <time :class="{ due: isReviewDue(word.id) }">{{ isReviewDue(word.id) ? '今日待复习' : `下次复习：${formatReviewDate(getMemory(word.id).nextReview)}` }}</time>
+                <time :class="{ due: isReviewDue(word.id) }">{{ isReviewDue(word.id) ? '今日待复习' :
+                  `下次复习：${formatReviewDate(getMemory(word.id).nextReview)}` }}</time>
               </li>
             </ul>
           </section>
@@ -735,11 +820,16 @@ onUnmounted(() => {
 }
 
 .card-memory-count {
-  padding: 2px 6px;
+  box-sizing: border-box;
+  display: inline-flex;
+  min-height: 22px;
+  align-items: center;
+  padding: 3px 7px;
   border-radius: 3px;
   color: #56705a;
   background: #e9f0e6;
-  font-size: 10px;
+  font: 500 10px/1.4 'Noto Sans SC', sans-serif;
+  white-space: nowrap;
 }
 
 .favorite-button {
@@ -924,6 +1014,11 @@ onUnmounted(() => {
   font-weight: 400;
 }
 
+.detail-line.grammar-warning,
+.detail-line.grammar-warning>b {
+  color: #b42318;
+}
+
 .note-line {
   padding-left: 14px;
 }
@@ -1050,9 +1145,19 @@ onUnmounted(() => {
   font-size: 10px;
 }
 
-.memory-status .mastered-tag {
+.mastery-mastered {
   color: #245f33;
   background: #dfeedd;
+}
+
+.mastery-familiar {
+  color: #85611e;
+  background: #f8efd8;
+}
+
+.mastery-learning {
+  color: #56705a;
+  background: #e9f0e6;
 }
 
 .actions {
@@ -1224,7 +1329,7 @@ onUnmounted(() => {
   border-bottom: 1px solid #e0e5dc;
 }
 
-.review-plan li > div {
+.review-plan li>div {
   display: flex;
   min-width: 0;
   gap: 10px;
@@ -1254,153 +1359,6 @@ onUnmounted(() => {
 .review-plan time.due {
   color: #a05b2d;
   font-weight: 700;
-}
-
-@media (max-width: 820px) {
-  .app-shell {
-    display: block;
-  }
-
-  .sidebar {
-    min-height: auto;
-    padding: 18px 20px;
-    border-right: 0;
-    border-bottom: 1px solid #dce0d4;
-  }
-
-  .brand {
-    font-size: 21px;
-  }
-
-  .main-nav {
-    display: flex;
-    gap: 3px;
-    margin-top: 18px;
-    overflow-x: auto;
-  }
-
-  .main-nav button {
-    width: auto;
-    flex: 0 0 auto;
-    white-space: nowrap;
-  }
-
-  .unit-menu {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 18px;
-    overflow-x: auto;
-  }
-
-  .unit-menu p {
-    flex: 0 0 auto;
-  }
-
-  .unit-menu button {
-    width: auto;
-    flex: 0 0 auto;
-    margin: 0;
-    white-space: nowrap;
-  }
-
-  .sidebar-overview {
-    display: flex;
-    gap: 0;
-    margin-top: 15px;
-    padding: 0 10px;
-    overflow-x: auto;
-  }
-
-  .overview-label {
-    display: none;
-  }
-
-  .sidebar-stat {
-    display: flex;
-    flex: 1 0 180px;
-    align-items: center;
-    gap: 8px;
-    min-height: 42px;
-    padding: 0 12px;
-    border-top: 0;
-    border-left: 1px solid #e0e5dc;
-    white-space: nowrap;
-  }
-
-  .sidebar-stat:first-of-type {
-    border-left: 0;
-  }
-
-  .sidebar-stat label,
-  .mini-progress {
-    display: none;
-  }
-
-  .sidebar-foot {
-    display: none;
-  }
-
-  .content {
-    padding: 30px 24px 48px;
-    margin: 0 auto;
-  }
-}
-
-@media (max-width: 620px) {
-  .content {
-    padding: 25px 16px 40px;
-  }
-
-  .search {
-    margin-top: 14px;
-  }
-
-  .sidebar-overview {
-    margin-right: -4px;
-    margin-left: -4px;
-  }
-
-  .sidebar-stat {
-    flex-basis: 145px;
-    padding: 0 9px;
-  }
-
-  .study-area {
-    margin-top: 28px;
-  }
-
-  .study-card {
-    padding: 24px 19px 22px;
-  }
-
-  .word-title {
-    margin-top: 27px;
-  }
-
-  .word-title h3 {
-    font-size: 49px;
-  }
-
-  .study-notes {
-    grid-template-columns: 1fr;
-  }
-
-  .actions {
-    gap: 6px;
-  }
-
-  .actions button {
-    padding: 8px 9px;
-  }
-
-  .definition p {
-    width: 100%;
-  }
-
-  .section-heading h2 {
-    font-size: 20px;
-  }
 }
 
 /* Keep IPA easy to scan on every device. */
@@ -1444,8 +1402,9 @@ onUnmounted(() => {
   display: none;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 1024px) and (pointer: coarse) {
   .app-shell {
+    display: block;
     min-height: 100dvh;
   }
 
@@ -1521,6 +1480,10 @@ onUnmounted(() => {
     line-height: 1;
   }
 
+  .brand {
+    font-size: 21px;
+  }
+
   .main-nav {
     display: grid;
     margin-top: 32px;
@@ -1594,7 +1557,7 @@ onUnmounted(() => {
   }
 }
 
-@media (max-width: 620px) {
+@media (max-width: 620px) and (pointer: coarse) {
   .content {
     padding: 58px 12px 40px;
   }
@@ -1602,6 +1565,18 @@ onUnmounted(() => {
   .mobile-menu {
     top: 13px;
     left: 14px;
+  }
+
+  .study-card {
+    padding: 20px 16px 22px;
+  }
+
+  .actions {
+    gap: 6px;
+  }
+
+  .actions button {
+    padding: 8px 7px;
   }
 }
 </style>

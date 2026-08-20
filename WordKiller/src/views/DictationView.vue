@@ -10,14 +10,17 @@ type StoredMemory = {
   reviewCount?: number
   dictationAttempts?: number
   dictationCorrect?: number
+  dictationHistory?: boolean[]
   mastered?: boolean
   forgotten?: boolean
   nextReview?: string
+  reviewFailed?: boolean
+  lastReviewFailed?: boolean
   [key: string]: unknown
 }
 
 const reviewIntervals = [1, 2, 4, 7, 15, 30]
-const masteryRequirements = { memoryCount: 3, reviewCount: 3, dictationAttempts: 3, dictationAccuracy: 0.8 }
+const masteryRequirements = { reviewStages: reviewIntervals.length, recentAttempts: 3, recentCorrect: 2 }
 
 const router = useRouter()
 const storedSession = localStorage.getItem('wordkiller-dictation-session')
@@ -73,7 +76,10 @@ function restartAnswer() {
 function showHint() {
   const revealsSpelling = hintLevel.value === 1
   hintLevel.value = Math.min(hintLevel.value + 1, 2)
-  if (revealsSpelling) queueCurrentWordForRetry()
+  if (revealsSpelling) {
+    recordDictationAttempt(false)
+    queueCurrentWordForRetry()
+  }
 }
 
 function updateLetter(index: number, event: Event) {
@@ -191,12 +197,13 @@ function loadStoredMemory() {
 }
 
 function hasMasteredWord(memory: StoredMemory) {
-  const attempts = Number(memory.dictationAttempts) || 0
-  const correct = Number(memory.dictationCorrect) || 0
-  return (Number(memory.count) || 0) >= masteryRequirements.memoryCount
-    && (Number(memory.reviewCount) || 0) >= masteryRequirements.reviewCount
-    && attempts >= masteryRequirements.dictationAttempts
-    && correct / attempts >= masteryRequirements.dictationAccuracy
+  const history = Array.isArray(memory.dictationHistory) ? memory.dictationHistory : []
+  const recentHistory = history.slice(-masteryRequirements.recentAttempts)
+  return memory.reviewFailed !== true
+    && (Number(memory.reviewCount) || 0) >= masteryRequirements.reviewStages
+    && recentHistory.length === masteryRequirements.recentAttempts
+    && recentHistory.at(-1) === true
+    && recentHistory.filter(Boolean).length >= masteryRequirements.recentCorrect
 }
 
 function recordDictationAttempt(isCorrect: boolean) {
@@ -205,7 +212,22 @@ function recordDictationAttempt(isCorrect: boolean) {
   const current = memory[currentWord.value.id] ?? {}
   const dictationAttempts = (Number(current.dictationAttempts) || 0) + 1
   const dictationCorrect = (Number(current.dictationCorrect) || 0) + Number(isCorrect)
-  const updated = { ...current, dictationAttempts, dictationCorrect }
+  const dictationHistory = [
+    ...(Array.isArray(current.dictationHistory) ? current.dictationHistory : []),
+    isCorrect,
+  ].slice(-masteryRequirements.recentAttempts)
+  const completedReviewStage = isCorrect
+    && session.value?.mode === 'review'
+    && current.reviewFailed !== true
+  const reviewCount = (Number(current.reviewCount) || 0) + Number(completedReviewStage)
+  const updated = {
+    ...current,
+    reviewCount,
+    dictationAttempts,
+    dictationCorrect,
+    dictationHistory,
+    reviewFailed: current.reviewFailed === true || !isCorrect,
+  }
   const mastered = hasMasteredWord(updated)
   memory[currentWord.value.id] = { ...updated, mastered, forgotten: mastered ? false : current.forgotten }
   localStorage.setItem('wordkiller-memory', JSON.stringify(memory))
@@ -222,14 +244,23 @@ function scheduleSessionWordsForReview() {
     scheduledWords.add(word.id)
 
     const current = memory[word.id] ?? {}
-    if (current.mastered) {
-      memory[word.id] = { ...current, nextReview: undefined }
+    if (hasMasteredWord(current)) {
+      memory[word.id] = { ...current, nextReview: undefined, lastReviewFailed: false, reviewFailed: undefined }
       continue
     }
     const reviewCount = Math.max(0, Number(current.reviewCount) || 0)
     const nextReview = new Date()
-    nextReview.setDate(nextReview.getDate() + (reviewIntervals[Math.min(reviewCount, reviewIntervals.length - 1)] ?? 30))
-    memory[word.id] = { ...current, nextReview: nextReview.toISOString() }
+    const interval = current.reviewFailed
+      ? (reviewIntervals[0] ?? 1)
+      : (reviewIntervals[Math.min(reviewCount, reviewIntervals.length - 1)] ?? 30)
+    nextReview.setDate(nextReview.getDate() + interval)
+    memory[word.id] = {
+      ...current,
+      mastered: false,
+      nextReview: nextReview.toISOString(),
+      lastReviewFailed: current.reviewFailed === true,
+      reviewFailed: undefined,
+    }
   }
   localStorage.setItem('wordkiller-memory', JSON.stringify(memory))
 }
