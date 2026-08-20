@@ -11,6 +11,7 @@ type StoredMemory = {
   dictationAttempts?: number
   dictationCorrect?: number
   dictationHistory?: boolean[]
+  dictationRequired?: boolean
   mastered?: boolean
   forgotten?: boolean
   nextReview?: string
@@ -196,6 +197,20 @@ function loadStoredMemory() {
   }
 }
 
+function recordStudyDay() {
+  const today = new Date()
+  const date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+  try {
+    const stored = localStorage.getItem('wordkiller-study-days')
+    const dates = stored ? JSON.parse(stored) : []
+    const studyDates = Array.isArray(dates) ? dates.filter((item): item is string => typeof item === 'string') : []
+    if (studyDates.includes(date)) return
+    localStorage.setItem('wordkiller-study-days', JSON.stringify([...studyDates, date].sort()))
+  } catch {
+    localStorage.setItem('wordkiller-study-days', JSON.stringify([date]))
+  }
+}
+
 function hasMasteredWord(memory: StoredMemory) {
   const history = Array.isArray(memory.dictationHistory) ? memory.dictationHistory : []
   const recentHistory = history.slice(-masteryRequirements.recentAttempts)
@@ -208,6 +223,7 @@ function hasMasteredWord(memory: StoredMemory) {
 
 function recordDictationAttempt(isCorrect: boolean) {
   if (!currentWord.value) return
+  recordStudyDay()
   const memory = loadStoredMemory()
   const current = memory[currentWord.value.id] ?? {}
   const dictationAttempts = (Number(current.dictationAttempts) || 0) + 1

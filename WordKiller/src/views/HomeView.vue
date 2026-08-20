@@ -1,10 +1,13 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { parse } from 'yaml'
 
 type Word = {
   id: string
+  bookId?: string
+  bookTitle?: string
+  unitKey?: string
   unit: string
   word: string
   phoneticUk?: string
@@ -54,7 +57,15 @@ type VocabularyEntry = {
   phrases?: Array<{ text?: string; zh?: string; example?: Example }>
   word_family?: { stem?: string; related?: string[]; memory_tip?: string; recommended?: string }
 }
-type VocabularyDocument = { units?: Array<{ id?: string | number; title?: string; entries?: VocabularyEntry[] }> }
+type VocabularyDocument = {
+  edition?: string
+  grade?: number | string
+  semester?: string
+  units?: Array<{ id?: string | number; title?: string; entries?: VocabularyEntry[] }>
+}
+type VocabularySource = { id: string; file: string; title?: string }
+type CatalogUnit = { key: string; title: string; count: number }
+type CatalogBook = { id: string; title: string; units: CatalogUnit[] }
 
 type Memory = {
   count: number
@@ -63,15 +74,18 @@ type Memory = {
   dictationAttempts?: number
   dictationCorrect?: number
   dictationHistory?: boolean[]
+  dictationRequired?: boolean
   mastered: boolean
   forgotten: boolean
   favorite: boolean
   nextReview?: string
+  lastStudyDate?: string
+  lastReviewDate?: string
   reviewFailed?: boolean
   lastReviewFailed?: boolean
 }
 
-type StudyMode = 'today' | 'review' | 'library'
+type StudyMode = 'today' | 'review' | 'library' | 'favorites'
 type ReviewPlanDay = { date: string; words: Word[] }
 
 const irregularComparisonWords = [
@@ -97,6 +111,10 @@ const intervals = [1, 2, 4, 7, 15, 30]
 const dailyReviewLimit = 20
 const dailyGoalOptions = [3, 5, 10, 15, 20, 30] as const
 const defaultDailyGoal = import.meta.env.DEV ? 3 : 10
+const isDebug = import.meta.env.DEV
+const vocabularySources: VocabularySource[] = [
+  { id: 'pep8-up', file: 'data/vocabulary.yaml' },
+]
 const words = ref<Word[]>(fallbackWords)
 const query = ref('')
 const selectedUnit = ref('全部')
@@ -104,14 +122,33 @@ const studyMode = ref<StudyMode>('today')
 const currentIndex = ref(0)
 const dailyGoal = ref(defaultDailyGoal)
 const memory = ref<Record<string, Memory>>({})
+const studyDates = ref<string[]>([])
+const todayQueueDate = ref('')
+const todayQueueIds = ref<string[]>([])
+const todayQueueComplete = ref(false)
+const continuedReviewIds = ref<string[]>([])
 const yamlStatus = ref('正在读取词表…')
 const isSidebarOpen = ref(false)
+const expandedBooks = ref<Record<string, boolean>>({})
 const reviewPlanDay = ref(toReviewDateKey(new Date()))
 const router = useRouter()
 let reviewPlanTimer: number | undefined
+let isResettingLocalData = false
 
-function parseYaml(input: string): Word[] {
+function formatGrade(grade?: number | string) {
+  const labels: Record<string, string> = { '1': '一', '2': '二', '3': '三', '4': '四', '5': '五', '6': '六', '7': '七', '8': '八', '9': '九' }
+  return labels[String(grade)] ?? String(grade ?? '')
+}
+
+function getBookTitle(vocabulary: VocabularyDocument, source: VocabularySource) {
+  if (source.title) return source.title
+  const grade = vocabulary.grade ? `${formatGrade(vocabulary.grade)}年级` : ''
+  return [vocabulary.edition, grade, vocabulary.semester].filter(Boolean).join('') || source.id
+}
+
+function parseYaml(input: string, source: VocabularySource): Word[] {
   const vocabulary = parse(input) as VocabularyDocument
+  const bookTitle = getBookTitle(vocabulary, source)
   return (vocabulary.units ?? []).flatMap((unit) => (unit.entries ?? []).map((entry, index) => {
     const partsOfSpeech = (entry.parts_of_speech ?? []).map((part): PartOfSpeech => ({
       label: part.label || '词义释义',
@@ -126,8 +163,12 @@ function parseYaml(input: string): Word[] {
       notes: part.notes,
     }))
     const wordFamily = [entry.word_family?.stem, ...(entry.word_family?.related ?? [])].filter(Boolean).join('；')
+    const legacyId = `${unit.id ?? unit.title ?? 'unit'}-${index}-${entry.term}`
     return {
-      id: `${unit.id ?? unit.title ?? 'unit'}-${index}-${entry.term}`,
+      id: source.id === 'pep8-up' ? legacyId : `${source.id}-${legacyId}`,
+      bookId: source.id,
+      bookTitle,
+      unitKey: `${source.id}::${unit.title || `Unit ${unit.id ?? ''}`.trim()}`,
       unit: unit.title || `Unit ${unit.id ?? ''}`.trim(),
       word: entry.term,
       phoneticUk: entry.ipa_uk,
@@ -161,6 +202,13 @@ function isSpecialComparison(part: PartOfSpeech) {
 }
 
 function isMasteredMemory(memory: Partial<Memory>) {
+  if (memory.dictationRequired === false) {
+    return memory.forgotten !== true
+      && memory.reviewFailed !== true
+      && memory.lastReviewFailed !== true
+      && (Number(memory.reviewCount) || 0) >= intervals.length
+  }
+
   const history = Array.isArray(memory.dictationHistory) ? memory.dictationHistory : []
   const recentHistory = history.slice(-3)
   return memory.forgotten !== true
@@ -177,6 +225,13 @@ function getMasteryStatus(memory: Partial<Memory>) {
 
   const history = Array.isArray(memory.dictationHistory) ? memory.dictationHistory : []
   const recentHistory = history.slice(-3)
+  if (memory.dictationRequired === false) {
+    if (memory.forgotten !== true
+      && memory.reviewFailed !== true
+      && memory.lastReviewFailed !== true
+      && (Number(memory.reviewCount) || 0) >= 3) return '熟悉'
+    return '学习中'
+  }
   if (memory.forgotten !== true
     && memory.reviewFailed !== true
     && memory.lastReviewFailed !== true
@@ -209,19 +264,105 @@ function saveMemory() {
   localStorage.setItem('wordkiller-memory', JSON.stringify(memory.value))
 }
 
+function saveStudyDay() {
+  const today = toReviewDateKey(new Date())
+  if (studyDates.value.includes(today)) return
+  studyDates.value = [...studyDates.value, today].sort()
+  localStorage.setItem('wordkiller-study-days', JSON.stringify(studyDates.value))
+}
+
+function saveTodayQueue() {
+  localStorage.setItem('wordkiller-today-queue', JSON.stringify({
+    date: todayQueueDate.value,
+    ids: todayQueueIds.value,
+    complete: todayQueueComplete.value,
+  }))
+}
+
+function isNewWord(word: Word) {
+  const wordMemory = getMemory(word.id)
+  return !wordMemory.mastered
+    && !wordMemory.count
+    && !wordMemory.studyCount
+    && !wordMemory.reviewCount
+    && !wordMemory.dictationAttempts
+    && !wordMemory.nextReview
+}
+
+function initializeTodayQueue() {
+  const today = toReviewDateKey(new Date())
+  const storedQueue = localStorage.getItem('wordkiller-today-queue')
+  if (storedQueue) {
+    try {
+      const parsed = JSON.parse(storedQueue) as { date?: string; ids?: string[]; complete?: boolean }
+      if (Array.isArray(parsed.ids) && parsed.ids.length && parsed.date) {
+        if (parsed.date === today) {
+          const wordsById = new Map(words.value.map((word) => [word.id, word]))
+          const hasRemainingNewWord = parsed.ids.some((id) => {
+            const word = wordsById.get(id)
+            return word !== undefined && isNewWord(word)
+          })
+          todayQueueDate.value = today
+          todayQueueIds.value = parsed.ids
+          todayQueueComplete.value = parsed.complete === true || !hasRemainingNewWord
+          saveTodayQueue()
+          return
+        }
+
+        if (parsed.complete === false) {
+          const wordsById = new Map(words.value.map((word) => [word.id, word]))
+          const remainingIds = parsed.ids.filter((id) => {
+            const word = wordsById.get(id)
+            return word !== undefined && isNewWord(word)
+          })
+          const remainingIdSet = new Set(remainingIds)
+          const supplementIds = words.value
+            .filter((word) => isNewWord(word) && !remainingIdSet.has(word.id))
+            .slice(0, Math.max(0, dailyGoal.value - remainingIds.length))
+            .map((word) => word.id)
+          todayQueueDate.value = today
+          todayQueueIds.value = [...remainingIds, ...supplementIds]
+          todayQueueComplete.value = false
+          saveTodayQueue()
+          return
+        }
+      }
+    } catch {
+      localStorage.removeItem('wordkiller-today-queue')
+    }
+  }
+
+  todayQueueDate.value = today
+  todayQueueIds.value = words.value.filter(isNewWord).slice(0, dailyGoal.value).map((word) => word.id)
+  todayQueueComplete.value = todayQueueIds.value.length === 0
+  saveTodayQueue()
+}
+
 function updateMemory(id: string, patch: Partial<Memory>) {
   memory.value = { ...memory.value, [id]: { ...getMemory(id), ...patch } }
   saveMemory()
 }
 
 function remember(word: Word) {
+  saveStudyDay()
   const isFinalWord = currentIndex.value >= activeWords.value.length - 1
+  const currentBatch = studyMode.value === 'today' && !query.value
+    ? todayBatchWords.value
+    : [...activeWords.value]
   const current = getMemory(word.id)
   const count = current.count + 1
-  const memoryPatch: Partial<Memory> = { count, forgotten: false }
+  const memoryPatch: Partial<Memory> = {
+    count,
+    forgotten: false,
+    dictationRequired: word.difficulty !== 1,
+  }
+  if (studyMode.value === 'review') memoryPatch.lastReviewDate = toReviewDateKey(new Date())
   if (studyMode.value === 'today') {
     memoryPatch.studyCount = (current.studyCount ?? 0) + 1
+    memoryPatch.lastStudyDate = toReviewDateKey(new Date())
     memoryPatch.nextReview = undefined
+  } else if (studyMode.value === 'review' && word.difficulty === 1) {
+    memoryPatch.reviewCount = (current.reviewCount ?? 0) + 1
   } else if (studyMode.value !== 'review') {
     const date = new Date()
     date.setDate(date.getDate() + (intervals[Math.min(count - 1, intervals.length - 1)] ?? 30))
@@ -229,9 +370,18 @@ function remember(word: Word) {
   }
   updateMemory(word.id, memoryPatch)
   if (isFinalWord && !query.value && (studyMode.value === 'today' || studyMode.value === 'review')) {
+    const noDictationWords = currentBatch.filter((item) => item.difficulty === 1)
+    const dictationWords = currentBatch.filter((item) => item.difficulty !== 1)
+    scheduleNoDictationWords(noDictationWords)
+    if (studyMode.value === 'review') continuedReviewIds.value = []
+    if (studyMode.value === 'today') {
+      todayQueueComplete.value = true
+      saveTodayQueue()
+    }
+    if (!dictationWords.length) return
     localStorage.setItem('wordkiller-dictation-session', JSON.stringify({
       mode: studyMode.value,
-      words: activeWords.value.map((item) => ({
+      words: dictationWords.map((item) => ({
         id: item.id,
         word: item.word,
         meaning: item.meaning,
@@ -242,11 +392,36 @@ function remember(word: Word) {
     router.push({ name: 'dictation' })
     return
   }
-  nextWord()
+  // Today's new-word list removes the completed word, so keep the same index.
+  if (!(studyMode.value === 'today' && !query.value)) nextWord()
 }
 
 function toggleMastered(id: string) {
   updateMemory(id, { mastered: !getMemory(id).mastered, forgotten: false })
+}
+
+function scheduleNoDictationWords(wordsToSchedule: Word[]) {
+  for (const word of wordsToSchedule) {
+    const current = getMemory(word.id)
+    if (current.mastered) {
+      updateMemory(word.id, {
+        mastered: true,
+        nextReview: undefined,
+        reviewFailed: undefined,
+        lastReviewFailed: false,
+      })
+      continue
+    }
+    const reviewCount = Number(current.reviewCount) || 0
+    const nextReview = new Date()
+    nextReview.setDate(nextReview.getDate() + (intervals[Math.min(reviewCount, intervals.length - 1)] ?? 30))
+    updateMemory(word.id, {
+      mastered: false,
+      nextReview: nextReview.toISOString(),
+      reviewFailed: undefined,
+      lastReviewFailed: false,
+    })
+  }
 }
 
 function markForgotten(id: string) {
@@ -254,7 +429,11 @@ function markForgotten(id: string) {
 }
 
 function toggleFavorite(id: string) {
-  updateMemory(id, { favorite: !getMemory(id).favorite })
+  const wasFavorite = getMemory(id).favorite
+  updateMemory(id, { favorite: !wasFavorite })
+  if (studyMode.value === 'favorites' && wasFavorite && currentIndex.value >= activeWords.value.length) {
+    currentIndex.value = Math.max(0, activeWords.value.length - 1)
+  }
 }
 
 function playPronunciation(word: string, accent: 'uk' | 'us') {
@@ -274,26 +453,59 @@ function formatPhonetic(phonetic: string) {
 
 async function loadVocabulary() {
   try {
-    const response = await fetch(`${import.meta.env.BASE_URL}data/vocabulary.yaml`)
-    if (!response.ok) throw new Error('missing vocabulary')
-    const parsed = parseYaml(await response.text())
+    const parsed = (await Promise.all(vocabularySources.map(async (source) => {
+      const response = await fetch(`${import.meta.env.BASE_URL}${source.file}`)
+      if (!response.ok) throw new Error(`missing vocabulary: ${source.file}`)
+      return parseYaml(await response.text(), source)
+    }))).flat()
     if (!parsed.length) throw new Error('invalid vocabulary')
     words.value = parsed
+    for (const source of vocabularySources) {
+      if (expandedBooks.value[source.id] === undefined) expandedBooks.value[source.id] = false
+    }
     yamlStatus.value = `已加载 ${parsed.length} 个词条`
   } catch {
     yamlStatus.value = '正在使用示例词表'
   }
 }
 
-const units = computed(() => ['全部', ...Array.from(new Set(words.value.map((word) => word.unit)))])
+const catalogBooks = computed<CatalogBook[]>(() => {
+  const books = new Map<string, CatalogBook>()
+  for (const word of words.value) {
+    if (!word.bookId || !word.bookTitle || !word.unitKey) continue
+    const book = books.get(word.bookId) ?? { id: word.bookId, title: word.bookTitle, units: [] }
+    if (!book.units.some((unit) => unit.key === word.unitKey)) {
+      book.units.push({ key: word.unitKey, title: word.unit, count: 0 })
+    }
+    const unit = book.units.find((item) => item.key === word.unitKey)
+    if (unit) unit.count += 1
+    books.set(word.bookId, book)
+  }
+  return Array.from(books.values())
+})
 const filteredWords = computed(() => words.value.filter((word) => {
-  const matchesUnit = selectedUnit.value === '全部' || word.unit === selectedUnit.value
+  const matchesUnit = selectedUnit.value === '全部' || word.unitKey === selectedUnit.value
   const needle = query.value.trim().toLowerCase()
   const matchesSearch = !needle || [word.word, word.meaning, word.unit].join(' ').toLowerCase().includes(needle)
   return matchesUnit && matchesSearch
 }))
-const newWords = computed(() => words.value.filter((word) => !getMemory(word.id).mastered))
-const todayWords = computed(() => newWords.value.slice(0, dailyGoal.value))
+const favoriteWords = computed(() => words.value.filter((word) => getMemory(word.id).favorite))
+const filteredFavoriteWords = computed(() => favoriteWords.value.filter((word) => {
+  const needle = query.value.trim().toLowerCase()
+  return !needle || [word.word, word.meaning, word.unit].join(' ').toLowerCase().includes(needle)
+}))
+const newWords = computed(() => words.value.filter(isNewWord))
+const todayBatchWords = computed(() => {
+  const wordsById = new Map(words.value.map((word) => [word.id, word]))
+  return todayQueueIds.value
+    .map((id) => wordsById.get(id))
+    .filter((word): word is Word => word !== undefined)
+})
+const todayWords = computed(() => {
+  if (todayQueueComplete.value) return []
+  return todayBatchWords.value
+    .filter(isNewWord)
+})
 const masteredCount = computed(() => words.value.filter((word) => getMemory(word.id).mastered).length)
 const scheduledWords = computed(() => words.value
   .filter((word) => getMemory(word.id).nextReview && !getMemory(word.id).mastered)
@@ -301,6 +513,12 @@ const scheduledWords = computed(() => words.value
 const dueWords = computed(() => {
   reviewPlanDay.value
   return scheduledWords.value.filter((word) => isReviewDue(word.id)).slice(0, dailyReviewLimit)
+})
+const continuedReviewWords = computed(() => {
+  const wordsById = new Map(words.value.map((word) => [word.id, word]))
+  return continuedReviewIds.value
+    .map((id) => wordsById.get(id))
+    .filter((word): word is Word => word !== undefined && !getMemory(word.id).mastered)
 })
 const reviewPlan = computed<ReviewPlanDay[]>(() => {
   reviewPlanDay.value
@@ -316,19 +534,49 @@ const reviewPlan = computed<ReviewPlanDay[]>(() => {
   return Array.from(days, ([date, words]) => ({ date, words })).sort((first, second) => first.date.localeCompare(second.date))
 })
 const activeWords = computed(() => {
+  if (studyMode.value === 'favorites') return filteredFavoriteWords.value
   if (query.value.trim()) return filteredWords.value
   if (studyMode.value === 'today') return todayWords.value
-  if (studyMode.value === 'review') return dueWords.value
+  if (studyMode.value === 'review') return continuedReviewWords.value.length ? continuedReviewWords.value : dueWords.value
   return filteredWords.value
 })
 const currentWord = computed(() => activeWords.value[currentIndex.value] ?? null)
 const progress = computed(() => words.value.length ? Math.round((masteredCount.value / words.value.length) * 100) : 0)
-const todayDone = computed(() => todayWords.value.filter((word) => getMemory(word.id).count > 0 || getMemory(word.id).mastered).length)
+const todayDone = computed(() => {
+  const today = toReviewDateKey(new Date())
+  return words.value.filter((word) => getMemory(word.id).lastStudyDate === today).length
+})
+const todayReviewDone = computed(() => {
+  const today = toReviewDateKey(new Date())
+  return words.value.filter((word) => getMemory(word.id).lastReviewDate === today).length
+})
+const todayLearningFinished = computed(() => studyMode.value === 'today'
+  && !query.value
+  && (todayQueueComplete.value || (todayQueueIds.value.length === 0 && newWords.value.length === 0)))
+const canContinueLearning = computed(() => todayLearningFinished.value && newWords.value.length > 0)
+const canContinueReview = computed(() => studyMode.value === 'review'
+  && !query.value
+  && !activeWords.value.length
+  && scheduledWords.value.length > 0)
+const studyStreak = computed(() => {
+  const dates = new Set(studyDates.value)
+  const cursor = new Date()
+  if (!dates.has(toReviewDateKey(cursor))) cursor.setDate(cursor.getDate() - 1)
+
+  let streak = 0
+  while (dates.has(toReviewDateKey(cursor))) {
+    streak += 1
+    cursor.setDate(cursor.getDate() - 1)
+  }
+  return streak
+})
 const modeTitle = computed(() => {
   if (query.value.trim()) return '搜索结果'
   if (studyMode.value === 'today') return '今日学习'
   if (studyMode.value === 'review') return '复习队列'
-  return selectedUnit.value === '全部' ? '全部词汇' : selectedUnit.value
+  if (studyMode.value === 'favorites') return '已收藏'
+  if (selectedUnit.value === '全部') return '全部词汇'
+  return catalogBooks.value.flatMap((book) => book.units).find((unit) => unit.key === selectedUnit.value)?.title ?? '全部词汇'
 })
 
 function resetCard() { currentIndex.value = 0 }
@@ -358,22 +606,84 @@ function formatReviewDate(date?: string) {
 }
 function closeSidebar() { isSidebarOpen.value = false }
 function startToday() { studyMode.value = 'today'; selectedUnit.value = '全部'; query.value = ''; resetCard(); closeSidebar() }
-function openReview() { studyMode.value = 'review'; selectedUnit.value = '全部'; query.value = ''; resetCard(); closeSidebar() }
+function openReview() { studyMode.value = 'review'; selectedUnit.value = '全部'; query.value = ''; continuedReviewIds.value = []; resetCard(); closeSidebar() }
+function openFavorites() { studyMode.value = 'favorites'; selectedUnit.value = '全部'; query.value = ''; resetCard(); closeSidebar() }
 function openLibrary() { studyMode.value = 'library'; selectedUnit.value = '全部'; query.value = ''; resetCard(); closeSidebar() }
-function selectUnit(unit: string) { studyMode.value = 'library'; selectedUnit.value = unit; query.value = ''; resetCard(); closeSidebar() }
+function continueLearning() {
+  todayQueueDate.value = toReviewDateKey(new Date())
+  todayQueueIds.value = newWords.value.slice(0, dailyGoal.value).map((word) => word.id)
+  todayQueueComplete.value = todayQueueIds.value.length === 0
+  saveTodayQueue()
+  resetCard()
+}
+function continueReview() {
+  continuedReviewIds.value = scheduledWords.value.slice(0, dailyReviewLimit).map((word) => word.id)
+  resetCard()
+}
+function toggleBook(bookId: string) {
+  expandedBooks.value[bookId] = !expandedBooks.value[bookId]
+}
+function selectUnit(unitKey: string) { studyMode.value = 'library'; selectedUnit.value = unitKey; query.value = ''; resetCard(); closeSidebar() }
+
+function clearLocalRecords() {
+  if (!isDebug || !window.confirm('确定要清空所有本地学习记录吗？此操作无法撤销。')) return
+
+  isResettingLocalData = true
+  const keys = Array.from({ length: localStorage.length }, (_, index) => localStorage.key(index))
+    .filter((key): key is string => Boolean(key?.startsWith('wordkiller-')))
+  for (const key of keys) localStorage.removeItem(key)
+
+  memory.value = {}
+  studyDates.value = []
+  todayQueueDate.value = ''
+  todayQueueIds.value = []
+  todayQueueComplete.value = false
+  continuedReviewIds.value = []
+  dailyGoal.value = defaultDailyGoal
+  studyMode.value = 'today'
+  selectedUnit.value = '全部'
+  query.value = ''
+  resetCard()
+  initializeTodayQueue()
+  void nextTick(() => { isResettingLocalData = false })
+}
 
 watch([query, selectedUnit, studyMode, dailyGoal], () => {
   if (currentIndex.value >= activeWords.value.length) resetCard()
 })
-watch(dailyGoal, (value) => localStorage.setItem('wordkiller-daily-goal', String(value)))
+watch(dailyGoal, (value) => {
+  if (!isResettingLocalData) localStorage.setItem('wordkiller-daily-goal', String(value))
+})
 
 onMounted(() => {
   const stored = localStorage.getItem('wordkiller-memory')
+  const storedStudyDates = localStorage.getItem('wordkiller-study-days')
   const storedGoal = Number(localStorage.getItem('wordkiller-daily-goal'))
   if (stored) memory.value = JSON.parse(stored)
+  if (storedStudyDates) {
+    try {
+      const parsedDates = JSON.parse(storedStudyDates)
+      if (Array.isArray(parsedDates)) studyDates.value = parsedDates.filter((date): date is string => typeof date === 'string')
+    } catch {
+      studyDates.value = []
+    }
+  }
+  const storedQueue = localStorage.getItem('wordkiller-today-queue')
+  if (storedQueue) {
+    try {
+      const parsed = JSON.parse(storedQueue) as { date?: string; ids?: string[]; complete?: boolean }
+      if (Array.isArray(parsed.ids) && parsed.date) {
+        todayQueueDate.value = parsed.date
+        todayQueueIds.value = parsed.ids
+        todayQueueComplete.value = parsed.complete === true
+      }
+    } catch {
+      localStorage.removeItem('wordkiller-today-queue')
+    }
+  }
   if (dailyGoalOptions.includes(storedGoal as typeof dailyGoalOptions[number])) dailyGoal.value = storedGoal
   reviewPlanTimer = window.setInterval(() => { reviewPlanDay.value = toReviewDateKey(new Date()) }, 60_000)
-  loadVocabulary()
+  loadVocabulary().then(initializeTodayQueue)
 })
 
 onUnmounted(() => {
@@ -395,28 +705,42 @@ onUnmounted(() => {
         <button :class="{ active: studyMode === 'today' && !query }" @click="startToday"><span>▣</span> 今日学习</button>
         <button :class="{ active: studyMode === 'review' && !query }" @click="openReview"><span>◔</span> 复习计划 <b
             v-if="dueWords.length">{{ dueWords.length }}</b></button>
+        <button :class="{ active: studyMode === 'favorites' && !query }" @click="openFavorites"><span>★</span>
+          已收藏</button>
         <button :class="{ active: studyMode === 'library' && selectedUnit === '全部' && !query }"
           @click="openLibrary"><span>⌕</span> 我的词库</button>
       </nav>
       <label class="search"><span>⌕</span><input v-model="query" type="search" placeholder="搜索单词或释义" /></label>
+      <!-- <label class="daily-goal-control">每日学习目标<select v-model.number="dailyGoal">
+          <option v-for="count in dailyGoalOptions" :key="count" :value="count">{{ count }} 词</option>
+        </select></label> -->
       <div class="unit-menu">
-        <p>词表目录</p><button v-for="unit in units" :key="unit"
-          :class="{ selected: studyMode === 'library' && selectedUnit === unit }" @click="selectUnit(unit)">{{ unit }}
-          <small v-if="unit !== '全部'">{{words.filter((word) => word.unit === unit).length}}</small></button>
+        <p>词表目录</p>
+        <div v-for="book in catalogBooks" :key="book.id" class="book-group">
+          <button class="book-button" :aria-expanded="expandedBooks[book.id]" @click="toggleBook(book.id)">
+            <span><i>{{ expandedBooks[book.id] ? '-' : '+' }}</i>{{ book.title }}</span>
+          </button>
+          <div v-if="expandedBooks[book.id]" class="book-units">
+            <button v-for="unit in book.units" :key="unit.key"
+              :class="{ selected: studyMode === 'library' && selectedUnit === unit.key }"
+              @click="selectUnit(unit.key)">{{ unit.title }}<small>{{ unit.count }}</small></button>
+          </div>
+        </div>
       </div>
       <section class="sidebar-overview" aria-label="学习概览">
         <p class="overview-label">学习概览</p>
-        <div class="sidebar-stat today-stat"><span>今日学习</span><b>{{ todayDone }} <i>/ {{ todayWords.length || dailyGoal
-              }}</i></b><label>每日 <select v-model.number="dailyGoal">
-              <option v-for="count in dailyGoalOptions" :key="count" :value="count">{{ count }}</option>
-            </select> 词</label></div>
-        <div class="sidebar-stat review-stat"><span>待复习</span><b>{{ dueWords.length }}</b><button
-            @click="openReview">进入复习 <em>→</em></button></div>
+        <div class="sidebar-stat today-stat"><span>今日学习</span><b>{{ todayDone }} <i>/ {{ dailyGoal }}</i></b></div>
+        <div class="sidebar-stat review-stat"><span>今日复习</span><b>{{ todayReviewDone }} <i>/ {{ dailyReviewLimit }}</i></b></div>
+        <div class="sidebar-stat streak-stat"><span>连续学习天数</span><b>{{ studyStreak }} <i>天</i></b></div>
         <div class="sidebar-stat mastery-stat"><span>整体掌握度</span><b>{{ progress }}%</b>
           <div class="mini-progress"><span :style="{ width: `${progress}%` }"></span></div>
         </div>
       </section>
-      <div class="sidebar-foot"><span class="pulse"></span>{{ yamlStatus }}</div>
+      <section v-if="isDebug" class="debug-tools" aria-label="调试工具">
+        <span>DEBUG TOOLS</span>
+        <button type="button" @click="clearLocalRecords">清空本地记录</button>
+      </section>
+      <!-- <div class="sidebar-foot"><span class="pulse"></span>{{ yamlStatus }}</div> -->
     </aside>
 
     <section class="content">
@@ -435,14 +759,13 @@ onUnmounted(() => {
             <small v-if="hasLearningProgress(getMemory(currentWord.id))" class="card-memory-count"
               :class="getMasteryClass(getMemory(currentWord.id))">{{
                 getMasteryStatus(getMemory(currentWord.id)) }}</small>
-            <button
-              :class="{ chosen: getMemory(currentWord.id).favorite }" class="favorite-button"
+            <button :class="{ chosen: getMemory(currentWord.id).favorite }" class="favorite-button"
               :aria-label="getMemory(currentWord.id).favorite ? '取消收藏' : '收藏'"
               @click="toggleFavorite(currentWord.id)">{{ getMemory(currentWord.id).favorite ? '已收藏' : '收藏' }}</button>
           </div>
           <div class="word-title">
             <h3>{{ currentWord.word }}</h3><span v-if="currentWord.difficulty" class="stars">{{
-              '☆'.repeat(currentWord.difficulty) }}</span>
+              '★'.repeat(currentWord.difficulty) }}</span>
           </div>
           <div v-if="currentWord.phoneticUk || currentWord.phoneticUs" class="pronunciations">
             <div v-if="currentWord.phoneticUk" class="pronunciation"><span>英</span><b>{{
@@ -457,11 +780,12 @@ onUnmounted(() => {
             <div v-for="(sense, index) in part.senses" :key="`${part.label}-${index}`" class="sense">
               <p class="definition-line"><b>释义{{ index + 1 }}：</b>{{ sense.en }}<span>{{ sense.zh }}</span></p>
               <div v-if="sense.example" class="example">
-                <p>{{ sense.example.en }} <i>/</i> {{ sense.example.zh }}</p>
+                <p>{{ sense.example.en }} <i></i> {{ sense.example.zh }}</p>
               </div>
             </div>
             <p v-if="part.countability" class="detail-line" :class="{ 'grammar-warning': isUncountableNoun(part) }">
-              <b>可数性</b>{{ part.countability }}</p>
+              <b>可数性</b>{{ part.countability }}
+            </p>
             <p v-if="part.grammar" class="detail-line"><b>类型</b>{{ part.grammar }}</p>
             <p v-if="part.forms" class="detail-line"><b>变化</b>{{ part.forms }}</p>
             <p v-if="part.comparative || part.superlative" class="detail-line"
@@ -475,7 +799,7 @@ onUnmounted(() => {
             <ol class="phrases">
               <li v-for="phrase in currentWord.phrases" :key="phrase.phrase">
                 <div><code>{{ phrase.phrase }}</code><span>{{ phrase.meaning }}</span></div>
-                <p v-if="phrase.example">{{ phrase.example.en }} <i>/</i> {{ phrase.example.zh }}</p>
+                <p v-if="phrase.example">{{ phrase.example.en }} <i></i> {{ phrase.example.zh }}</p>
               </li>
             </ol>
           </section>
@@ -497,9 +821,14 @@ onUnmounted(() => {
           </div>
         </article>
         <div v-else class="empty-state">
-          <h3>{{ studyMode === 'review' ? '今天没有待复习的单词' : '没有找到匹配的单词' }}</h3>
-          <p>{{ studyMode === 'review' ? (reviewPlan.length ? '本轮已完成排程，下一次复习时间见下方计划。' : '完成新词学习后，复习会按艾宾浩斯节奏自动出现。') :
-            '试试切换 Unit 或更换关键词。' }}</p><button v-if="studyMode === 'review'" @click="startToday">开始今日学习</button>
+          <h3>{{ studyMode === 'review' ? (canContinueReview ? '今日复习计划已完成' : '今天没有待复习的单词') : studyMode === 'favorites' ? (query ? '收藏中没有匹配的单词' : '还没有收藏单词') :
+            todayLearningFinished ? '今日学习已完成' : '没有找到匹配的单词' }}</h3>
+          <p>{{ studyMode === 'review' ? (canContinueReview ? '可以提前开始后续复习计划，每次最多继续 20 个词。' : reviewPlan.length ? '本轮已完成排程，下一次复习时间见下方计划。' : '完成新词学习后，复习会按艾宾浩斯节奏自动出现。') :
+            studyMode === 'favorites' ? (query ? '试试更换搜索关键词。' : '在单词卡片右上角点击“收藏”，之后可以在这里集中查看。') :
+            todayLearningFinished ? '今天的固定新词批次已经完成，可以继续学习下一批。' : '试试切换 Unit 或更换关键词。' }}</p>
+          <button v-if="canContinueLearning" @click="continueLearning">继续学习下一批</button>
+          <button v-if="canContinueReview" @click="continueReview">继续复习下一批</button>
+          <button v-if="studyMode === 'review' && !canContinueReview" @click="startToday">开始今日学习</button>
         </div>
         <section v-if="studyMode === 'review' && reviewPlan.length" class="review-plan" aria-label="复习计划清单">
           <div class="review-plan-heading">
@@ -629,6 +958,89 @@ onUnmounted(() => {
   background: #f5f6f0;
 }
 
+.book-group {
+  margin-top: 9px;
+}
+
+.unit-menu .book-button {
+  box-sizing: border-box;
+  align-items: center;
+  min-height: 42px;
+  margin-top: 0;
+  padding: 8px 10px 8px 11px;
+  border: 1px solid #d8e1d5;
+  border-radius: 8px;
+  color: #2f4b38;
+  background: linear-gradient(135deg, #f4f8f1 0%, #edf3ea 100%);
+  box-shadow: 0 3px 10px rgba(47, 75, 56, .06);
+  font-size: 12px;
+  font-weight: 700;
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.unit-menu .book-button:hover,
+.unit-menu .book-button[aria-expanded='true'] {
+  border-color: #b9cdb8;
+  color: #234634;
+  background: linear-gradient(135deg, #edf5ea 0%, #e4eee2 100%);
+  box-shadow: 0 5px 14px rgba(47, 75, 56, .1);
+  transform: translateY(-1px);
+}
+
+.book-button>span {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+}
+
+.book-button i {
+  display: inline-grid;
+  flex: 0 0 18px;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  color: #628064;
+  background: #dfeade;
+  font-size: 16px;
+  font-style: normal;
+  line-height: 1;
+}
+
+.unit-menu .book-button small {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  border: 1px solid #d5dfd2;
+  border-radius: 999px;
+  color: #708176;
+  background: rgba(255, 255, 255, .58);
+  font: 500 10px/1.2 'DM Mono', monospace;
+  letter-spacing: .1px;
+}
+
+.book-units {
+  margin: 5px 0 0 9px;
+  padding: 3px 0 3px 12px;
+  border-left: 1px solid #d8e2d6;
+}
+
+.unit-menu .book-units button {
+  min-height: 32px;
+  margin-top: 2px;
+  padding: 6px 9px;
+  border-radius: 5px;
+  color: #657368;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.unit-menu .book-units button:hover,
+.unit-menu .book-units button.selected {
+  color: #234634;
+  background: #edf3ea;
+}
+
 .unit-menu small {
   color: #929c92;
   font: 11px 'DM Mono', monospace;
@@ -640,6 +1052,58 @@ onUnmounted(() => {
   border: 1px solid #d6ddd1;
   border-radius: 6px;
   background: #f5f6f0;
+}
+
+.debug-tools {
+  display: grid;
+  gap: 7px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed #c9d3c7;
+}
+
+.debug-tools span {
+  color: #9a7550;
+  font: 500 9px/1.3 'DM Mono', monospace;
+  letter-spacing: .7px;
+}
+
+.debug-tools button {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #d6b99a;
+  border-radius: 4px;
+  color: #8a5c36;
+  background: #faf4ec;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.debug-tools button:hover {
+  border-color: #be956e;
+  background: #f6eadc;
+}
+
+.daily-goal-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  color: #879188;
+  font-size: 10px;
+}
+
+.daily-goal-control select {
+  min-width: 58px;
+  padding: 3px 4px;
+  border: 1px solid #d0d9cc;
+  border-radius: 3px;
+  outline: 0;
+  color: #31553d;
+  background: #f8faf6;
+  font-size: 10px;
+  font-weight: 700;
 }
 
 .overview-label {
@@ -672,40 +1136,6 @@ onUnmounted(() => {
 .sidebar-stat b i {
   color: #89948b;
   font: 10px 'DM Mono', monospace;
-  font-style: normal;
-}
-
-.sidebar-stat label {
-  grid-column: 1 / -1;
-  margin-top: 4px;
-  color: #889288;
-  font-size: 10px;
-}
-
-.sidebar-stat select {
-  width: 35px;
-  padding: 0;
-  border: 0;
-  border-bottom: 1px solid #c6d0c4;
-  outline: 0;
-  color: #31553d;
-  background: transparent;
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.sidebar-stat button {
-  padding: 0;
-  border: 0;
-  color: #42674a;
-  background: transparent;
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.sidebar-stat em {
-  padding-left: 4px;
-  font-size: 13px;
   font-style: normal;
 }
 
@@ -1533,11 +1963,6 @@ onUnmounted(() => {
 
   .sidebar-stat:first-of-type {
     border-top: 0;
-  }
-
-  .sidebar-stat label,
-  .mini-progress {
-    display: block;
   }
 
   .mini-progress {
