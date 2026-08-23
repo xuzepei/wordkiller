@@ -12,6 +12,7 @@ type Word = {
   word: string
   phoneticUk?: string
   phoneticUs?: string
+  partOfSpeech?: string
   meaning: string
   difficulty?: number
   partsOfSpeech: PartOfSpeech[]
@@ -129,6 +130,8 @@ const todayQueueComplete = ref(false)
 const continuedReviewIds = ref<string[]>([])
 const yamlStatus = ref('正在读取词表…')
 const isSidebarOpen = ref(false)
+const dictationPickerOpen = ref(false)
+const selectedDictationUnit = ref('全部')
 const expandedBooks = ref<Record<string, boolean>>({})
 const reviewPlanDay = ref(toReviewDateKey(new Date()))
 const router = useRouter()
@@ -174,6 +177,7 @@ function parseYaml(input: string, source: VocabularySource): Word[] {
       phoneticUk: entry.ipa_uk,
       phoneticUs: entry.ipa_us,
       difficulty: entry.priority,
+      partOfSpeech: formatPartOfSpeech(partsOfSpeech),
       meaning: partsOfSpeech.flatMap((part) => part.senses.map((sense) => sense.zh)).filter(Boolean).join('；'),
       partsOfSpeech,
       phrases: (entry.phrases ?? []).filter((phrase) => phrase.text && phrase.zh).map((phrase) => ({ phrase: phrase.text!, meaning: phrase.zh!, example: phrase.example })),
@@ -183,6 +187,39 @@ function parseYaml(input: string, source: VocabularySource): Word[] {
       usageNotes: partsOfSpeech.flatMap((part) => part.notes ?? []),
     }
   })).filter((word) => word.word && word.partsOfSpeech.length)
+}
+
+function partOfSpeechAbbreviation(part: PartOfSpeech) {
+  const type = (part.type ?? '').toLowerCase().trim()
+  const abbreviations: Record<string, string> = {
+    noun: 'n.',
+    'proper noun': 'n.',
+    verb: 'v.',
+    'phrasal verb': 'phr. v.',
+    adjective: 'adj.',
+    adverb: 'adv.',
+    preposition: 'prep.',
+    pronoun: 'pron.',
+    conjunction: 'conj.',
+    determiner: 'det.',
+    interjection: 'interj.',
+    'modal verb': 'modal v.',
+    phrase: 'phr.',
+  }
+  if (abbreviations[type]) return abbreviations[type]
+  const label = (part.label ?? '').toLowerCase()
+  if (label.includes('noun')) return 'n.'
+  if (label.includes('verb')) return 'v.'
+  if (label.includes('adjective')) return 'adj.'
+  if (label.includes('adverb')) return 'adv.'
+  if (label.includes('preposition')) return 'prep.'
+  if (label.includes('pronoun')) return 'pron.'
+  if (label.includes('phrase')) return 'phr.'
+  return ''
+}
+
+function formatPartOfSpeech(parts: PartOfSpeech[]) {
+  return Array.from(new Set(parts.map(partOfSpeechAbbreviation).filter(Boolean))).join(' / ')
 }
 
 function isUncountableNoun(part: PartOfSpeech) {
@@ -289,6 +326,14 @@ function isNewWord(word: Word) {
     && !wordMemory.nextReview
 }
 
+function isDictationEligible(word: Word) {
+  return word.difficulty !== 1
+}
+
+function getDictationUnitCount(unitKey: string) {
+  return words.value.filter((word) => word.unitKey === unitKey && isDictationEligible(word)).length
+}
+
 function initializeTodayQueue() {
   const today = toReviewDateKey(new Date())
   const storedQueue = localStorage.getItem('wordkiller-today-queue')
@@ -370,8 +415,8 @@ function remember(word: Word) {
   }
   updateMemory(word.id, memoryPatch)
   if (isFinalWord && !query.value && (studyMode.value === 'today' || studyMode.value === 'review')) {
-    const noDictationWords = currentBatch.filter((item) => item.difficulty === 1)
-    const dictationWords = currentBatch.filter((item) => item.difficulty !== 1)
+    const noDictationWords = currentBatch.filter((item) => !isDictationEligible(item))
+    const dictationWords = currentBatch.filter(isDictationEligible)
     scheduleNoDictationWords(noDictationWords)
     if (studyMode.value === 'review') continuedReviewIds.value = []
     if (studyMode.value === 'today') {
@@ -385,6 +430,7 @@ function remember(word: Word) {
         id: item.id,
         word: item.word,
         meaning: item.meaning,
+        partOfSpeech: item.partOfSpeech,
         phoneticUk: item.phoneticUk,
         phoneticUs: item.phoneticUs,
       })),
@@ -483,6 +529,7 @@ const catalogBooks = computed<CatalogBook[]>(() => {
   }
   return Array.from(books.values())
 })
+const dictationUnitOptions = computed(() => catalogBooks.value.flatMap((book) => book.units))
 const filteredWords = computed(() => words.value.filter((word) => {
   const matchesUnit = selectedUnit.value === '全部' || word.unitKey === selectedUnit.value
   const needle = query.value.trim().toLowerCase()
@@ -522,16 +569,9 @@ const continuedReviewWords = computed(() => {
 })
 const reviewPlan = computed<ReviewPlanDay[]>(() => {
   reviewPlanDay.value
-  const days = new Map<string, Word[]>()
-  for (const word of scheduledWords.value) {
-    const nextReview = getMemory(word.id).nextReview
-    if (!nextReview) continue
-    const date = toReviewDateKey(new Date(nextReview))
-    const wordsForDay = days.get(date) ?? []
-    if (wordsForDay.length < dailyReviewLimit) wordsForDay.push(word)
-    days.set(date, wordsForDay)
-  }
-  return Array.from(days, ([date, words]) => ({ date, words })).sort((first, second) => first.date.localeCompare(second.date))
+  return dueWords.value.length
+    ? [{ date: reviewPlanDay.value, words: dueWords.value }]
+    : []
 })
 const activeWords = computed(() => {
   if (studyMode.value === 'favorites') return filteredFavoriteWords.value
@@ -609,6 +649,43 @@ function startToday() { studyMode.value = 'today'; selectedUnit.value = '全部'
 function openReview() { studyMode.value = 'review'; selectedUnit.value = '全部'; query.value = ''; continuedReviewIds.value = []; resetCard(); closeSidebar() }
 function openFavorites() { studyMode.value = 'favorites'; selectedUnit.value = '全部'; query.value = ''; resetCard(); closeSidebar() }
 function openLibrary() { studyMode.value = 'library'; selectedUnit.value = '全部'; query.value = ''; resetCard(); closeSidebar() }
+function openDictationPicker() {
+  selectedDictationUnit.value = dictationUnitOptions.value[0]?.key ?? '全部'
+  dictationPickerOpen.value = true
+  closeSidebar()
+}
+function closeDictationPicker() { dictationPickerOpen.value = false }
+function startCustomDictation(wordsToDictate: Word[]) {
+  const eligibleWords = wordsToDictate.filter(isDictationEligible)
+  if (!eligibleWords.length) return
+  localStorage.setItem('wordkiller-dictation-session', JSON.stringify({
+    mode: 'custom',
+    words: eligibleWords.map((word) => ({
+      id: word.id,
+      word: word.word,
+      meaning: word.meaning,
+      partOfSpeech: word.partOfSpeech,
+      phoneticUk: word.phoneticUk,
+      phoneticUs: word.phoneticUs,
+    })),
+  }))
+  closeDictationPicker()
+  router.push({ name: 'dictation' })
+}
+function startUnitDictation() {
+  const unitWords = words.value.filter((word) => word.unitKey === selectedDictationUnit.value && isDictationEligible(word))
+  startCustomDictation(unitWords)
+}
+function startRandomDictation() {
+  const shuffled = words.value.filter(isDictationEligible)
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1))
+    const currentWord = shuffled[index]!
+    shuffled[index] = shuffled[swapIndex]!
+    shuffled[swapIndex] = currentWord
+  }
+  startCustomDictation(shuffled.slice(0, 30))
+}
 function continueLearning() {
   todayQueueDate.value = toReviewDateKey(new Date())
   todayQueueIds.value = newWords.value.slice(0, dailyGoal.value).map((word) => word.id)
@@ -705,6 +782,7 @@ onUnmounted(() => {
         <button :class="{ active: studyMode === 'today' && !query }" @click="startToday"><span>▣</span> 今日学习</button>
         <button :class="{ active: studyMode === 'review' && !query }" @click="openReview"><span>◔</span> 复习计划 <b
             v-if="dueWords.length">{{ dueWords.length }}</b></button>
+        <button :class="{ active: dictationPickerOpen }" @click="openDictationPicker"><span>✎</span> 听写</button>
         <button :class="{ active: studyMode === 'favorites' && !query }" @click="openFavorites"><span>★</span>
           已收藏</button>
         <button :class="{ active: studyMode === 'library' && selectedUnit === '全部' && !query }"
@@ -742,6 +820,25 @@ onUnmounted(() => {
       </section>
       <!-- <div class="sidebar-foot"><span class="pulse"></span>{{ yamlStatus }}</div> -->
     </aside>
+
+    <div v-if="dictationPickerOpen" class="dictation-picker-backdrop" @click.self="closeDictationPicker">
+      <section class="dictation-picker" role="dialog" aria-modal="true" aria-labelledby="dictation-picker-title">
+        <div class="dictation-picker-heading">
+          <div><p class="eyebrow">DICTATION</p><h2 id="dictation-picker-title">选择听写内容</h2></div>
+          <button type="button" aria-label="关闭听写选择" @click="closeDictationPicker">×</button>
+        </div>
+        <p class="dictation-picker-description">按单元练习，或从全部词汇中随机抽取 30 个单词。</p>
+        <label class="dictation-unit-select">选择单元
+          <select v-model="selectedDictationUnit">
+            <option v-for="unit in dictationUnitOptions" :key="unit.key" :value="unit.key">{{ unit.title }}（{{ getDictationUnitCount(unit.key) }} 词）</option>
+          </select>
+        </label>
+        <div class="dictation-picker-actions">
+          <button type="button" :disabled="getDictationUnitCount(selectedDictationUnit) === 0" @click="startUnitDictation">开始本单元</button>
+          <button type="button" class="secondary" :disabled="!words.some(isDictationEligible)" @click="startRandomDictation">随机 30 个单词</button>
+        </div>
+      </section>
+    </div>
 
     <section class="content">
       <section class="study-area">
@@ -1168,6 +1265,119 @@ onUnmounted(() => {
   margin-right: 6px;
   border-radius: 50%;
   background: #76a66d;
+}
+
+.dictation-picker-backdrop {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(31, 47, 35, .28);
+}
+
+.dictation-picker {
+  width: min(430px, 100%);
+  padding: 26px 28px 28px;
+  border: 1px solid #d2ddd0;
+  border-radius: 10px;
+  background: #fbfcf8;
+  box-shadow: 0 18px 48px rgba(31, 49, 34, .2);
+}
+
+.dictation-picker-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dictation-picker-heading h2 {
+  margin: 6px 0 0;
+  color: #25362c;
+  font: 700 21px/1.25 'Noto Sans SC', sans-serif;
+}
+
+.dictation-picker-heading button {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  color: #647468;
+  background: #edf2ea;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.dictation-picker-description {
+  margin: 18px 0 20px;
+  color: #68766b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.dictation-unit-select {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  color: #526159;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dictation-unit-select select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 36px 0 12px;
+  border: 1px solid #cbd8c9;
+  border-radius: 5px;
+  color: #294735;
+  background: #fff;
+  font-size: 14px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.dictation-unit-select::after {
+  content: '';
+  position: absolute;
+  right: 15px;
+  bottom: 17px;
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid #5d7462;
+  border-bottom: 1.5px solid #5d7462;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.dictation-picker-actions {
+  display: grid;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.dictation-picker-actions button {
+  min-height: 42px;
+  padding: 9px 14px;
+  border: 1px solid #426e4a;
+  border-radius: 5px;
+  color: #fff;
+  background: #426e4a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.dictation-picker-actions button.secondary {
+  color: #426e4a;
+  background: #f1f6ee;
+}
+
+.dictation-picker-actions button:disabled {
+  cursor: not-allowed;
+  opacity: .48;
 }
 
 .content {
