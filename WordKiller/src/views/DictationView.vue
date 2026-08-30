@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref, type ComponentPublicInstance } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 type DictationWord = { id: string; word: string; meaning?: string; partOfSpeech?: string; phoneticUk?: string; phoneticUs?: string }
@@ -29,7 +29,8 @@ const session = ref<DictationSession | null>(storedSession ? JSON.parse(storedSe
 const currentIndex = ref(0)
 const answerLetters = ref<string[]>([])
 const errorIndexes = ref<number[]>([])
-const letterInputs = ref<HTMLElement[]>([])
+const keyboardInput = ref<HTMLTextAreaElement | null>(null)
+const activeLetterIndex = ref(0)
 const hasQueuedRetry = ref(false)
 const hintLevel = ref(0)
 const isCompleted = ref(false)
@@ -51,23 +52,22 @@ const dictationPrompt = computed(() => {
 function resetAnswer() {
   answerLetters.value = letterSlots.value.map(() => '')
   errorIndexes.value = []
-  letterInputs.value = []
+  activeLetterIndex.value = 0
+  if (keyboardInput.value) keyboardInput.value.value = ''
   hasQueuedRetry.value = false
   hintLevel.value = 0
 }
 
-function setLetterInput(element: Element | ComponentPublicInstance | null, index: number) {
-  if (element instanceof HTMLElement) letterInputs.value[index] = element
-}
-
-function placeCaretAtEnd(element: HTMLElement) {
-  const selection = window.getSelection()
-  if (!selection) return
-  const range = document.createRange()
-  range.selectNodeContents(element)
-  range.collapse(false)
-  selection.removeAllRanges()
-  selection.addRange(range)
+function focusKeyboard(index = activeLetterIndex.value) {
+  activeLetterIndex.value = Math.max(0, Math.min(index, letterSlots.value.length - 1))
+  const focus = () => {
+    if (!keyboardInput.value) return
+    keyboardInput.value.value = ''
+    keyboardInput.value.focus({ preventScroll: true })
+  }
+  // Keep the first focus synchronous so iOS treats a letter-cell tap as a user gesture.
+  focus()
+  nextTick(() => window.requestAnimationFrame(focus))
 }
 
 function playPronunciation(word?: string) {
@@ -90,31 +90,44 @@ function scheduleCurrentPronunciation(delay = 0) {
   }, delay)
 }
 
-function restartAnswer() {
-  if (!errorIndexes.value.length) return
-  answerLetters.value = letterSlots.value.map(() => '')
-  errorIndexes.value = []
-  nextTick(() => letterInputs.value[0]?.focus())
+function selectLetter(index: number) {
+  if (errorIndexes.value.length) {
+    answerLetters.value = letterSlots.value.map(() => '')
+    errorIndexes.value = []
+    focusKeyboard(0)
+    return
+  }
+  focusKeyboard(index)
 }
 
-function handleLetterKeydown(index: number, event: KeyboardEvent) {
-  if (!errorIndexes.value.length || !/^[a-z]$/i.test(event.key)) return
+function insertLetters(input: string) {
+  const letters = Array.from(input.replace(/[^a-z]/gi, ''))
+  if (!letters.length) return
 
-  event.preventDefault()
-  const letter = event.key
-  answerLetters.value = letterSlots.value.map((_, slotIndex) => slotIndex === 0 ? letter : '')
-  errorIndexes.value = []
-  nextTick(() => {
-    const firstLetter = letterInputs.value[0]
-    if (!firstLetter) return
-    firstLetter.textContent = letter
-    if (letterSlots.value.length > 1) {
-      letterInputs.value[1]?.focus()
-    } else {
-      firstLetter.focus()
-      placeCaretAtEnd(firstLetter)
-    }
+  const startIndex = errorIndexes.value.length ? 0 : activeLetterIndex.value
+  const updated = errorIndexes.value.length ? letterSlots.value.map(() => '') : [...answerLetters.value]
+  letters.slice(0, letterSlots.value.length - startIndex).forEach((letter, offset) => {
+    updated[startIndex + offset] = letter
   })
+  answerLetters.value = updated
+  errorIndexes.value = []
+
+  activeLetterIndex.value = Math.min(startIndex + letters.length, letterSlots.value.length - 1)
+}
+
+function deleteLetter() {
+  const updated = [...answerLetters.value]
+  const targetIndex = updated[activeLetterIndex.value]
+    ? activeLetterIndex.value
+    : Math.max(0, activeLetterIndex.value - 1)
+  updated[targetIndex] = ''
+  answerLetters.value = updated
+  errorIndexes.value = errorIndexes.value.filter((item) => item !== targetIndex)
+  activeLetterIndex.value = targetIndex
+}
+
+function handleKeyboardBeforeInput(event: InputEvent) {
+  if (event.inputType === 'deleteContentBackward') event.preventDefault()
 }
 
 function showHint() {
@@ -126,63 +139,21 @@ function showHint() {
   }
 }
 
-function updateLetter(index: number, event: Event) {
-  const letterBox = event.currentTarget as HTMLElement
-  const letter = (letterBox.textContent ?? '').replace(/[^a-z]/gi, '').slice(-1)
-
-  if (errorIndexes.value.length && letter) {
-    answerLetters.value = letterSlots.value.map((_, slotIndex) => slotIndex === 0 ? letter : '')
-    errorIndexes.value = []
-    nextTick(() => {
-      const firstLetter = letterInputs.value[0]
-      if (!firstLetter) return
-      firstLetter.textContent = letter
-      if (letterSlots.value.length > 1) {
-        letterInputs.value[1]?.focus()
-      } else {
-        firstLetter.focus()
-        placeCaretAtEnd(firstLetter)
-      }
-    })
-    return
-  }
-
-  letterBox.textContent = letter
-  answerLetters.value[index] = letter
-  errorIndexes.value = errorIndexes.value.filter((item) => item !== index)
-  if (letter && index < letterSlots.value.length - 1) {
-    nextTick(() => letterInputs.value[index + 1]?.focus())
-  } else {
-    nextTick(() => placeCaretAtEnd(letterBox))
-  }
+function handleKeyboardInput(event: Event) {
+  const input = event.currentTarget as HTMLTextAreaElement
+  const value = input.value
+  input.value = ''
+  const letters = value.replace(/[^a-z]/gi, '')
+  // iOS may report the previous buffer together with the newly typed character.
+  // A physical key press should always advance by exactly one letter.
+  if (letters) insertLetters(letters.slice(-1))
 }
 
-function handleBackspace(index: number, event: KeyboardEvent) {
-  event.preventDefault()
-  const updated = [...answerLetters.value]
-  const targetIndex = updated[index] ? index : Math.max(0, index - 1)
-  updated[targetIndex] = ''
-  answerLetters.value = updated
-  errorIndexes.value = errorIndexes.value.filter((item) => item !== targetIndex)
-
-  nextTick(() => {
-    const targetLetter = letterInputs.value[targetIndex]
-    targetLetter?.focus()
-    if (targetLetter) placeCaretAtEnd(targetLetter)
-  })
-}
-
-function fillPastedLetters(index: number, event: ClipboardEvent) {
+function fillPastedLetters(event: ClipboardEvent) {
   const letters = event.clipboardData?.getData('text').replace(/[^a-z]/gi, '')
   if (!letters) return
   event.preventDefault()
-  const startIndex = errorIndexes.value.length ? 0 : index
-  const updated = errorIndexes.value.length ? letterSlots.value.map(() => '') : [...answerLetters.value]
-  Array.from(letters).slice(0, letterSlots.value.length - startIndex).forEach((letter, offset) => { updated[startIndex + offset] = letter })
-  answerLetters.value = updated
-  errorIndexes.value = []
-  const nextIndex = Math.min(startIndex + letters.length, letterSlots.value.length - 1)
-  nextTick(() => letterInputs.value[nextIndex]?.focus())
+  insertLetters(letters)
 }
 
 function playFailureTone() {
@@ -369,7 +340,7 @@ function nextQuestion() {
   currentIndex.value += 1
   resetAnswer()
   nextTick(() => {
-    letterInputs.value[0]?.focus()
+    focusKeyboard(0)
     scheduleCurrentPronunciation(420)
   })
 }
@@ -377,7 +348,7 @@ function nextQuestion() {
 resetAnswer()
 
 onMounted(() => nextTick(() => {
-  letterInputs.value[0]?.focus()
+  focusKeyboard(0)
   scheduleCurrentPronunciation(250)
 }))
 
@@ -408,19 +379,22 @@ onUnmounted(() => {
         dictationPrompt }}</p>
       <button class="hint-button" type="button" @click="showHint">提示</button>
       <div class="letter-answer" :aria-label="`拼写 ${currentWord.word}`">
+        <textarea ref="keyboardInput" class="dictation-keyboard-input" rows="1" lang="en"
+          autocapitalize="none" autocorrect="off" autocomplete="off" inputmode="text" enterkeyhint="next"
+          spellcheck="false" aria-label="输入英文拼写" @beforeinput="handleKeyboardBeforeInput"
+          @input="handleKeyboardInput" @keydown.backspace.prevent="deleteLetter" @keydown.enter.prevent="nextQuestion"
+          @paste="fillPastedLetters"></textarea>
         <template v-for="(part, wordIndex) in wordParts" :key="`${wordIndex}-${part}`">
           <span v-if="/[a-z]/i.test(part)" class="letter-box"
-            :ref="(element) => setLetterInput(element, letterSlots.findIndex((slot) => slot.index === wordIndex))"
-            :class="{ error: errorIndexes.includes(letterSlots.findIndex((slot) => slot.index === wordIndex)) }"
+            :class="{
+              active: activeLetterIndex === letterSlots.findIndex((slot) => slot.index === wordIndex),
+              error: errorIndexes.includes(letterSlots.findIndex((slot) => slot.index === wordIndex)),
+              'has-letter': Boolean(answerLetters[letterSlots.findIndex((slot) => slot.index === wordIndex)]),
+            }"
             :aria-invalid="errorIndexes.includes(letterSlots.findIndex((slot) => slot.index === wordIndex))"
-            contenteditable="true" autocapitalize="none" inputmode="text" spellcheck="false" role="textbox"
-            aria-label="输入一个字母" @click="restartAnswer" @focus="placeCaretAtEnd($event.currentTarget as HTMLElement)"
-            @keydown="handleLetterKeydown(letterSlots.findIndex((slot) => slot.index === wordIndex), $event)"
-            @input="updateLetter(letterSlots.findIndex((slot) => slot.index === wordIndex), $event)"
-            @keydown.backspace="handleBackspace(letterSlots.findIndex((slot) => slot.index === wordIndex), $event)"
-            @keydown.enter.prevent="nextQuestion"
-            @paste="fillPastedLetters(letterSlots.findIndex((slot) => slot.index === wordIndex), $event)">{{
-              answerLetters[letterSlots.findIndex((slot) => slot.index === wordIndex)] }}</span>
+            aria-hidden="true" @click="selectLetter(letterSlots.findIndex((slot) => slot.index === wordIndex))"><span
+              class="letter-value">{{
+                answerLetters[letterSlots.findIndex((slot) => slot.index === wordIndex)] }}</span></span>
           <span v-else class="word-separator" aria-hidden="true">{{ part }}</span>
         </template>
       </div>
@@ -589,6 +563,7 @@ onUnmounted(() => {
 }
 
 .letter-answer {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -597,9 +572,31 @@ onUnmounted(() => {
   margin-top: 24px;
 }
 
+.dictation-keyboard-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  opacity: 0;
+  color: transparent;
+  background: transparent;
+  caret-color: transparent;
+  font-size: 16px;
+  resize: none;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: auto;
+}
+
 .letter-box {
   box-sizing: border-box;
-  display: inline-block;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
   width: 48px;
   height: 48px;
   padding: 0;
@@ -609,35 +606,47 @@ onUnmounted(() => {
   border-bottom: 2px solid #9daf9c !important;
   border-left: 0 solid clear !important;
   border-radius: 0;
-  outline: 0 solid clear !important;
-  -webkit-focus-ring-color: transparent;
   color: #203528;
-  caret-color: #000;
   background: transparent;
   font-size: 24px;
   font-weight: 600;
   line-height: 46px;
   text-align: center;
   white-space: nowrap;
-  appearance: none;
-  -webkit-appearance: none;
+  cursor: text;
   -webkit-tap-highlight-color: transparent;
-  -webkit-user-modify: read-write-plaintext-only;
 }
 
-.letter-box:focus,
-.letter-box:focus-visible,
-.letter-box:active {
-  border-top: 0 !important;
-  border-right: 0 solid clear !important;
-  border-left: 0 solid clear !important;
-  outline: 0 !important;
-  -webkit-focus-ring-color: transparent;
+.letter-value {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.letter-box:focus {
+.letter-box.active {
   border-bottom-color: #527c56 !important;
   box-shadow: 0 2px 0 clear;
+}
+
+.letter-box.active::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 7px;
+  left: 50%;
+  width: 2px;
+  background: #000;
+  animation: dictation-caret 1s steps(1) infinite;
+  pointer-events: none;
+}
+
+.letter-box.active.has-letter::after {
+  left: calc(50% + 10px);
+}
+
+@keyframes dictation-caret {
+  0%, 48% { opacity: 1; }
+  49%, 100% { opacity: 0; }
 }
 
 .letter-box.error {
