@@ -4,7 +4,6 @@ import { useRouter } from 'vue-router'
 
 type DictationWord = { id: string; word: string; meaning?: string; partOfSpeech?: string; phoneticUk?: string; phoneticUs?: string }
 type DictationSession = { mode: 'today' | 'review' | 'custom'; words: DictationWord[] }
-type LetterSlot = { index: number; letter: string }
 type StoredMemory = {
   count?: number
   reviewCount?: number
@@ -27,10 +26,9 @@ const router = useRouter()
 const storedSession = localStorage.getItem('wordkiller-dictation-session')
 const session = ref<DictationSession | null>(storedSession ? JSON.parse(storedSession) : null)
 const currentIndex = ref(0)
-const answerLetters = ref<string[]>([])
-const errorIndexes = ref<number[]>([])
-const keyboardInput = ref<HTMLTextAreaElement | null>(null)
-const activeLetterIndex = ref(0)
+const answerText = ref('')
+const answerInput = ref<HTMLTextAreaElement | null>(null)
+const hasAnswerError = ref(false)
 const hasQueuedRetry = ref(false)
 const hintLevel = ref(0)
 const isCompleted = ref(false)
@@ -39,10 +37,6 @@ let pronunciationTimer: number | undefined
 
 const currentWord = computed(() => session.value?.words[currentIndex.value] ?? null)
 const isLastWord = computed(() => !session.value || currentIndex.value === session.value.words.length - 1)
-const letterSlots = computed<LetterSlot[]>(() => Array.from(currentWord.value?.word ?? '').flatMap((letter, index) => (
-  /[a-z]/i.test(letter) ? [{ index, letter }] : []
-)))
-const wordParts = computed(() => Array.from(currentWord.value?.word ?? ''))
 const dictationPrompt = computed(() => {
   if (hintLevel.value === 1) return currentWord.value?.phoneticUk || currentWord.value?.phoneticUs || '暂无音标'
   if (hintLevel.value === 2) return currentWord.value?.word ?? ''
@@ -50,24 +44,14 @@ const dictationPrompt = computed(() => {
 })
 
 function resetAnswer() {
-  answerLetters.value = letterSlots.value.map(() => '')
-  errorIndexes.value = []
-  activeLetterIndex.value = 0
-  if (keyboardInput.value) keyboardInput.value.value = ''
+  answerText.value = ''
+  hasAnswerError.value = false
   hasQueuedRetry.value = false
   hintLevel.value = 0
 }
 
-function focusKeyboard(index = activeLetterIndex.value) {
-  activeLetterIndex.value = Math.max(0, Math.min(index, letterSlots.value.length - 1))
-  const focus = () => {
-    if (!keyboardInput.value) return
-    keyboardInput.value.value = ''
-    keyboardInput.value.focus({ preventScroll: true })
-  }
-  // Keep the first focus synchronous so iOS treats a letter-cell tap as a user gesture.
-  focus()
-  nextTick(() => window.requestAnimationFrame(focus))
+function focusAnswer() {
+  nextTick(() => answerInput.value?.focus({ preventScroll: true }))
 }
 
 function playPronunciation(word?: string) {
@@ -90,44 +74,10 @@ function scheduleCurrentPronunciation(delay = 0) {
   }, delay)
 }
 
-function selectLetter(index: number) {
-  if (errorIndexes.value.length) {
-    answerLetters.value = letterSlots.value.map(() => '')
-    errorIndexes.value = []
-    focusKeyboard(0)
-    return
-  }
-  focusKeyboard(index)
-}
-
-function insertLetters(input: string) {
-  const letters = Array.from(input.replace(/[^a-z]/gi, ''))
-  if (!letters.length) return
-
-  const startIndex = errorIndexes.value.length ? 0 : activeLetterIndex.value
-  const updated = errorIndexes.value.length ? letterSlots.value.map(() => '') : [...answerLetters.value]
-  letters.slice(0, letterSlots.value.length - startIndex).forEach((letter, offset) => {
-    updated[startIndex + offset] = letter
-  })
-  answerLetters.value = updated
-  errorIndexes.value = []
-
-  activeLetterIndex.value = Math.min(startIndex + letters.length, letterSlots.value.length - 1)
-}
-
-function deleteLetter() {
-  const updated = [...answerLetters.value]
-  const targetIndex = updated[activeLetterIndex.value]
-    ? activeLetterIndex.value
-    : Math.max(0, activeLetterIndex.value - 1)
-  updated[targetIndex] = ''
-  answerLetters.value = updated
-  errorIndexes.value = errorIndexes.value.filter((item) => item !== targetIndex)
-  activeLetterIndex.value = targetIndex
-}
-
-function handleKeyboardBeforeInput(event: InputEvent) {
-  if (event.inputType === 'deleteContentBackward') event.preventDefault()
+function restartAnswer() {
+  if (!hasAnswerError.value) return
+  answerText.value = ''
+  hasAnswerError.value = false
 }
 
 function showHint() {
@@ -139,21 +89,27 @@ function showHint() {
   }
 }
 
-function handleKeyboardInput(event: Event) {
+function handleAnswerInput(event: Event) {
   const input = event.currentTarget as HTMLTextAreaElement
-  const value = input.value
-  input.value = ''
-  const letters = value.replace(/[^a-z]/gi, '')
-  // iOS may report the previous buffer together with the newly typed character.
-  // A physical key press should always advance by exactly one letter.
-  if (letters) insertLetters(letters.slice(-1))
+  if (hasAnswerError.value) {
+    answerText.value = input.value.slice(-1)
+    input.value = answerText.value
+    hasAnswerError.value = false
+  }
 }
 
-function fillPastedLetters(event: ClipboardEvent) {
-  const letters = event.clipboardData?.getData('text').replace(/[^a-z]/gi, '')
-  if (!letters) return
+function handleAnswerBeforeInput(event: InputEvent) {
+  if (!hasAnswerError.value || event.inputType !== 'deleteContentBackward') return
   event.preventDefault()
-  insertLetters(letters)
+  answerText.value = ''
+  hasAnswerError.value = false
+}
+
+function handleAnswerBackspace(event: KeyboardEvent) {
+  if (!hasAnswerError.value) return
+  event.preventDefault()
+  answerText.value = ''
+  hasAnswerError.value = false
 }
 
 function playFailureTone() {
@@ -322,9 +278,8 @@ function finishDictation() {
 }
 
 function nextQuestion() {
-  const incorrect = letterSlots.value.flatMap((slot, index) => answerLetters.value[index] === slot.letter ? [] : [index])
-  if (incorrect.length) {
-    errorIndexes.value = incorrect
+  if (answerText.value !== currentWord.value?.word) {
+    hasAnswerError.value = true
     recordDictationAttempt(false)
     queueCurrentWordForRetry()
     playFailureTone()
@@ -340,7 +295,7 @@ function nextQuestion() {
   currentIndex.value += 1
   resetAnswer()
   nextTick(() => {
-    focusKeyboard(0)
+    focusAnswer()
     scheduleCurrentPronunciation(420)
   })
 }
@@ -348,7 +303,7 @@ function nextQuestion() {
 resetAnswer()
 
 onMounted(() => nextTick(() => {
-  focusKeyboard(0)
+  focusAnswer()
   scheduleCurrentPronunciation(250)
 }))
 
@@ -378,27 +333,13 @@ onUnmounted(() => {
       <p class="dictation-prompt" :class="{ 'phonetic-hint': hintLevel === 1, 'spelling-hint': hintLevel === 2 }">{{
         dictationPrompt }}</p>
       <button class="hint-button" type="button" @click="showHint">提示</button>
-      <div class="letter-answer" :aria-label="`拼写 ${currentWord.word}`">
-        <textarea ref="keyboardInput" class="dictation-keyboard-input" rows="1" lang="en"
-          autocapitalize="none" autocorrect="off" autocomplete="off" inputmode="text" enterkeyhint="next"
-          spellcheck="false" aria-label="输入英文拼写" @beforeinput="handleKeyboardBeforeInput"
-          @input="handleKeyboardInput" @keydown.backspace.prevent="deleteLetter" @keydown.enter.prevent="nextQuestion"
-          @paste="fillPastedLetters"></textarea>
-        <template v-for="(part, wordIndex) in wordParts" :key="`${wordIndex}-${part}`">
-          <span v-if="/[a-z]/i.test(part)" class="letter-box"
-            :class="{
-              active: activeLetterIndex === letterSlots.findIndex((slot) => slot.index === wordIndex),
-              error: errorIndexes.includes(letterSlots.findIndex((slot) => slot.index === wordIndex)),
-              'has-letter': Boolean(answerLetters[letterSlots.findIndex((slot) => slot.index === wordIndex)]),
-            }"
-            :aria-invalid="errorIndexes.includes(letterSlots.findIndex((slot) => slot.index === wordIndex))"
-            aria-hidden="true" @click="selectLetter(letterSlots.findIndex((slot) => slot.index === wordIndex))"><span
-              class="letter-value">{{
-                answerLetters[letterSlots.findIndex((slot) => slot.index === wordIndex)] }}</span></span>
-          <span v-else class="word-separator" aria-hidden="true">{{ part }}</span>
-        </template>
-      </div>
-      <p v-if="errorIndexes.length" class="feedback">本词会在本轮末位再次出现，点击任意字母格从头重新拼写。</p>
+      <textarea ref="answerInput" v-model="answerText" class="word-answer-input" rows="1" lang="en"
+        name="dictation-answer" autocapitalize="none" autocorrect="off" autocomplete="off" inputmode="text"
+        enterkeyhint="next" spellcheck="false" :aria-invalid="hasAnswerError" aria-label="输入完整英文单词"
+        :class="{ error: hasAnswerError }" @click="restartAnswer" @beforeinput="handleAnswerBeforeInput"
+        @input="handleAnswerInput" @keydown.backspace="handleAnswerBackspace"
+        @keydown.enter.prevent="nextQuestion"></textarea>
+      <p v-if="hasAnswerError" class="feedback">拼写不正确，请点击输入框后重新拼写完整单词。</p>
       <div class="dictation-actions"><button @click="nextQuestion">{{ isLastWord ? '完成听写' : '下一题 →' }}</button></div>
     </section>
     <section v-else class="empty-session">
@@ -562,105 +503,37 @@ onUnmounted(() => {
   background: #edf3e9;
 }
 
-.letter-answer {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-end;
-  gap: 7px;
-  margin-top: 24px;
-}
-
-.dictation-keyboard-input {
-  position: absolute;
-  inset: 0;
+.word-answer-input {
+  display: block;
   width: 100%;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  outline: 0;
-  opacity: 0;
-  color: transparent;
-  background: transparent;
-  caret-color: transparent;
-  font-size: 16px;
-  resize: none;
-  overflow: hidden;
-  z-index: 0;
-  pointer-events: auto;
-}
-
-.letter-box {
+  min-height: 58px;
+  margin: 24px auto 0;
+  padding: 10px 14px;
   box-sizing: border-box;
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 0 !important;
-  border-top: 0 !important;
-  border-right: 0 solid clear !important;
-  border-bottom: 2px solid #9daf9c !important;
-  border-left: 0 solid clear !important;
+  border: 0;
+  border-bottom: 2px solid #9daf9c;
   border-radius: 0;
+  outline: 0;
   color: #203528;
   background: transparent;
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 46px;
+  font: 600 26px/1.4 'DM Mono', 'SFMono-Regular', monospace;
+  letter-spacing: .04em;
   text-align: center;
-  white-space: nowrap;
-  cursor: text;
-  -webkit-tap-highlight-color: transparent;
+  resize: none;
+  overflow: hidden;
+  -webkit-appearance: none;
 }
 
-.letter-value {
-  pointer-events: none;
-  user-select: none;
-  -webkit-user-select: none;
+.word-answer-input:focus {
+  border-bottom-color: #527c56;
+  box-shadow: 0 2px 0 #527c56;
 }
 
-.letter-box.active {
-  border-bottom-color: #527c56 !important;
-  box-shadow: 0 2px 0 clear;
-}
-
-.letter-box.active::after {
-  content: '';
-  position: absolute;
-  top: 8px;
-  bottom: 7px;
-  left: 50%;
-  width: 2px;
-  background: #000;
-  animation: dictation-caret 1s steps(1) infinite;
-  pointer-events: none;
-}
-
-.letter-box.active.has-letter::after {
-  left: calc(50% + 10px);
-}
-
-@keyframes dictation-caret {
-  0%, 48% { opacity: 1; }
-  49%, 100% { opacity: 0; }
-}
-
-.letter-box.error {
-  border-bottom-color: #c9554c !important;
+.word-answer-input.error {
+  border-bottom-color: #c9554c;
   color: #b54038;
   background: #fff1ef;
   box-shadow: 0 2px 0 #c9554c;
-}
-
-.word-separator {
-  width: 10px;
-  color: #718173;
-  font-size: 18px;
-  line-height: 48px;
 }
 
 .feedback {
@@ -707,19 +580,5 @@ onUnmounted(() => {
     font-size: 23px;
   }
 
-  .letter-answer {
-    gap: 5px;
-  }
-
-  .letter-box {
-    width: 34px;
-    height: 44px;
-    font-size: 22px;
-    line-height: 42px;
-  }
-
-  .word-separator {
-    line-height: 44px;
-  }
 }
 </style>
