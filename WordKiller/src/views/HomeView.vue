@@ -438,8 +438,7 @@ function remember(word: Word) {
     router.push({ name: 'dictation' })
     return
   }
-  // Today's new-word list removes the completed word, so keep the same index.
-  if (!(studyMode.value === 'today' && !query.value)) nextWord()
+  nextWord()
 }
 
 function toggleMastered(id: string) {
@@ -550,8 +549,9 @@ const todayBatchWords = computed(() => {
 })
 const todayWords = computed(() => {
   if (todayQueueComplete.value) return []
+  const today = toReviewDateKey(new Date())
   return todayBatchWords.value
-    .filter(isNewWord)
+    .filter((word) => isNewWord(word) || getMemory(word.id).lastStudyDate === today)
 })
 const masteredCount = computed(() => words.value.filter((word) => getMemory(word.id).mastered).length)
 const scheduledWords = computed(() => words.value
@@ -1589,8 +1589,8 @@ onUnmounted(() => {
 .detail-line,
 .family-section p {
   margin: 0;
-  color: #1e2b22;
-  font-size: 14px;
+  color: black;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.65;
 }
@@ -1602,7 +1602,16 @@ onUnmounted(() => {
   min-width: 0;
   margin-right: 7px;
   color: #254737;
-  font-size: 14px;
+  font-size: 15px;
+
+}
+
+.definition-line>b {
+  color: black;
+  padding: 1px 6px;
+  border: 1px solid #d9e0d6;
+  border-radius: 3px;
+  background: #9495952b;
 }
 
 .definition-line span {
@@ -1624,16 +1633,18 @@ onUnmounted(() => {
 .example p {
   position: relative;
   margin: 0;
-  color: #314137;
-  font-size: 14px;
+  color: black;
+  font-size: 15px;
+  font-weight: 500;
   line-height: 1.7;
 }
 
 .example p::before {
   content: '•';
   position: absolute;
-  left: -13px;
-  color: #6e946c;
+  left: -16px;
+  color: black;
+  font-weight: 700;
 }
 
 .example p b {
@@ -1680,12 +1691,13 @@ onUnmounted(() => {
 
 .phrases li {
   padding-left: 0;
-  color: #2b3b30;
+  color: black;
 }
 
 .phrases li::marker {
-  color: gray;
+  color: black;
   font-size: 13px;
+  font-weight: 700;
 }
 
 .phrases li>div {
@@ -1700,10 +1712,10 @@ onUnmounted(() => {
 .phrases code,
 .family-section code {
   padding: 1px 6px;
-  border: 1px solid #d9e0d6;
+  border: 1px solid rgba(251, 251, 116, 0.513);
   border-radius: 3px;
   color: black;
-  background: #f3f6ef;
+  background: rgba(251, 251, 116, 0.513);
   font-size: 16px;
 }
 
@@ -1716,15 +1728,17 @@ onUnmounted(() => {
   position: relative;
   margin: 11px 0 0;
   padding-left: 10px;
-  color: #45554a;
-  font-size: 14px;
+  color: black;
+  font-size: 15px;
+  font-weight: 500;
 }
 
 .phrases p::before {
   content: '•';
   position: absolute;
-  left: -2px;
-  color: #6e946c;
+  left: -10px;
+  color: black;
+  font-weight: 700;
 }
 
 .family-section {
