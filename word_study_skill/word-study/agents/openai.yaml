@@ -1,0 +1,4 @@
+interface:
+  display_name: "Word Study"
+  short_description: "Analyze vocabulary with British English details"
+  default_prompt: "Use $word-study to create a print-friendly study document with British pronunciation, school-level phrases, and exam-ready bilingual examples."

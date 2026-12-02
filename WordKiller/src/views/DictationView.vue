@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import {
+  distributePastedTextToBlanks,
+  normalizeDictationText,
+  parseDictationSpec,
+  sanitizeTypingValue,
+} from '@/utils/dictation'
 
 type DictationWord = { id: string; word: string; meaning?: string; partOfSpeech?: string; phoneticUk?: string; phoneticUs?: string }
 type DictationSession = { mode: 'today' | 'review' | 'custom'; words: DictationWord[] }
@@ -28,30 +34,54 @@ const session = ref<DictationSession | null>(storedSession ? JSON.parse(storedSe
 const currentIndex = ref(0)
 const answerText = ref('')
 const answerInput = ref<HTMLTextAreaElement | null>(null)
+const blankAnswers = ref<string[]>([])
+const blankErrors = ref<boolean[]>([])
+const blankInputs = ref<Array<HTMLInputElement | null>>([])
 const hasAnswerError = ref(false)
 const hasQueuedRetry = ref(false)
 const hintLevel = ref(0)
 const isCompleted = ref(false)
 const completedQuestionCount = ref(0)
+const skippedQuestionCount = ref(0)
 let pronunciationTimer: number | undefined
 
 const currentWord = computed(() => session.value?.words[currentIndex.value] ?? null)
+const dictationSpec = computed(() => (currentWord.value ? parseDictationSpec(currentWord.value.word) : null))
 const isLastWord = computed(() => !session.value || currentIndex.value === session.value.words.length - 1)
 const dictationPrompt = computed(() => {
   if (hintLevel.value === 1) return currentWord.value?.phoneticUk || currentWord.value?.phoneticUs || '暂无音标'
   if (hintLevel.value === 2) return currentWord.value?.word ?? ''
+  if (dictationSpec.value?.mode === 'cloze') return '请补全短语中的关键单词（占位词无需填写）'
   return '根据中文释义拼写英文单词'
 })
 
+function setBlankInputRef(el: unknown, index: number) {
+  blankInputs.value[index] = el instanceof HTMLInputElement ? el : null
+}
+
 function resetAnswer() {
   answerText.value = ''
+  const blankCount = dictationSpec.value?.mode === 'cloze' ? dictationSpec.value.blanks.length : 0
+  blankAnswers.value = Array.from({ length: blankCount }, () => '')
+  blankErrors.value = Array.from({ length: blankCount }, () => false)
+  blankInputs.value = []
   hasAnswerError.value = false
   hasQueuedRetry.value = false
   hintLevel.value = 0
 }
 
+function focusBlank(index: number) {
+  nextTick(() => blankInputs.value[index]?.focus({ preventScroll: true }))
+}
+
 function focusAnswer() {
-  nextTick(() => answerInput.value?.focus({ preventScroll: true }))
+  nextTick(() => {
+    if (dictationSpec.value?.mode === 'cloze') {
+      blankInputs.value[0]?.focus({ preventScroll: true })
+    } else {
+      answerInput.value?.focus({ preventScroll: true })
+    }
+  })
 }
 
 function playPronunciation(word?: string) {
@@ -70,7 +100,7 @@ function scheduleCurrentPronunciation(delay = 0) {
   if (pronunciationTimer) window.clearTimeout(pronunciationTimer)
   pronunciationTimer = window.setTimeout(() => {
     pronunciationTimer = undefined
-    playPronunciation(currentWord.value?.word)
+    playPronunciation(dictationSpec.value?.speechText ?? currentWord.value?.word)
   }, delay)
 }
 
@@ -78,6 +108,13 @@ function restartAnswer() {
   if (!hasAnswerError.value) return
   answerText.value = ''
   hasAnswerError.value = false
+}
+
+function restartBlankAnswer(index: number) {
+  if (!blankErrors.value[index]) return
+  blankAnswers.value[index] = ''
+  blankErrors.value[index] = false
+  hasAnswerError.value = blankErrors.value.some(Boolean)
 }
 
 function showHint() {
@@ -91,10 +128,109 @@ function showHint() {
 
 function handleAnswerInput(event: Event) {
   const input = event.currentTarget as HTMLTextAreaElement
+  const inputEvent = event as InputEvent
   if (hasAnswerError.value) {
-    answerText.value = input.value.slice(-1)
-    input.value = answerText.value
+    const nextValue = inputEvent.isComposing ? input.value.slice(-1) : sanitizeTypingValue(input.value.slice(-1))
+    answerText.value = nextValue
+    input.value = nextValue
     hasAnswerError.value = false
+    return
+  }
+  if (inputEvent.isComposing) return
+  const sanitized = sanitizeTypingValue(input.value)
+  if (sanitized !== input.value) {
+    answerText.value = sanitized
+    input.value = sanitized
+  }
+}
+
+function handleAnswerCompositionEnd(event: CompositionEvent) {
+  const input = event.currentTarget as HTMLTextAreaElement
+  const sanitized = sanitizeTypingValue(input.value)
+  if (sanitized !== input.value) {
+    answerText.value = sanitized
+    input.value = sanitized
+  }
+}
+
+function applyBlankValue(index: number, rawValue: string) {
+  const spec = dictationSpec.value
+  if (spec?.mode !== 'cloze') return
+
+  const distributed = index === 0 ? distributePastedTextToBlanks(rawValue, spec.blanks) : null
+  if (distributed) {
+    blankAnswers.value = distributed
+    blankErrors.value = distributed.map(() => false)
+    hasAnswerError.value = false
+    const nextEmpty = distributed.findIndex((val) => !val)
+    focusBlank(nextEmpty >= 0 ? nextEmpty : spec.blanks.length - 1)
+    return
+  }
+
+  const hadTrailingSpace = /\s$/.test(rawValue)
+  const normalized = normalizeDictationText(rawValue)
+  blankAnswers.value[index] = normalized
+  const input = blankInputs.value[index]
+  if (input && input.value !== normalized) input.value = normalized
+  blankErrors.value[index] = false
+  hasAnswerError.value = blankErrors.value.some(Boolean)
+
+  if (hadTrailingSpace && normalized && index < spec.blanks.length - 1) {
+    focusBlank(index + 1)
+  }
+}
+
+function handleBlankInput(index: number, event: Event) {
+  const input = event.currentTarget as HTMLInputElement
+  const inputEvent = event as InputEvent
+  if (blankErrors.value[index]) {
+    const nextChar = inputEvent.isComposing ? input.value.slice(-1) : normalizeDictationText(input.value.slice(-1))
+    blankAnswers.value[index] = nextChar
+    input.value = nextChar
+    blankErrors.value[index] = false
+    hasAnswerError.value = blankErrors.value.some(Boolean)
+    return
+  }
+  if (inputEvent.isComposing) return
+  applyBlankValue(index, input.value)
+}
+
+function handleBlankCompositionEnd(index: number, event: CompositionEvent) {
+  const input = event.currentTarget as HTMLInputElement
+  applyBlankValue(index, input.value)
+}
+
+function handleBlankSpace(index: number) {
+  const spec = dictationSpec.value
+  if (spec?.mode !== 'cloze') return
+  if ((blankAnswers.value[index] ?? '').trim() && index < spec.blanks.length - 1) {
+    focusBlank(index + 1)
+  }
+}
+
+function handleBlankEnter(index: number) {
+  const spec = dictationSpec.value
+  if (spec?.mode !== 'cloze') {
+    nextQuestion()
+    return
+  }
+  const allFilled = blankAnswers.value.every((val) => normalizeDictationText(val).length > 0)
+  if (!allFilled && index < spec.blanks.length - 1 && normalizeDictationText(blankAnswers.value[index] ?? '').length > 0) {
+    focusBlank(index + 1)
+    return
+  }
+  nextQuestion()
+}
+
+function handleBlankBackspace(index: number, event: KeyboardEvent) {
+  if (blankErrors.value[index]) {
+    event.preventDefault()
+    restartBlankAnswer(index)
+    return
+  }
+  if (!(blankAnswers.value[index] ?? '') && index > 0) {
+    event.preventDefault()
+    focusBlank(index - 1)
   }
 }
 
@@ -271,23 +407,18 @@ function scheduleSessionWordsForReview() {
 }
 
 function finishDictation() {
+  if (pronunciationTimer) {
+    window.clearTimeout(pronunciationTimer)
+    pronunciationTimer = undefined
+  }
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel()
   scheduleSessionWordsForReview()
   completedQuestionCount.value = session.value?.words.length ?? 0
   localStorage.removeItem('wordkiller-dictation-session')
   isCompleted.value = true
 }
 
-function nextQuestion() {
-  if (answerText.value !== currentWord.value?.word) {
-    hasAnswerError.value = true
-    recordDictationAttempt(false)
-    queueCurrentWordForRetry()
-    playFailureTone()
-    return
-  }
-
-  recordDictationAttempt(true)
-  playSuccessTone()
+function advanceToNextQuestion() {
   if (isLastWord.value) {
     finishDictation()
     return
@@ -298,6 +429,54 @@ function nextQuestion() {
     focusAnswer()
     scheduleCurrentPronunciation(420)
   })
+}
+
+function skipQuestion() {
+  if (!currentWord.value) return
+  skippedQuestionCount.value += 1
+  advanceToNextQuestion()
+}
+
+function nextQuestion() {
+  const spec = dictationSpec.value
+  if (!spec || !currentWord.value) return
+
+  if (spec.mode === 'cloze') {
+    const normalizedBlanks = spec.blanks.map((_, i) => normalizeDictationText(blankAnswers.value[i] ?? ''))
+    blankAnswers.value = normalizedBlanks
+    const errors = spec.blanks.map((blank, i) => !blank.answers.includes(normalizedBlanks[i] ?? ''))
+    if (errors.some(Boolean)) {
+      blankErrors.value = errors
+      hasAnswerError.value = true
+      recordDictationAttempt(false)
+      queueCurrentWordForRetry()
+      playFailureTone()
+      const firstError = errors.findIndex(Boolean)
+      if (firstError >= 0) focusBlank(firstError)
+      return
+    }
+    recordDictationAttempt(true)
+    playSuccessTone()
+    advanceToNextQuestion()
+    return
+  }
+
+  const normalizedAnswer = normalizeDictationText(answerText.value)
+  answerText.value = normalizedAnswer
+  if (answerInput.value && answerInput.value.value !== normalizedAnswer) {
+    answerInput.value.value = normalizedAnswer
+  }
+  if (!spec.acceptedAnswers.includes(normalizedAnswer)) {
+    hasAnswerError.value = true
+    recordDictationAttempt(false)
+    queueCurrentWordForRetry()
+    playFailureTone()
+    return
+  }
+
+  recordDictationAttempt(true)
+  playSuccessTone()
+  advanceToNextQuestion()
 }
 
 resetAnswer()
@@ -322,25 +501,50 @@ onUnmounted(() => {
       <div class="completion-check" aria-hidden="true">✓</div>
       <p class="eyebrow">COMPLETED</p>
       <h1>听写成功完成</h1>
-      <p>本轮已完成 {{ completedQuestionCount }} 道听写题，听写结果已计入单词掌握情况。</p>
+      <p>本轮已完成 {{ completedQuestionCount - skippedQuestionCount }} 道听写题<template
+          v-if="skippedQuestionCount > 0">（已跳过 {{ skippedQuestionCount }} 题）</template>，听写结果已计入单词掌握情况。</p>
       <button type="button" @click="router.push({ name: 'home' })">下一步：返回学习首页 →</button>
     </section>
     <section v-else-if="currentWord" class="dictation-card">
-      <p class="eyebrow">DICTATION</p>
+      <div class="dictation-card-top">
+        <p class="eyebrow">DICTATION</p>
+        <button class="skip-button" type="button" @click="skipQuestion">跳过</button>
+      </div>
       <div class="dictation-progress"><span>第 {{ currentIndex + 1 }} 题</span><b>{{ currentIndex + 1 }} / {{
         session?.words.length }}</b></div>
       <p class="meaning">{{ currentWord.meaning || '中文释义暂不可用' }}<span v-if="currentWord.partOfSpeech" class="meaning-part-of-speech">（{{ currentWord.partOfSpeech }}）</span></p>
       <p class="dictation-prompt" :class="{ 'phonetic-hint': hintLevel === 1, 'spelling-hint': hintLevel === 2 }">{{
         dictationPrompt }}</p>
       <button class="hint-button" type="button" @click="showHint">提示</button>
-      <textarea ref="answerInput" v-model="answerText" class="word-answer-input" rows="1" lang="en"
+      <div v-if="dictationSpec?.mode === 'cloze'" class="cloze-answer-row" role="group" aria-label="补全短语中的关键单词">
+        <template v-for="(segment, segIndex) in dictationSpec.segments" :key="segIndex">
+          <span v-if="segment.type === 'text'" class="cloze-placeholder">{{ segment.label }}</span>
+          <span v-else class="cloze-blank-wrap">
+            <span v-if="segment.prefix" class="cloze-affix">{{ segment.prefix }}</span>
+            <input :ref="(el) => setBlankInputRef(el, segment.index)" v-model="blankAnswers[segment.index]" type="text"
+              class="cloze-blank-input" :class="{ error: blankErrors[segment.index] }"
+              :style="{ width: `${Math.max(5, Math.max(...segment.answers.map((a) => a.length)) + 2)}ch` }"
+              lang="en" autocapitalize="none" autocorrect="off" autocomplete="off" inputmode="text"
+              :enterkeyhint="segment.index === dictationSpec.blanks.length - 1 ? 'done' : 'next'"
+              spellcheck="false" :aria-invalid="blankErrors[segment.index]" :aria-label="`第 ${segment.index + 1} 个空`"
+              @click="restartBlankAnswer(segment.index)" @input="handleBlankInput(segment.index, $event)"
+              @compositionend="handleBlankCompositionEnd(segment.index, $event)"
+              @keydown.space.prevent="handleBlankSpace(segment.index)"
+              @keydown.backspace="handleBlankBackspace(segment.index, $event)"
+              @keydown.enter.prevent="handleBlankEnter(segment.index)" />
+            <span v-if="segment.suffix" class="cloze-affix">{{ segment.suffix }}</span>
+          </span>
+        </template>
+      </div>
+      <textarea v-else ref="answerInput" v-model="answerText" class="word-answer-input" rows="1" lang="en"
         name="dictation-answer" autocapitalize="none" autocorrect="off" autocomplete="off" inputmode="text"
         enterkeyhint="next" spellcheck="false" :aria-invalid="hasAnswerError" aria-label="输入完整英文单词"
         :class="{ error: hasAnswerError }" @click="restartAnswer" @beforeinput="handleAnswerBeforeInput"
-        @input="handleAnswerInput" @keydown.backspace="handleAnswerBackspace"
-        @keydown.enter.prevent="nextQuestion"></textarea>
-      <p v-if="hasAnswerError" class="feedback">拼写不正确，请点击输入框后重新拼写完整单词。</p>
-      <div class="dictation-actions"><button @click="nextQuestion">{{ isLastWord ? '完成听写' : '下一题 →' }}</button></div>
+        @input="handleAnswerInput" @compositionend="handleAnswerCompositionEnd"
+        @keydown.backspace="handleAnswerBackspace" @keydown.enter.prevent="nextQuestion"></textarea>
+      <p v-if="hasAnswerError" class="feedback">{{ dictationSpec?.mode === 'cloze' ?
+        '拼写不正确，请点击标红空格后重新填写。' : '拼写不正确，请点击输入框后重新拼写完整单词。' }}</p>
+      <div class="dictation-actions"><button type="button" @click="nextQuestion">{{ isLastWord ? '完成听写' : '下一题 →' }}</button></div>
     </section>
     <section v-else class="empty-session">
       <h1>没有可听写的词条</h1><button @click="router.push({ name: 'home' })">返回学习</button>
@@ -433,6 +637,33 @@ onUnmounted(() => {
   background: #426e4a;
   font-size: 13px;
   font-weight: 700;
+}
+
+.dictation-card-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.dictation-card-top .eyebrow {
+  grid-column: 2;
+}
+
+.skip-button {
+  grid-column: 3;
+  justify-self: end;
+  padding: 5px 8px;
+  border: 1px solid #c8d4c7;
+  border-radius: 4px;
+  color: #4d624f;
+  background: #fff;
+  font-size: 11px;
+}
+
+.skip-button:hover {
+  border-color: #8eb691;
+  color: #245f33;
+  background: #edf6eb;
 }
 
 .eyebrow {
@@ -530,6 +761,57 @@ onUnmounted(() => {
 }
 
 .word-answer-input.error {
+  border-bottom-color: #c9554c;
+  color: #b54038;
+  background: #fff1ef;
+  box-shadow: 0 2px 0 #c9554c;
+}
+
+.cloze-answer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px 8px;
+  margin: 26px auto 0;
+  padding: 6px 4px;
+}
+
+.cloze-placeholder,
+.cloze-affix {
+  color: #7c8a7e;
+  font: 500 20px/1.4 'DM Mono', 'SFMono-Regular', monospace;
+  user-select: none;
+}
+
+.cloze-blank-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.cloze-blank-input {
+  min-width: 68px;
+  max-width: 100%;
+  padding: 6px 6px;
+  box-sizing: border-box;
+  border: 0;
+  border-bottom: 2px solid #9daf9c;
+  border-radius: 0;
+  outline: 0;
+  color: #203528;
+  background: transparent;
+  font: 600 22px/1.35 'DM Mono', 'SFMono-Regular', monospace;
+  text-align: center;
+  -webkit-appearance: none;
+}
+
+.cloze-blank-input:focus {
+  border-bottom-color: #527c56;
+  box-shadow: 0 2px 0 #527c56;
+}
+
+.cloze-blank-input.error {
   border-bottom-color: #c9554c;
   color: #b54038;
   background: #fff1ef;

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { parse } from 'yaml'
 
 type Word = {
   id: string
@@ -15,15 +14,22 @@ type Word = {
   partOfSpeech?: string
   meaning: string
   difficulty?: number
+  mustMaster?: boolean
+  reviewSources?: string[]
   partsOfSpeech: PartOfSpeech[]
   phrases?: Phrase[]
+  keySentences?: KeySentence[]
+  examForms?: ExamForm[]
   wordFamily?: string
   recommended?: string
   mnemonic?: string
   usageNotes?: string[]
 }
 
-type Phrase = { phrase: string; meaning: string; example?: { en: string; zh: string } }
+type Phrase = { phrase: string; meaning: string; mustMaster?: boolean; example?: { en: string; zh: string } }
+type KeySentence = { en: string; zh: string; section?: string; mustMaster?: boolean }
+type ExamFormExample = { word?: string; en: string; zh: string }
+type ExamForm = { form: string; label: string; mustMaster?: boolean; examples?: ExamFormExample[] }
 type Example = { en: string; zh: string }
 type PartOfSpeech = {
   label: string
@@ -43,19 +49,25 @@ type VocabularyEntry = {
   ipa_uk?: string
   ipa_us?: string
   priority?: number
+  must_master?: boolean
+  review_sources?: string[]
   parts_of_speech?: Array<{
     label?: string
     type?: string
     senses?: Sense[]
     countability?: string
     verb_type?: string
-    forms?: { base?: string; past?: string; past_participle?: string; note?: string }
+    forms?: { text?: string; base?: string; past?: string; past_participle?: string; note?: string }
     comparative?: string
     superlative?: string
     antonyms?: string[]
     notes?: string[]
   }>
-  phrases?: Array<{ text?: string; zh?: string; example?: Example }>
+  phrases?: Array<{ text?: string; zh?: string; must_master?: boolean; example?: Example }>
+  key_sentences?: Array<{ en?: string; zh?: string; section?: string; must_master?: boolean }>
+  exam_forms?: Array<{ form?: string; label?: string; must_master?: boolean; examples?: ExamFormExample[] }>
+  confusions?: string[]
+  usage_notes?: string[]
   word_family?: { stem?: string; related?: string[]; memory_tip?: string; recommended?: string }
 }
 type VocabularyDocument = {
@@ -114,7 +126,7 @@ const dailyGoalOptions = [3, 5, 10, 15, 20, 30] as const
 const defaultDailyGoal = import.meta.env.DEV ? 3 : 10
 const isDebug = import.meta.env.DEV
 const vocabularySources: VocabularySource[] = [
-  { id: 'pep8-up', file: 'data/vocabulary.yaml' },
+  { id: 'pep8-up', file: 'data/vocabulary.json' },
 ]
 const words = ref<Word[]>(fallbackWords)
 const query = ref('')
@@ -128,10 +140,12 @@ const todayQueueDate = ref('')
 const todayQueueIds = ref<string[]>([])
 const todayQueueComplete = ref(false)
 const continuedReviewIds = ref<string[]>([])
-const yamlStatus = ref('正在读取词表…')
+const vocabularyStatus = ref('正在读取词表…')
 const isSidebarOpen = ref(false)
 const dictationPickerOpen = ref(false)
 const selectedDictationUnit = ref('全部')
+const onlyMustMasterDictation = ref(false)
+const onlyMustMasterBrowse = ref(false)
 const expandedBooks = ref<Record<string, boolean>>({})
 const reviewPlanDay = ref(toReviewDateKey(new Date()))
 const router = useRouter()
@@ -149,8 +163,19 @@ function getBookTitle(vocabulary: VocabularyDocument, source: VocabularySource) 
   return [vocabulary.edition, grade, vocabulary.semester].filter(Boolean).join('') || source.id
 }
 
-function parseYaml(input: string, source: VocabularySource): Word[] {
-  const vocabulary = parse(input) as VocabularyDocument
+function formatVerbForms(forms?: NonNullable<VocabularyEntry['parts_of_speech']>[number]['forms']) {
+  if (!forms) return undefined
+  if (forms.text) return forms.text
+  const main = [forms.base, forms.past, forms.past_participle].filter(Boolean).join(' — ')
+  const formatted = main + (forms.note ? `，${forms.note}` : '')
+  return formatted || undefined
+}
+
+function stripInlineCodeTicks(text: string) {
+  return text.replace(/`([^`]+)`/g, '$1')
+}
+
+function mapVocabularyDocument(vocabulary: VocabularyDocument, source: VocabularySource): Word[] {
   const bookTitle = getBookTitle(vocabulary, source)
   return (vocabulary.units ?? []).flatMap((unit) => (unit.entries ?? []).map((entry, index) => {
     const partsOfSpeech = (entry.parts_of_speech ?? []).map((part): PartOfSpeech => ({
@@ -159,7 +184,7 @@ function parseYaml(input: string, source: VocabularySource): Word[] {
       senses: part.senses ?? [],
       countability: part.countability,
       grammar: part.verb_type,
-      forms: part.forms ? [part.forms.base, part.forms.past, part.forms.past_participle].filter(Boolean).join(' — ') + (part.forms.note ? `，${part.forms.note}` : '') : undefined,
+      forms: formatVerbForms(part.forms),
       comparative: part.comparative,
       superlative: part.superlative,
       antonyms: part.antonyms,
@@ -167,6 +192,11 @@ function parseYaml(input: string, source: VocabularySource): Word[] {
     }))
     const wordFamily = [entry.word_family?.stem, ...(entry.word_family?.related ?? [])].filter(Boolean).join('；')
     const legacyId = `${unit.id ?? unit.title ?? 'unit'}-${index}-${entry.term}`
+    const usageNotes = [
+      ...partsOfSpeech.flatMap((part) => part.notes ?? []),
+      ...(entry.confusions ?? []).map(stripInlineCodeTicks),
+      ...(entry.usage_notes ?? []).map(stripInlineCodeTicks),
+    ]
     return {
       id: source.id === 'pep8-up' ? legacyId : `${source.id}-${legacyId}`,
       bookId: source.id,
@@ -177,14 +207,39 @@ function parseYaml(input: string, source: VocabularySource): Word[] {
       phoneticUk: entry.ipa_uk,
       phoneticUs: entry.ipa_us,
       difficulty: entry.priority,
+      mustMaster: entry.must_master === true,
+      reviewSources: entry.review_sources,
       partOfSpeech: formatPartOfSpeech(partsOfSpeech),
       meaning: partsOfSpeech.flatMap((part) => part.senses.map((sense) => sense.zh)).filter(Boolean).join('；'),
       partsOfSpeech,
-      phrases: (entry.phrases ?? []).filter((phrase) => phrase.text && phrase.zh).map((phrase) => ({ phrase: phrase.text!, meaning: phrase.zh!, example: phrase.example })),
+      phrases: (entry.phrases ?? [])
+        .filter((phrase) => phrase.text && phrase.zh)
+        .map((phrase) => ({
+          phrase: phrase.text!,
+          meaning: phrase.zh!,
+          mustMaster: phrase.must_master === true,
+          example: phrase.example,
+        })),
+      keySentences: (entry.key_sentences ?? [])
+        .filter((sentence): sentence is { en: string; zh: string; section?: string; must_master?: boolean } => Boolean(sentence.en && sentence.zh))
+        .map((sentence) => ({
+          en: sentence.en,
+          zh: sentence.zh,
+          section: sentence.section,
+          mustMaster: sentence.must_master === true,
+        })),
+      examForms: (entry.exam_forms ?? [])
+        .filter((item): item is { form: string; label?: string; must_master?: boolean; examples?: ExamFormExample[] } => Boolean(item.form))
+        .map((item) => ({
+          form: item.form,
+          label: item.label || '常考变形',
+          mustMaster: item.must_master === true,
+          examples: (item.examples ?? []).filter((ex) => Boolean(ex.en && ex.zh)),
+        })),
       wordFamily,
       recommended: entry.word_family?.recommended,
       mnemonic: entry.word_family?.memory_tip,
-      usageNotes: partsOfSpeech.flatMap((part) => part.notes ?? []),
+      usageNotes,
     }
   })).filter((word) => word.word && word.partsOfSpeech.length)
 }
@@ -330,8 +385,12 @@ function isDictationEligible(word: Word) {
   return word.difficulty !== 1
 }
 
+function isCustomDictationEligible(word: Word) {
+  return isDictationEligible(word) && (!onlyMustMasterDictation.value || word.mustMaster === true)
+}
+
 function getDictationUnitCount(unitKey: string) {
-  return words.value.filter((word) => word.unitKey === unitKey && isDictationEligible(word)).length
+  return words.value.filter((word) => word.unitKey === unitKey && isCustomDictationEligible(word)).length
 }
 
 function initializeTodayQueue() {
@@ -501,16 +560,16 @@ async function loadVocabulary() {
     const parsed = (await Promise.all(vocabularySources.map(async (source) => {
       const response = await fetch(`${import.meta.env.BASE_URL}${source.file}`)
       if (!response.ok) throw new Error(`missing vocabulary: ${source.file}`)
-      return parseYaml(await response.text(), source)
+      return mapVocabularyDocument(await response.json() as VocabularyDocument, source)
     }))).flat()
     if (!parsed.length) throw new Error('invalid vocabulary')
     words.value = parsed
     for (const source of vocabularySources) {
       if (expandedBooks.value[source.id] === undefined) expandedBooks.value[source.id] = false
     }
-    yamlStatus.value = `已加载 ${parsed.length} 个词条`
+    vocabularyStatus.value = `已加载 ${parsed.length} 个词条`
   } catch {
-    yamlStatus.value = '正在使用示例词表'
+    vocabularyStatus.value = '正在使用示例词表'
   }
 }
 
@@ -531,14 +590,16 @@ const catalogBooks = computed<CatalogBook[]>(() => {
 const dictationUnitOptions = computed(() => catalogBooks.value.flatMap((book) => book.units))
 const filteredWords = computed(() => words.value.filter((word) => {
   const matchesUnit = selectedUnit.value === '全部' || word.unitKey === selectedUnit.value
+  const matchesMustMaster = !onlyMustMasterBrowse.value || word.mustMaster === true
   const needle = query.value.trim().toLowerCase()
   const matchesSearch = !needle || [word.word, word.meaning, word.unit].join(' ').toLowerCase().includes(needle)
-  return matchesUnit && matchesSearch
+  return matchesUnit && matchesMustMaster && matchesSearch
 }))
 const favoriteWords = computed(() => words.value.filter((word) => getMemory(word.id).favorite))
 const filteredFavoriteWords = computed(() => favoriteWords.value.filter((word) => {
+  const matchesMustMaster = !onlyMustMasterBrowse.value || word.mustMaster === true
   const needle = query.value.trim().toLowerCase()
-  return !needle || [word.word, word.meaning, word.unit].join(' ').toLowerCase().includes(needle)
+  return matchesMustMaster && (!needle || [word.word, word.meaning, word.unit].join(' ').toLowerCase().includes(needle))
 }))
 const newWords = computed(() => words.value.filter(isNewWord))
 const todayBatchWords = computed(() => {
@@ -656,7 +717,7 @@ function openDictationPicker() {
 }
 function closeDictationPicker() { dictationPickerOpen.value = false }
 function startCustomDictation(wordsToDictate: Word[]) {
-  const eligibleWords = wordsToDictate.filter(isDictationEligible)
+  const eligibleWords = wordsToDictate.filter(isCustomDictationEligible)
   if (!eligibleWords.length) return
   localStorage.setItem('wordkiller-dictation-session', JSON.stringify({
     mode: 'custom',
@@ -673,11 +734,11 @@ function startCustomDictation(wordsToDictate: Word[]) {
   router.push({ name: 'dictation' })
 }
 function startUnitDictation() {
-  const unitWords = words.value.filter((word) => word.unitKey === selectedDictationUnit.value && isDictationEligible(word))
+  const unitWords = words.value.filter((word) => word.unitKey === selectedDictationUnit.value && isCustomDictationEligible(word))
   startCustomDictation(unitWords)
 }
 function startRandomDictation() {
-  const shuffled = words.value.filter(isDictationEligible)
+  const shuffled = words.value.filter(isCustomDictationEligible)
   for (let index = shuffled.length - 1; index > 0; index -= 1) {
     const swapIndex = Math.floor(Math.random() * (index + 1))
     const currentWord = shuffled[index]!
@@ -725,7 +786,7 @@ function clearLocalRecords() {
   void nextTick(() => { isResettingLocalData = false })
 }
 
-watch([query, selectedUnit, studyMode, dailyGoal], () => {
+watch([query, selectedUnit, studyMode, dailyGoal, onlyMustMasterBrowse], () => {
   if (currentIndex.value >= activeWords.value.length) resetCard()
 })
 watch(dailyGoal, (value) => {
@@ -833,9 +894,13 @@ onUnmounted(() => {
             <option v-for="unit in dictationUnitOptions" :key="unit.key" :value="unit.key">{{ unit.title }}（{{ getDictationUnitCount(unit.key) }} 词）</option>
           </select>
         </label>
+        <label class="dictation-filter-toggle">
+          <input v-model="onlyMustMasterDictation" type="checkbox" />
+          <span>仅听写过关必掌握词</span>
+        </label>
         <div class="dictation-picker-actions">
           <button type="button" :disabled="getDictationUnitCount(selectedDictationUnit) === 0" @click="startUnitDictation">开始本单元</button>
-          <button type="button" class="secondary" :disabled="!words.some(isDictationEligible)" @click="startRandomDictation">随机 30 个单词</button>
+          <button type="button" class="secondary" :disabled="!words.some(isCustomDictationEligible)" @click="startRandomDictation">随机 30 个单词</button>
         </div>
       </section>
     </div>
@@ -847,11 +912,17 @@ onUnmounted(() => {
             <p class="eyebrow">{{ studyMode === 'review' ? 'REVIEW QUEUE' : 'VOCABULARY' }}</p>
             <h2>{{ modeTitle }}</h2>
           </div>
-          <p v-if="activeWords.length" class="position">{{ currentIndex + 1 }} <span>/ {{ activeWords.length }}</span>
-          </p>
+          <div class="section-heading-meta">
+            <button v-if="studyMode === 'library' || studyMode === 'favorites' || query.trim()"
+              type="button" class="must-master-filter" :class="{ active: onlyMustMasterBrowse }"
+              @click="onlyMustMasterBrowse = !onlyMustMasterBrowse">仅看必掌握</button>
+            <p v-if="activeWords.length" class="position">{{ currentIndex + 1 }} <span>/ {{ activeWords.length }}</span>
+            </p>
+          </div>
         </div>
         <article v-if="currentWord" class="study-card" :class="{ mastered: getMemory(currentWord.id).mastered }">
-          <div class="card-meta"><span>{{ currentWord.unit }}</span><small v-if="getMemory(currentWord.id).count"
+          <div class="card-meta"><span>{{ currentWord.unit }}</span>
+            <small v-if="getMemory(currentWord.id).count"
               class="card-memory-count">已记忆 {{ getMemory(currentWord.id).count }} 次</small>
             <small v-if="hasLearningProgress(getMemory(currentWord.id))" class="card-memory-count"
               :class="getMasteryClass(getMemory(currentWord.id))">{{
@@ -862,7 +933,8 @@ onUnmounted(() => {
           </div>
           <div class="word-title">
             <h3>{{ currentWord.word }}</h3><span v-if="currentWord.difficulty" class="stars">{{
-              '★'.repeat(currentWord.difficulty) }}</span>
+              '★'.repeat(currentWord.difficulty) }}</span><small v-if="currentWord.mustMaster"
+              class="card-memory-count mastery-must-master">必掌握</small>
           </div>
           <div v-if="currentWord.phoneticUk || currentWord.phoneticUs" class="pronunciations">
             <div v-if="currentWord.phoneticUk" class="pronunciation"><span>英</span><b>{{
@@ -895,10 +967,31 @@ onUnmounted(() => {
             <h4>常用短语与考试搭配</h4>
             <ol class="phrases">
               <li v-for="phrase in currentWord.phrases" :key="phrase.phrase">
-                <div><code>{{ phrase.phrase }}</code><span>{{ phrase.meaning }}</span></div>
+                <div><code>{{ phrase.phrase }}</code><span>{{ phrase.meaning }}</span><em v-if="phrase.mustMaster"
+                    class="must-master-tag">必掌握</em></div>
                 <p v-if="phrase.example">{{ phrase.example.en }} <i></i> {{ phrase.example.zh }}</p>
               </li>
             </ol>
+          </section>
+          <section v-if="currentWord.keySentences?.length" class="note-section">
+            <h4>过关必背句型</h4>
+            <ul class="key-sentences">
+              <li v-for="sentence in currentWord.keySentences" :key="sentence.en">
+                <p>{{ sentence.en }} <i></i> {{ sentence.zh }}<em v-if="sentence.section"
+                    class="section-source-tag">{{ sentence.section }}</em></p>
+              </li>
+            </ul>
+          </section>
+          <section v-if="currentWord.examForms?.length" class="note-section">
+            <h4>常考变形</h4>
+            <ul class="exam-forms">
+              <li v-for="item in currentWord.examForms" :key="`${item.form}-${item.label}`">
+                <div><code>{{ item.form }}</code><span>{{ item.label }}</span><em v-if="item.mustMaster"
+                    class="must-master-tag">必掌握</em></div>
+                <p v-for="ex in item.examples" :key="`${ex.word ?? ''}-${ex.en}`"><b v-if="ex.word">{{ ex.word }}</b>{{
+                  ex.en }} <i></i> {{ ex.zh }}</p>
+              </li>
+            </ul>
           </section>
           <section v-if="currentWord.wordFamily || currentWord.recommended || currentWord.mnemonic"
             class="note-section family-section">
@@ -1353,6 +1446,23 @@ onUnmounted(() => {
   pointer-events: none;
 }
 
+.dictation-filter-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: #46574c;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.dictation-filter-toggle input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: #426e4a;
+}
+
 .dictation-picker-actions {
   display: grid;
   gap: 9px;
@@ -1430,6 +1540,27 @@ onUnmounted(() => {
   font: 700 19px/1.2 'Noto Sans SC', sans-serif;
 }
 
+.section-heading-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.must-master-filter {
+  padding: 4px 10px;
+  border: 1px solid #c8d4c7;
+  border-radius: 4px;
+  color: #4d624f;
+  background: #fff;
+  font-size: 12px;
+}
+
+.must-master-filter.active {
+  border-color: #426e4a;
+  color: #fff;
+  background: #426e4a;
+}
+
 .position {
   margin: 0;
   color: black;
@@ -1490,6 +1621,7 @@ onUnmounted(() => {
 
 .word-title {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-top: 8px;
@@ -1710,6 +1842,7 @@ onUnmounted(() => {
 }
 
 .phrases code,
+.exam-forms code,
 .family-section code {
   padding: 1px 6px;
   border: 1px solid rgba(251, 251, 116, 0.513);
@@ -1717,6 +1850,106 @@ onUnmounted(() => {
   color: black;
   background: rgba(251, 251, 116, 0.513);
   font-size: 16px;
+}
+
+.must-master-tag,
+.section-source-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.must-master-tag {
+  color: #245f33;
+  background: #dfeedd;
+}
+
+.section-source-tag {
+  margin-left: 8px;
+  color: #5c6e5f;
+  background: #edf2ea;
+  font-weight: 500;
+}
+
+.key-sentences,
+.exam-forms {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0 0 0 18px;
+}
+
+.key-sentences li,
+.exam-forms li {
+  color: #1d2d23;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.key-sentences p {
+  margin: 0;
+  color: black;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.key-sentences i {
+  padding: 0 4px;
+  color: #8d978d;
+  font-style: normal;
+}
+
+.exam-forms li>div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.exam-forms code {
+  font-size: 14px;
+}
+
+.exam-forms span {
+  color: #46564a;
+  font-size: 13px;
+}
+
+.exam-forms p {
+  position: relative;
+  margin: 8px 0 0;
+  padding-left: 10px;
+  color: black;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.exam-forms p::before {
+  content: '•';
+  position: absolute;
+  left: -8px;
+  color: black;
+  font-weight: 700;
+}
+
+.exam-forms p b {
+  margin-right: 6px;
+  padding: 0 5px;
+  border-radius: 3px;
+  color: #254737;
+  background: #edf2ea;
+  font: 600 12px/1.5 'DM Mono', monospace;
+}
+
+.exam-forms i {
+  padding: 0 4px;
+  color: #8d978d;
+  font-style: normal;
 }
 
 .phrases span {
@@ -1797,6 +2030,12 @@ onUnmounted(() => {
   color: #56705a;
   background: #e9f0e6;
   font-size: 10px;
+}
+
+.mastery-must-master {
+  color: #245f33;
+  background: #dfeedd;
+  font-weight: 700;
 }
 
 .mastery-mastered {
